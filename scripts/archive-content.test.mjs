@@ -15,10 +15,15 @@ test('product records contain only owned capacities and reference published asse
     'iphone-13-pro': 256,
     'ipad-pro-m2-12-9': 128,
     'macbook-air-15-m5': 512,
+    'mac-studio-m5-max': 512,
     'apple-watch-series-6': 32,
     'apple-watch-ultra-2': 64,
   };
-  const memoryGB = { 'ipad-pro-m2-12-9': 8, 'macbook-air-15-m5': 16 };
+  const memoryGB = {
+    'ipad-pro-m2-12-9': 8,
+    'macbook-air-15-m5': 16,
+    'mac-studio-m5-max': 36,
+  };
   for (const { directory, meta } of entries.filter(
     (entry) => entry.meta.brand === 'Apple',
   )) {
@@ -159,6 +164,8 @@ test('the published archive includes completed devices and keeps Pencil and both
     'apple-watch-series-6',
     'airpods-pro-1',
     'airpods-pro-2-lightning',
+    'airpods-pro-3',
+    'mac-studio-m5-max',
     'airtag-1',
   ];
   for (const id of appleIds) {
@@ -171,6 +178,7 @@ test('the published archive includes completed devices and keeps Pencil and both
   }
   assert.ok(devicesIn(models).some((model) => model.id === 'xteink-x3'));
   assert.ok(devicesIn(models).some((model) => model.id === 'm5stack-sticks3'));
+  assert.ok(devicesIn(models).some((model) => model.id === 'dji-osmo-pocket-3'));
   assert.ok(!devicesIn(models).some((model) => model.id === 'apple-pencil-2'));
   assert.deepEqual(
     accessoriesOf(models, 'ipad-pro-m2-12-9').map((model) => model.id),

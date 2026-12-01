@@ -4,7 +4,7 @@
 
 [打开网站 · Vercel](https://model-gallery-dean.vercel.app/) · [备用入口 · GitHub Pages](https://deanxizian.github.io/model-gallery/)
 
-[完整设备与配件清单](docs/records/digital_products.md) · [结构化记录](docs/records/digital_products.json)（29 类产品、7 组保护壳／外接电池配件；含尚未建模的设备）
+[完整设备与配件清单](docs/records/digital_products.md) · [结构化记录](docs/records/digital_products.json)（39 类产品、10 组配件，含尚未建模的设备）
 
 ## 这里有什么
 
@@ -39,6 +39,6 @@ pnpm dev
 
 ## 模型来源
 
-阅星瞳 X3 及其配件来自个人建模项目；Apple 产品模型来自 Apple 公开的 AR 资源；M5Stack StickS3 使用官方外壳模型，并参考实物补全外观。具体来源保留在各产品的资料文件中，第三方模型与商标的权利归各自权利人，本项目不另行授予许可。
+阅星瞳 X3 及其配件来自个人建模项目；Apple 产品模型来自 Apple 公开的 AR 资源，Osmo Pocket 3 来自大疆官网的 AR 展示模型。M5Stack StickS3 使用官方外壳模型，并参考实物补全外观。具体来源保留在各产品的资料文件中，第三方模型与商标的权利归各自权利人，本项目不另行授予许可。
 
 外观模型用于展示。下载 X3 底座用于 3D 打印时，夹紧程度和充电接触仍需试装确认。

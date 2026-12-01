@@ -1,0 +1,117 @@
+{
+  "id": "mac-studio-m5-max",
+  "name": "Mac Studio · M5 Max",
+  "subtitle": "M5 Max · 36 GB 统一内存 · 512 GB SSD · 国行",
+  "description": "搭载 Apple M5 Max 的台式电脑，银色铝金属机身正面设有两个 USB-C 接口和 SDXC 卡槽。",
+  "category": "台式电脑",
+  "brand": "Apple",
+  "order": 33,
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年10月22日",
+    "specification": "M5 Max 基础款 · 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD"
+  },
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "0deg 56deg 125%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Mac_Studio_M5_Max.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "硬件规格",
+      "items": [
+        {
+          "label": "芯片",
+          "value": "Apple M5 Max"
+        },
+        {
+          "label": "中央处理器",
+          "value": "18 核 CPU"
+        },
+        {
+          "label": "图形处理器",
+          "value": "32 核 GPU"
+        },
+        {
+          "label": "内存",
+          "value": "36 GB"
+        },
+        {
+          "label": "存储容量",
+          "value": "512 GB"
+        },
+        {
+          "label": "存储类型",
+          "value": "固态硬盘（SSD）"
+        },
+        {
+          "label": "尺寸（宽 × 深 × 高）",
+          "value": "197 × 197 × 95 mm"
+        },
+        {
+          "label": "重量",
+          "value": "2.73 kg"
+        }
+      ]
+    },
+    {
+      "title": "型号与地区",
+      "items": [
+        {
+          "label": "机型标识符",
+          "value": "Mac17,14"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        },
+        {
+          "label": "零售部件号",
+          "value": "MHL64CH/A"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "label": "Apple 技术规格",
+      "url": "https://www.apple.com.cn/mac-studio/specs/",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "Apple Mac Studio",
+      "url": "https://www.apple.com.cn/mac-studio/",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "Apple 机型识别",
+      "url": "https://support.apple.com/zh-cn/102231",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "Apple 中国大陆零售配置",
+      "url": "https://www.apple.com.cn/shop/buy-mac/mac-studio",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "source": {
+    "label": "Apple Mac Studio",
+    "url": "https://www.apple.com.cn/mac-studio/"
+  }
+}

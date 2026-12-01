@@ -1,0 +1,98 @@
+{
+  "id": "airpods-pro-3",
+  "name": "AirPods Pro 3",
+  "subtitle": "第三代 · MagSafe 充电盒（USB-C）· 国行",
+  "description": "配备主动降噪和心率传感器的入耳式无线耳机，随附 USB-C 接口的 MagSafe 充电盒。",
+  "category": "无线耳机",
+  "brand": "Apple",
+  "order": 34,
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年11月",
+    "specification": "第三代"
+  },
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "0deg 65deg 125%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "AirPods_Pro_3.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "硬件规格",
+      "items": [
+        {
+          "label": "耳机芯片",
+          "value": "Apple H2"
+        },
+        {
+          "label": "充电盒",
+          "value": "MagSafe 充电盒（USB-C）"
+        },
+        {
+          "label": "充电盒芯片",
+          "value": "Apple 第二代超宽带技术芯片"
+        },
+        {
+          "label": "无线连接",
+          "value": "蓝牙 5.3"
+        }
+      ]
+    },
+    {
+      "title": "型号与地区",
+      "items": [
+        {
+          "label": "耳机型号组",
+          "value": "A3063、A3064、A3065"
+        },
+        {
+          "label": "充电盒型号",
+          "value": "A3122"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        },
+        {
+          "label": "零售部件号",
+          "value": "MFHP4CH/A"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "label": "Apple 技术规格与 AR 模型",
+      "url": "https://www.apple.com.cn/airpods-pro/specs/",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "Apple 机型识别",
+      "url": "https://support.apple.com/zh-cn/109525",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "Apple 中国大陆零售配置",
+      "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "source": {
+    "label": "Apple AirPods Pro 3",
+    "url": "https://www.apple.com.cn/airpods-pro/specs/"
+  }
+}

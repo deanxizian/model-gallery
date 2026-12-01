@@ -1,0 +1,69 @@
+{
+  "id": "dji-osmo-pocket-3",
+  "gallery_id": "dji-osmo-pocket-3",
+  "name": "DJI Osmo Pocket 3",
+  "brand": "DJI",
+  "category": "云台相机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2024年1月15日",
+    "specification": "标准版"
+  },
+  "configuration": {
+    "purchase_bundle": "标准版",
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "sensor": "1 英寸 CMOS",
+    "focal_length_35mm_equivalent_mm": 20,
+    "aperture": "f/2.0",
+    "touchscreen_inches": 2,
+    "touchscreen_resolution_px": [
+      556,
+      314
+    ],
+    "dimensions_mm": [
+      139.7,
+      42.2,
+      33.5
+    ],
+    "weight_g": 179
+  },
+  "specifications_source": "https://www.dji.com/cn/osmo-pocket-3/specs",
+  "identification": {
+    "user_reported_name": "大疆Pocket3标准版",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "DJI Osmo Pocket 3",
+        "source_url": "https://www.dji.com/cn/osmo-pocket-3",
+        "checked_at": "2026-12-01"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "横屏状态的 Pocket 3 主机",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "mesh_count": 119,
+    "triangle_count": 57597,
+    "embedded_texture_count": 3,
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Osmo_Pocket_3.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "publisher": "DJI",
+    "product_url": "https://www.dji.com/cn/osmo-pocket-3",
+    "official_asset_url": "https://www-cdn.djiits.com/reactor/assets/_next/static/3d/4983ebbf-a5a6-4da6-82c7-a037dfd0f74a.glb",
+    "source_sha256": "268590c2bab530bb8cd05abfe960c7e0c1e75ff51b8509d51b70fe30160d4bfb",
+    "conversion": "从已验收的单品场景导出，保留相机网格和贴图。原 AR 场景按 0.1 倍统一换算到米，机身长 139.7 mm。"
+  },
+  "updated_at": "2026-12-02"
+}

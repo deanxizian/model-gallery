@@ -1,6 +1,8 @@
 # 已完成模型与配件目录
 
-当前接入 11 款 Apple 设备、阅星瞳 X3 和 M5Stack StickS3，共 13 件设备；另有 X3 底座、Type-C 转接头，以及 iPad 的 Apple Pencil 二代共 3 件配件。只有已完成的模型进入展厅，暂缓建模的产品不会生成空白卡片。`product.json` 保留产品资料与已确认的拥有信息，`model.json` 控制页面展示；不把官方型号候选、容量和内存选项混作实机配置。待确认项目见 [待补充设备信息](device-records.md)。
+当前接入 13 款 Apple 设备、大疆 Osmo Pocket 3、阅星瞳 X3 和 M5Stack StickS3，共 16 件设备。另有 X3 底座、Type-C 转接头，以及 iPad 的 Apple Pencil 二代共 3 件配件。只有已完成的模型进入展厅，暂缓建模的产品不会生成空白卡片。`product.json` 保留产品资料与已确认的拥有信息，`model.json` 控制页面展示；不把官方型号候选、容量和内存选项混作实机配置。待确认项目见 [待补充设备信息](device-records.md)。
+
+本次加入 Osmo Pocket 3 横屏主机、Mac Studio M5 Max 主机，以及含双耳和 USB-C 充电盒的 AirPods Pro 3。三个目录分别提供网页用 GLB、独立 Blender 工程和封面，官方 AR 源文件及其校验值记在各自的 `product.json` 中。
 
 配件与资源位于所属产品的路径下：
 
