@@ -1,0 +1,83 @@
+{
+  "id": "dji-osmo-pocket-3",
+  "name": "DJI Osmo Pocket 3",
+  "subtitle": "标准版 · 国行",
+  "description": "配备一英寸 CMOS 传感器、三轴机械云台和可旋转触摸屏的手持相机。",
+  "category": "云台相机",
+  "brand": "DJI",
+  "order": 32,
+  "ownership": {
+    "status": "active",
+    "acquired": "2024年1月15日",
+    "specification": "标准版"
+  },
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "0deg 72deg 135%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Osmo_Pocket_3.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "硬件规格",
+      "items": [
+        {
+          "label": "影像传感器",
+          "value": "1 英寸 CMOS"
+        },
+        {
+          "label": "镜头",
+          "value": "等效 20 mm，f/2.0"
+        },
+        {
+          "label": "触控屏",
+          "value": "2 英寸，556 × 314"
+        },
+        {
+          "label": "尺寸（长 × 宽 × 高）",
+          "value": "139.7 × 42.2 × 33.5 mm"
+        },
+        {
+          "label": "重量",
+          "value": "179 g"
+        }
+      ]
+    },
+    {
+      "title": "型号与地区",
+      "items": [
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "label": "大疆技术参数",
+      "url": "https://www.dji.com/cn/osmo-pocket-3/specs",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "label": "大疆 Osmo Pocket 3",
+      "url": "https://www.dji.com/cn/osmo-pocket-3",
+      "kind": "official",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "source": {
+    "label": "大疆 Osmo Pocket 3",
+    "url": "https://www.dji.com/cn/osmo-pocket-3"
+  }
+}

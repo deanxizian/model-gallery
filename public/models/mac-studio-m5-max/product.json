@@ -1,0 +1,123 @@
+{
+  "id": "mac-studio-m5-max",
+  "gallery_id": "mac-studio-m5-max",
+  "name": "Mac Studio · M5 Max",
+  "brand": "Apple",
+  "category": "台式电脑",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年10月22日",
+    "specification": "M5 Max 基础款 · 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD"
+  },
+  "configuration": {
+    "edition": "基础款",
+    "processor": "Apple M5 Max（18 核 CPU）",
+    "graphics": "32 核 GPU",
+    "memory_gb": 36,
+    "storage": {
+      "value": 512,
+      "unit": "GB"
+    },
+    "storage_type": "SSD",
+    "sales_region": "中国大陆（国行）",
+    "color": {
+      "zh_CN": "银色",
+      "en": "Silver"
+    },
+    "retail_part_number": "MHL64CH/A"
+  },
+  "specifications": {
+    "chip": "Apple M5 Max",
+    "cpu_cores": 18,
+    "gpu_cores": 32,
+    "memory_gb": 36,
+    "storage": {
+      "value": 512,
+      "unit": "GB"
+    },
+    "storage_type": "SSD",
+    "dimensions_mm": {
+      "width": 197,
+      "depth": 197,
+      "height": 95
+    },
+    "weight_kg": 2.73
+  },
+  "specifications_source": "https://www.apple.com.cn/mac-studio/specs/",
+  "identification": {
+    "user_reported_name": "Mac Studio M5 Max的最低配",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Mac Studio · M5 Max",
+        "source_url": "https://www.apple.com.cn/mac-studio/specs/",
+        "checked_at": "2026-12-01"
+      }
+    ],
+    "matched_official_models": [
+      {
+        "value": "Mac17,14",
+        "kind": "model_identifier",
+        "scope": "Mac Studio（M5 Max）",
+        "source_ref": "identification"
+      }
+    ],
+    "matched_retail_part_number": {
+      "value": "MHL64CH/A",
+      "status": "configuration_match",
+      "basis": "M5 Max 基础款，18 核 CPU、32 核 GPU、36 GB 统一内存及 512 GB SSD，默认国行。",
+      "source_ref": "retail_configuration_match",
+      "matched_at": "2026-12-02"
+    }
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "Mac Studio 主机",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "mesh_count": 96,
+    "triangle_count": 69018,
+    "embedded_texture_count": 7,
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Mac_Studio_M5_Max.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "publisher": "Apple",
+    "product_url": "https://www.apple.com.cn/mac-studio/",
+    "official_asset_url": "https://www.apple.com/105/media/us/mac-studio/2026/e5b92529-6fd3-439c-9461-9d111718310f/ar/mac-studio-studio.usdz",
+    "source_sha256": "2509bf56a41ca6cb09be8bbe8b293419b470717b12622befef187573e9b8290e",
+    "conversion": "从 Apple 单机 AR 资源导入 Blender，使用验收场景内的主机几何和材质导出 GLB。"
+  },
+  "updated_at": "2026-12-02",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "field_source_refs": {
+    "configuration.retail_part_number": [
+      "retail_configuration_match"
+    ]
+  },
+  "sources": {
+    "identification": {
+      "kind": "official",
+      "url": "https://support.apple.com/zh-cn/102231",
+      "accessed_at": "2026-12-02"
+    },
+    "specifications": {
+      "kind": "official",
+      "url": "https://www.apple.com.cn/mac-studio/specs/",
+      "accessed_at": "2026-12-02"
+    },
+    "retail_configuration_match": {
+      "kind": "official",
+      "url": "https://www.apple.com.cn/shop/buy-mac/mac-studio",
+      "accessed_at": "2026-12-02"
+    }
+  }
+}

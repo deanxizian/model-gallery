@@ -1,0 +1,124 @@
+{
+  "id": "airpods-pro-3",
+  "gallery_id": "airpods-pro-3",
+  "name": "AirPods Pro 3",
+  "brand": "Apple",
+  "category": "无线耳机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年11月",
+    "specification": "第三代"
+  },
+  "configuration": {
+    "generation": 3,
+    "sales_region": "中国大陆（国行）",
+    "color": {
+      "zh_CN": "白色",
+      "en": "White"
+    },
+    "storage": null,
+    "charging_case": "MagSafe 充电盒（USB-C）",
+    "retail_part_number": "MFHP4CH/A"
+  },
+  "specifications": {
+    "chip": "Apple H2",
+    "charging_case": "MagSafe 充电盒（USB-C），内置 Apple 第二代超宽带技术芯片",
+    "bluetooth_version": "5.3",
+    "storage": null
+  },
+  "specifications_source": "https://www.apple.com.cn/airpods-pro/specs/",
+  "identification": {
+    "user_reported_name": "AirPods Pro3",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "AirPods Pro 3",
+        "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+        "checked_at": "2026-12-01"
+      }
+    ],
+    "matched_official_models": [
+      {
+        "value": "A3063",
+        "kind": "earbud_model_group",
+        "scope": "第三代耳机型号组",
+        "source_ref": "identification"
+      },
+      {
+        "value": "A3064",
+        "kind": "earbud_model_group",
+        "scope": "第三代耳机型号组",
+        "source_ref": "identification"
+      },
+      {
+        "value": "A3065",
+        "kind": "earbud_model_group",
+        "scope": "第三代耳机型号组",
+        "source_ref": "identification"
+      },
+      {
+        "value": "A3122",
+        "kind": "charging_case_model",
+        "scope": "第三代 MagSafe 充电盒（USB-C）",
+        "source_ref": "identification"
+      }
+    ],
+    "matched_retail_part_number": {
+      "value": "MFHP4CH/A",
+      "status": "configuration_match",
+      "basis": "AirPods Pro 3，随附 USB-C 接口 MagSafe 充电盒，默认国行。",
+      "source_ref": "retail_configuration_match",
+      "matched_at": "2026-12-02"
+    }
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "左右两只耳机及开启的 MagSafe 充电盒",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "mesh_count": 55,
+    "triangle_count": 110192,
+    "embedded_texture_count": 7,
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "AirPods_Pro_3.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "publisher": "Apple",
+    "product_url": "https://www.apple.com.cn/airpods-pro/specs/",
+    "official_asset_url": "https://www.apple.com/105/media/us/airpods-pro/2025/7acffb13-4adb-40b1-9393-8f1c99bc6c90/ar/airpods-pro.usdz",
+    "source_sha256": "e39e77471fb84c60c12d14f5449df4f0f4a0dffc281ba3f7ab1068db13164f2a",
+    "conversion": "从 Apple AR 资源导入 Blender，使用验收场景内的双耳和充电盒几何、材质导出 GLB。"
+  },
+  "updated_at": "2026-12-02",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "field_source_refs": {
+    "configuration.retail_part_number": [
+      "retail_configuration_match"
+    ]
+  },
+  "sources": {
+    "identification": {
+      "kind": "official",
+      "url": "https://support.apple.com/zh-cn/109525",
+      "accessed_at": "2026-12-02"
+    },
+    "specifications": {
+      "kind": "official",
+      "url": "https://www.apple.com.cn/airpods-pro/specs/",
+      "accessed_at": "2026-12-02"
+    },
+    "retail_configuration_match": {
+      "kind": "official",
+      "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
+      "accessed_at": "2026-12-02"
+    }
+  }
+}
