@@ -1,6 +1,6 @@
 # 我的设备 · 已确认与待补充信息
 
-完整拥有清单包含 39 类产品及 10 组配件。以下保留已上架模型的拥有记录和型号依据。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
+完整拥有清单包含 43 类产品及 10 组配件。以下保留已上架模型的拥有记录和型号依据。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
 
 截至 2026 年 12 月 2 日，展厅收录 16 件设备，其中 **13 件在役、3 件已退役**，均已确认购入时间。Apple Pencil 二代归入 iPad 的配件，不计入设备数量。未特别说明的销售地区按用户约定记为国行；iPad Pro M2、AirPods Pro 2 Lightning 保留已确认的美版。销售地区不等同于具体购买店铺。
 
