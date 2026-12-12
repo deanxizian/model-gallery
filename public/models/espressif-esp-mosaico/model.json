@@ -1,0 +1,103 @@
+{
+  "id": "espressif-esp-mosaico",
+  "name": "乐鑫 ESP-Mosaico",
+  "subtitle": "ESP32-S31 · 2.16 英寸触摸屏",
+  "description": "搭载 ESP32-S31 的模块化开发板，集成方形触摸屏、麦克风和扬声器，可通过两侧接口和背部触点扩展功能。",
+  "category": "模块化开发板",
+  "brand": "Espressif",
+  "ownership": {
+    "status": "active",
+    "specification": "ESP32-S31 · 同款 2 台",
+    "acquired": "2026年11月"
+  },
+  "order": 36,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "28deg 52deg 150%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "ESP_Mosaico.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "硬件规格",
+      "items": [
+        {
+          "label": "主控芯片",
+          "value": "ESP32-S31 · 双核 RISC-V · 最高 320 MHz"
+        },
+        {
+          "label": "屏幕",
+          "value": "2.16 英寸 · 480 × 480 · QSPI 触摸屏"
+        },
+        {
+          "label": "内存",
+          "value": "16 MB PSRAM"
+        },
+        {
+          "label": "闪存",
+          "value": "16 MB SPI NOR + 1 Gbit SPI NAND"
+        },
+        {
+          "label": "运动传感器",
+          "value": "BMI270 六轴惯性传感器"
+        },
+        {
+          "label": "音频",
+          "value": "ES8311 编解码器、麦克风和扬声器"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "连接与供电",
+      "items": [
+        {
+          "label": "无线连接",
+          "value": "Wi-Fi 6（2.4 GHz）、蓝牙 5.4、IEEE 802.15.4"
+        },
+        {
+          "label": "USB 接口",
+          "value": "USB-C · USB 2.0 High-Speed OTG"
+        },
+        {
+          "label": "侧面扩展",
+          "value": "左右各一组 2 × 10 针排母，间距 2.54 mm"
+        },
+        {
+          "label": "内置电池",
+          "value": "3.7 V · 65 mAh"
+        },
+        {
+          "label": "外部供电",
+          "value": "USB-C · 5 V"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "乐鑫 ESP-Mosaico 硬件指南",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "ESP-Mosaico 官方常见问题",
+      "url": "https://mosaico.ai/zh-hans/faq",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

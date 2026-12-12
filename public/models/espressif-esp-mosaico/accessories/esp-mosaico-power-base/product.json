@@ -1,0 +1,76 @@
+{
+  "id": "esp-mosaico-power-base",
+  "gallery_id": "esp-mosaico-power-base",
+  "name": "磁吸电池底座",
+  "brand": "Espressif",
+  "category": "背挂充电模块",
+  "parent_id": "espressif-esp-mosaico",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年12月",
+    "quantity": 1
+  },
+  "configuration": {
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "battery_mah": 1000,
+    "capacity_approximate": true,
+    "connector": "USB-C",
+    "debug_interface": "UART",
+    "compatible_device": "ESP-Mosaico"
+  },
+  "specifications_source": "https://mosaico.ai/zh-hans/faq",
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Power Base Module",
+        "source_url": "https://mosaico.ai/zh-hans/faq",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "磁吸电池底座单体，含伸出状态的七根弹针",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      44.9,
+      44.9,
+      11.778
+    ],
+    "mesh_count": 38,
+    "triangle_count": 127382,
+    "glb_sha256": "521bd969ca6d1bc9e89f0c615c23a9ecfdc2864143f09df391ad0e3e4e3dad2e",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "ESP_Mosaico_Power_Base.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "authored_geometry": true,
+    "origin": "个人 ESP-Mosaico 成品工程",
+    "exterior": "根据尺寸独立绘制底壳、开孔和橙色盖板。",
+    "note": "外观展示模型。内部布局和丝印含参考绘制的细节，未按实物逐件测绘。",
+    "appearance_approved_on": "2026-12-12"
+  },
+  "updated_at": "2026-12-12",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "ESP-Mosaico 官方常见问题",
+      "url": "https://mosaico.ai/zh-hans/faq",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

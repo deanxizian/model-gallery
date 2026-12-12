@@ -1,14 +1,15 @@
 # 我的设备 · 已确认与待补充信息
 
-完整拥有清单包含 43 类产品及 10 组配件。以下保留已上架模型的拥有记录和型号依据。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
+完整拥有清单包含 44 类产品及 11 组配件。主表中 30 类在役、14 类已退役，其中 18 类已有展厅模型（含 Apple Pencil 第二代）。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
 
-截至 2026 年 12 月 2 日，展厅收录 16 件设备，其中 **13 件在役、3 件已退役**，均已确认购入时间。Apple Pencil 二代归入 iPad 的配件，不计入设备数量。未特别说明的销售地区按用户约定记为国行；iPad Pro M2、AirPods Pro 2 Lightning 保留已确认的美版。销售地区不等同于具体购买店铺。
+截至 2026 年 12 月 12 日，展厅收录 17 款设备，其中 **14 款在役、3 款已退役**，均已确认购入时间。Apple Pencil 二代在展厅中归入 iPad 的配件。未特别说明的销售地区按用户约定记为国行。iPad Pro M2、AirPods Pro 2 Lightning 保留已确认的美版。销售地区和具体购买店铺分别记录。
 
 ## 已确认
 
 | 设备 | 状态 | 我的规格 | 购入时间 |
 | --- | --- | --- | --- |
 | AirPods Pro 3 | 在役 | 第三代 · MagSafe 充电盒（USB-C）· 国行 | 2026年11月 |
+| 乐鑫 ESP-Mosaico | 在役 | ESP32-S31 · 同款 2 台 · 国行 | 2026年11月 |
 | Mac Studio · M5 Max | 在役 | 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD · 国行 | 2026年10月22日 |
 | DJI Osmo Pocket 3 | 在役 | 标准版 · 国行 | 2024年1月15日 |
 | 阅星瞳 X3 | 在役 | 白色 · 原装随附 16 GB 存储卡 | 2026年7月 |
@@ -24,6 +25,8 @@
 | AirPods Pro 2 · Lightning | 在役 | 白色 · 2022 Lightning 充电盒 · 美版 | 2022年10月 |
 | M5Stack StickS3 | 在役 | 灰色 · 蓝色按键 · 8 MB Flash · 8 MB PSRAM · 国行 | 2026年7月 |
 | AirTag 第一代 | 在役 | 白色 · 四件装 · 国行 | 2021年12月 |
+
+ESP-Mosaico 磁吸电池底座 1 个，国行，2026年12月购入，在役。
 
 Apple Pencil 第二代在役，白色、国行，归属于 iPad Pro M2；按用户要求统一记为 **2025年4月购入**，不另设取得方式标签。配件页面记录自己的购入时间与地区，不能套用 iPad 的 2024年8月或美版信息。
 
