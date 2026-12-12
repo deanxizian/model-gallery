@@ -1,0 +1,125 @@
+{
+  "id": "iphone-x-silver",
+  "gallery_id": "iphone-x-silver",
+  "name": "iPhone X",
+  "brand": "Apple",
+  "category": "智能手机",
+  "parent_id": null,
+  "ownership": {
+    "status": "retired",
+    "acquired": "约2017年11月",
+    "specification": "银色 · 国行"
+  },
+  "configuration": {
+    "color": {
+      "zh_CN": "银色",
+      "en": "Silver"
+    },
+    "storage": null,
+    "memory_gb": null,
+    "sales_region": "中国大陆（国行）",
+    "retail_part_number": null,
+    "connectivity_variant": null
+  },
+  "specifications": {
+    "storage": null,
+    "display_inches": 5.8,
+    "display_type": "OLED",
+    "resolution_px": [
+      2436,
+      1125
+    ],
+    "ppi": 458,
+    "chip": "A11 Bionic",
+    "height_mm": 143.6,
+    "width_mm": 70.9,
+    "depth_mm": 7.7,
+    "weight_g": 174
+  },
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "matched_retail_part_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "iPhone X · 银色",
+        "source_url": "https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "technical_specifications",
+        "value": "iPhone X",
+        "source_url": "https://support.apple.com/zh-cn/111864",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "specifications_source": "https://support.apple.com/zh-cn/111864",
+  "sources": [
+    {
+      "kind": "official",
+      "label": "Apple 技术规格",
+      "url": "https://support.apple.com/zh-cn/111864",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Apple 发布资料",
+      "url": "https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "银色 iPhone X 单机，含侧键与后置双摄",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      71.78,
+      8.881,
+      143.557
+    ],
+    "mesh_count": 1,
+    "triangle_count": 141163,
+    "glb_sha256": "caba61d5d12115b78bad2397d42dd6198a3834cb0620f62c0686cf25f36792cb",
+    "blend_sha256": "a6b3a20f0d5422d7664e4e38dd5740c7d68d930df59798ec927af3ce86219b36",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "iPhone_X_Silver.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "author": "aliartist3d",
+    "source_url": "https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle",
+    "source_id": "2157944",
+    "terms": "https://www.cgtrader.com/pages/terms-and-conditions",
+    "model_dimensions_mm": {
+      "height": 143.557,
+      "width_excluding_buttons": 70.914,
+      "depth_excluding_camera": 7.7,
+      "camera_protrusion": 1.181
+    },
+    "verified_1_to_1": false,
+    "listing_license": "CGTrader Editorial License (no AI)",
+    "distribution_basis": "作者另行许可本展厅公开分发，藏品所有人于 2026-12-13 确认。",
+    "attribution": "aliartist3d · CGTrader",
+    "source_object": "IPhone X.001 · Silver",
+    "adaptation": "保留单机网格、原始坐标与锁屏贴图。GLB 适配玻璃和屏幕亮度，按原标志与字样的面投影在背板材质中补绘同样的图案，减少重叠闪烁。",
+    "environment": {
+      "name": "Artist Workshop",
+      "source_url": "https://polyhaven.com/a/artist_workshop",
+      "license": "CC0"
+    }
+  },
+  "unconfirmed_fields": [
+    "storage",
+    "confirmed_unit_model_number",
+    "retail_part_number"
+  ],
+  "updated_at": "2026-12-13"
+}

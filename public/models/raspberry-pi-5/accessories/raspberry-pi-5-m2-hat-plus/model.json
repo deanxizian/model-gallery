@@ -1,0 +1,86 @@
+{
+  "id": "raspberry-pi-5-m2-hat-plus",
+  "parentId": "raspberry-pi-5",
+  "name": "M.2 HAT+",
+  "subtitle": "Raspberry Pi 5 · PCIe 2.0 ×1",
+  "description": "通过排线连接树莓派 5 的 PCIe 接口，可安装 2230 或 2242 规格的 M.2 M Key 设备。",
+  "category": "M.2 扩展板",
+  "order": 2,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "24deg 31deg 140%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "M2-HAT-Plus.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "拥有记录",
+      "items": [
+        {
+          "label": "使用状态",
+          "value": "在役"
+        },
+        {
+          "label": "购入时间",
+          "value": "约2024年7月"
+        },
+        {
+          "label": "数量",
+          "value": "1 块"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "扩展接口",
+      "items": [
+        {
+          "label": "适配设备",
+          "value": "Raspberry Pi 5"
+        },
+        {
+          "label": "主板连接",
+          "value": "PCIe 2.0 ×1"
+        },
+        {
+          "label": "插槽",
+          "value": "M.2 M Key"
+        },
+        {
+          "label": "支持尺寸",
+          "value": "2230、2242"
+        },
+        {
+          "label": "峰值传输速率",
+          "value": "500 MB/s"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "M.2 HAT+ 产品规格",
+      "url": "https://www.raspberrypi.com/products/m2-hat-plus/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "M.2 HAT+ 发布公告",
+      "url": "https://www.raspberrypi.com/news/m-2-hat-on-sale-now-for-12/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

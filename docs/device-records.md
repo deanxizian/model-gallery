@@ -1,30 +1,35 @@
 # 我的设备 · 已确认与待补充信息
 
-完整拥有清单包含 44 类产品及 11 组配件。主表中 30 类在役、14 类已退役，其中 18 类已有展厅模型（含 Apple Pencil 第二代）。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
+完整拥有清单包含 48 类产品及 14 组配件。主表中 34 类在役、14 类已退役，其中 21 类已有展厅模型（含 Apple Pencil 第二代）。另有 4 组自有配件提供模型。[设备与配件记录](records/digital_products.md) · [结构化清单](records/digital_products.json)
 
-截至 2026 年 12 月 12 日，展厅收录 17 款设备，其中 **14 款在役、3 款已退役**，均已确认购入时间。Apple Pencil 二代在展厅中归入 iPad 的配件。未特别说明的销售地区按用户约定记为国行。iPad Pro M2、AirPods Pro 2 Lightning 保留已确认的美版。销售地区和具体购买店铺分别记录。
+截至 2026 年 12 月 13 日，展厅收录 20 款设备，其中 **16 款在役、4 款已退役**。iPhone X 的购入月份按开售月估记。Apple Pencil 二代在展厅中归入 iPad 的配件。未特别说明的销售地区按用户约定记为国行。iPad Pro M2、AirPods Pro 2 Lightning 保留已确认的美版。销售地区和具体购买店铺分别记录。
 
 ## 已确认
 
 | 设备 | 状态 | 我的规格 | 购入时间 |
 | --- | --- | --- | --- |
 | AirPods Pro 3 | 在役 | 第三代 · MagSafe 充电盒（USB-C）· 国行 | 2026年11月 |
-| 乐鑫 ESP-Mosaico | 在役 | ESP32-S31 · 同款 2 台 · 国行 | 2026年11月 |
+| 乐鑫 ESP-Mosaico | 在役 | ESP32-S31 · 1 台 · 国行 | 2026年11月 |
 | Mac Studio · M5 Max | 在役 | 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD · 国行 | 2026年10月22日 |
 | DJI Osmo Pocket 3 | 在役 | 标准版 · 国行 | 2024年1月15日 |
 | 阅星瞳 X3 | 在役 | 白色 · 原装随附 16 GB 存储卡 | 2026年7月 |
 | iPhone 17 | 在役 | 黑色 · 512 GB · 国行 | 2025年10月 |
 | MacBook Air 15 英寸 · M5 | 在役 | 银色 · 16 GB 内存 · 512 GB SSD · 标准中英文键盘 · 国行 | 2026年5月 |
+| 树莓派 5 | 在役 | 8 GB 内存 · 国行 | 2023年12月 |
 | Apple Watch Ultra 2 | 在役 | 原色钛金属 · 49 毫米 · 钛金属米兰尼斯表带 M 码 · 国行 | 2023年11月 |
 | Studio Display 2026 | 在役 | 银色 · 标准玻璃 · 可调倾斜度支架 · 国行 | 2026年7月 |
 | Siri Remote 第三代 | 在役 | 银色 · 国行 | 2026年8月 |
 | iPad Pro 12.9 英寸 · M2 | 在役 | 深空灰色 · 128 GB · Wi-Fi + 蜂窝网络 · 美版 | 2024年8月 |
+| 树莓派 4B | 在役 | 8 GB 内存 · 国行 | 2022年11月 |
 | iPhone 13 Pro | 已退役 | 远峰蓝色 · 256 GB · 国行 | 2022年11月 |
 | Apple Watch Series 6 | 已退役 | 深空灰色 · 44 毫米 · GPS · 煤灰色 Nike 运动表带 M/L · 国行 | 2021年3月 |
 | AirPods Pro 初代 | 已退役 | 白色 · 2019 无线充电盒 · 国行 | 2019年10月 |
 | AirPods Pro 2 · Lightning | 在役 | 白色 · 2022 Lightning 充电盒 · 美版 | 2022年10月 |
 | M5Stack StickS3 | 在役 | 灰色 · 蓝色按键 · 8 MB Flash · 8 MB PSRAM · 国行 | 2026年7月 |
 | AirTag 第一代 | 在役 | 白色 · 四件装 · 国行 | 2021年12月 |
+| iPhone X | 已退役 | 银色 · 国行 | 约2017年11月 |
+
+树莓派 4B 的 Sense HAT V2 于 2022年11月购入。树莓派 5 的 Active Cooler 于 2023年12月购入，M.2 HAT+ 约于 2024年7月后配。三件均为国行、在役。
 
 ESP-Mosaico 磁吸电池底座 1 个，国行，2026年12月购入，在役。
 

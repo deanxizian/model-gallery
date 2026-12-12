@@ -1,6 +1,6 @@
 # 藏品型号、规格与三维模型核对
 
-2026-12-12 复核[清单](digital_products.md)中的 44 类产品和 11 组配件。18 类产品和 1 组配件已有展厅模型，余下 26 类产品尚未收录。厂商资料用于核对规格，第三方预览与卖家标注仅供初筛。
+2026-12-13 更新[清单](digital_products.md)中的 48 类产品和 14 组配件。21 类产品和 4 组配件已有展厅模型，27 类产品尚未收录。厂商资料用于核对规格，第三方预览与卖家标注仅供初筛。
 
 ## 产品
 
@@ -22,7 +22,7 @@
 | 14 | M5Stack StickS3 | K150 StickS3，ESP32-S3 系列，8 MB Flash、8 MB PSRAM，1.14 英寸 LCD。 | [开发文档](https://docs.m5stack.com/en/core/StickS3) | 官方 CAD 外壳与按实物补建的细节。 [已有模型档案](../../public/models/m5stack-sticks3/model.json) |
 | 15 | iPhone 7 Plus | 黑色，磨砂铝金属机身，5.5 英寸屏、A10 Fusion、后置双摄。2016 年 9 月 16 日在中国大陆开售，按开售当月登记。容量待补。 | [技术规格](https://support.apple.com/zh-cn/111953)、[中国大陆发售资料](https://www.apple.com.cn/newsroom/2016/09/07Apple-Introduces-iPhone-7-iPhone-7-Plus-The-Best-Most-Advanced-iPhone-Ever/) | [磨砂黑双摄款](https://www.cgtrader.com/3d-models/electronics/phone/apple-iphone-7-plus-matte-black)需购买。[GrabCAD 候选](https://polyzon.org/en/model/grabcad/gc-apple-iphone-7-plus-1)的配色和部件尺寸待核。 |
 | 16 | iPhone 5s | 银色，4 英寸 Retina、A7 和 Touch ID。2013 年 9 月在中国大陆开售。本人于 2014 年 6 月购入。容量与实机 A 型号待补。 | [技术规格](https://support.apple.com/zh-cn/111973)、[中国大陆发售资料](https://www.apple.com.cn/newsroom/2013/09/23First-Weekend-iPhone-Sales-Top-Nine-Million-Sets-New-Record/) | [银色 5s / SE](https://blendswap.com/blend/25191)有 Blender 工程，CC0，下载需登录，未确认是否与 5s 完全一致。此前的[另一份网格](https://sketchfab.com/3d-models/2a8b3bd5333d4f1899a67d5dca6b24ab)按官方高度 123.8 mm 等比缩放后宽 59.68 mm，较标称 58.6 mm 多 1.08 mm，已淘汰。 |
-| 17 | iPhone X | 银色，5.8 英寸 OLED、A11 仿生、后置竖排双摄。2017 年 9 月发布，11 月 3 日开售。按开售月估记为 2017 年 11 月。容量待补。 | [技术规格](https://support.apple.com/zh-cn/111864)、[中国大陆发售资料](https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/) | [银色款 Blender 工程](https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle)免费，下载需登录。此前的[另一份网格](https://sketchfab.com/3d-models/3e0d1db2a5234c929ba7608680e7385d)按官方高度 143.6 mm 等比缩放后宽 72.05 mm，较标称 70.9 mm 多 1.15 mm，已淘汰。 |
+| 17 | iPhone X | 银色，5.8 英寸 OLED、A11 仿生、后置竖排双摄。2017 年 9 月发布，11 月 3 日开售。按开售月估记为 2017 年 11 月。容量待补。 | [技术规格](https://support.apple.com/zh-cn/111864)、[中国大陆发售资料](https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/) | [模型档案](../../public/models/iphone-x-silver/product.json)。[aliartist3d 银色款](https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle)已通过外观验收。机身高 143.557 mm、宽 70.914 mm、厚 7.700 mm，后摄凸起较参考图低约 0.059 mm。此前的[另一份网格](https://sketchfab.com/3d-models/3e0d1db2a5234c929ba7608680e7385d)按官方高度 143.6 mm 等比缩放后宽 72.05 mm，较标称 70.9 mm 多 1.15 mm，已淘汰。 |
 | 18 | iPad Pro（9.7 英寸） | 玫瑰金色，A9X 芯片。按 2016 年 3 月首发月估记。首批国行发售信息对应 WLAN 版，实机网络版本和容量待补。 | [技术规格](https://support.apple.com/zh-cn/111965)、[中国大陆发售资料](https://www.apple.com.cn/newsroom/2016/03/21Apple-Introduces-9-7-inch-iPad-Pro/) | [玫瑰金整机](https://free3d.com/3d-model/apple-ipad-pro-9-7-rose-gold-9674.html)为付费模型，需按实机网络版本核对天线和卡槽。 |
 | 19 | iMac 27 英寸（2019 款） | 2019 款 27 英寸 Retina 5K iMac，机型标识符 iMac19,1，分辨率 5120 × 2880。处理器、内存和存储待补。 | [机型识别](https://support.apple.com/zh-cn/108054)、[技术规格](https://support.apple.com/zh-cn/111998) | [2019 款 27 英寸模型](https://sketchfab.com/3d-models/d75f27d32d8a4ec8adacdf39d0b4a848)仅展示。[免费版](https://sketchfab.com/3d-models/apple-imac-ba474409e8044e01b3cf43de0c43c121)作者未确定年份，发布时间早于 2019 款。 |
 | 20 | AirPods 第一代 | 第一代耳机对应 A1523、A1722，搭载 W1 芯片。2016 年推出，本人回忆约在 2017 年 11 月购入。充电盒实机编号待核。 | [机型识别](https://support.apple.com/zh-cn/109525)、[发布资料](https://www.apple.com.cn/newsroom/2016/09/07Apple-Reinvents-the-Wireless-Headphone-with-AirPods/) | [标为初代的付费模型](https://www.cgtrader.com/3d-models/electronics/audio/airpods-1)预览含双耳与开盖充电盒，未给出分件尺寸。[单耳扫描](https://sketchfab.com/3d-models/184391fb55174ceea2495c579cb18e77)不完整。 |
@@ -41,15 +41,19 @@
 | 33 | AirPods Pro 3 | AirPods Pro 3，H2 耳机芯片。耳机型号组 A3063、A3064、A3065，USB-C MagSafe 充电盒 A3122。 | [技术规格](https://www.apple.com.cn/airpods-pro/specs/)、[机型资料](https://support.apple.com/zh-cn/109525) | Apple 官方左右耳和开盖充电盒。 [已有模型档案](../../public/models/airpods-pro-3/model.json) |
 | 34 | Mac Studio · M5 Max | Mac Studio 的 M5 Max 基础配置为 18 核 CPU、32 核 GPU、36 GB 统一内存、512 GB SSD。 | [技术规格](https://www.apple.com.cn/mac-studio/specs/)、[机型资料](https://www.apple.com.cn/mac-studio/) | Apple 官方机身外观。 [已有模型档案](../../public/models/mac-studio-m5-max/model.json) |
 | 35 | 罗技 MX Master 3 | 2019 年发布的 MX Master 3，MagSpeed 电磁滚轮，最高 4000 DPI 的 Darkfield 传感器。实机配色与零售编号待补。 | [罗技发布资料](https://news.logitech.com/press-releases/news-details/2019/Logitech-Enables-Advanced-Users-to-Achieve-Peak-Performance-with-MX-Master-3-and-MX-Keys/default.aspx) | [整鼠扫描](https://sketchfab.com/3d-models/logitech-mx-master-3-scan-f0295665d86e4e12afd1398905fc189b)和[上轮扫描件](https://www.thingiverse.com/thing:5950945)均缺乏清晰的滚轮及按键细节。[另一款 Blender 模型](https://sketchfab.com/3d-models/mx-master-3-logitech-mouse-39102bee1881430d88c0f20e3ee65f53)仅展示。 |
-| 36 | 罗技 MX Keys | 2019 年发布的 MX Keys，全尺寸背光无线键盘，支持多设备切换。具体键位布局与版本待补。 | [罗技发布资料](https://news.logitech.com/press-releases/news-details/2019/Logitech-Enables-Advanced-Users-to-Achieve-Peak-Performance-with-MX-Master-3-and-MX-Keys/default.aspx) | [全尺寸 MX Keys](https://sketchfab.com/3d-models/logitech-mx-keys-67901d82781f48349f1f61ce78a6b6e0)有数字键区，键帽符号来自照片。下载需登录，实机布局和键帽凹面尺寸未核。 |
+| 36 | 罗技 MX Keys | 2019 年发布的全尺寸背光无线键盘，宽 430 mm、深 132 mm、高 21 mm。实机键位布局与版本待补。 | [罗技发布资料](https://news.logitech.com/press-releases/news-details/2019/Logitech-Enables-Advanced-Users-to-Achieve-Peak-Performance-with-MX-Master-3-and-MX-Keys/default.aspx) · [官方规格](https://support.logi.com/hc/en-150/articles/360035270353-Specs-MX-Keys-Wireless-Illuminated-Keyboard) | Blender 核验的两款模型均为 108 键，未收录。[ArkinRS](https://sketchfab.com/3d-models/logitech-mx-keys-67901d82781f48349f1f61ce78a6b6e0) 的字母键凹面由法线贴图模拟。[Kelebra](https://sketchfab.com/3d-models/logitech-mx-keys-set-web3d-product-viz-59ca4c3dd46145128fd6e112b85035c9) 的键面字符悬空，数字区 4、5、6 键帽网格重复。 |
 | 37 | 零刻 EQ13 | 零刻知识库同时列有 EQ13 N100/N200。已确认的本机为 N100，4 核 4 线程，最高 3.40 GHz。内存和 SSD 待补。 | [零刻知识库](https://doc.bee-link.com.cn/shelves/eq13-n100n200)、[Intel 规格](https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html) | [零刻 N100 参考件](https://marathon-os.com/library/beelink-mini-pc-12th-gen-intel-alder-lake-n100-6a2b56f809c024481e624b38)未标明 EQ13，无法确认机壳、前后接口和散热孔。 |
-| 38 | 乐鑫 ESP-Mosaico | ESP32-S31，2.16 英寸 480 × 480 方形触摸屏。两台同款。 | [乐鑫开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html) | [主机模型档案](../../public/models/espressif-esp-mosaico/model.json) · [外观核对](#esp-mosaico) |
+| 38 | 乐鑫 ESP-Mosaico | ESP32-S31，2.16 英寸 480 × 480 方形触摸屏。 | [乐鑫开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html) | [主机模型档案](../../public/models/espressif-esp-mosaico/model.json) · [外观核对](#esp-mosaico) |
 | 39 | Xbox 无线控制器 | 微软中国商城名称为“极地行动”（Arctic Camo），白灰迷彩，配备专用共享按钮和混合式方向键。本人称“北极彩”，确认是较新一代，按配色及购入时间匹配 Xbox Series X/S 同代款。 | [微软中国商城](https://www.microsoftstore.com.cn/accessories/xbox-wireless-controller-arctic-camo-merlin)、[Xbox 发布资料](https://news.xbox.com/en-us/2024/03/26/arctic-camo-special-edition/) | [极地行动特别版](https://3dexport.com/3d-model-xbox-series-x-s-arctic-camo-special-edition-controller-566522)的预览有专用共享键、混合式方向键与灰白迷彩。需购买，未验证握把曲面和纹理。 |
 | 40 | Kindle Paperwhite 二代 | 2013 年的第二款 Paperwhite 在亚马逊设备表中列为 Kindle 整体第 6 代。日版、无广告和约 2013 年购入依本人记录，具体 SKU 待核。 | [日本设备识别](https://digprjsurvey.amazon.co.jp/csad/help/node/GK33S847NN4V6Y83) | 有[标明 Paperwhite 2 的扫描展示](https://sketchfab.com/3d-models/kindle-paperwhite-2-8e0240b7fb054fd6b46817ce01c7f496)和[2013 年款付费模型](https://3dmodels.org/de/3d-models/amazon-kindle-paperwhite-2013/)。 |
 | 41 | 韶音 OpenRun Pro 2 | OpenRun Pro 2 的 S820 标准款，骨传导中高频与气传导低频双单元，最长 12 小时，IP55。黑灰色为本人描述。 | [韶音产品页](https://www.shokz.com.cn/openRunPro2)、[S820／S821 说明书](https://userguide.shokz.net/upload/user/20240828/fa537b3d6d5b1d20fc1e95de8ece8f4c.pdf) | 查到 OpenRun Pro 2 替换按键和挂架。未取得包含耳挂与后挂的 S820 整机。 |
 | 42 | Stryd Duo | 2023 款 Duo 是两只 Next Gen Stryd。官方代际表对应 Model 26–27，支持双脚数据及 Footpath。两只实机各自编号待补。 | [Stryd 代际表](https://help.stryd.com/en/articles/6879056-stryd-pod-technical-specifications-and-faq)、[Duo 发布资料](https://blog.stryd.com/2023/10/26/introducing-stryd-duo-stryd-footpath/) | 查到[鞋夹设计](https://speakcad.com/library/stryd-foot-pod-shoe-clip-spare)。未取得 Next Gen 传感器本体的精细模型。 |
 | 43 | Polar Verity Sense | Verity Sense 光学心率传感器，官方入门手册列型号 4J。支持 Bluetooth 与 ANT+，连续训练最长 30 小时。灰色为臂带颜色。 | [Polar 技术规格](https://support.polar.com/e_manuals/verity-sense/polar-verity-sense-user-manual-english/technical-specifications.htm)、[含型号的入门手册](https://support.polar.com/e_manuals/verity-sense/polar-verity-sense-getting-started-guide-francais.pdf) | 查到[泳镜夹](https://cults3d.com/en/3d-model/various/polar-verity-sense-swimming-holder)。未取得含光学传感器与灰色臂带的整套模型。 |
 | 44 | HomePod mini 2 | 绿色国行款，官网对应零售部件号 MGHL4CH/A，实物包装编号待核。高 84.3 毫米，宽 97.9 毫米，重 335 克。 | [Apple 技术规格](https://www.apple.com.cn/homepod-mini/specs/)、[中国大陆商店绿色款](https://www.apple.com.cn/shop/buy-homepod/homepod-mini/mghl4ch/a) | 官网的绿色款预览为图片。[Apple 尺寸图](https://developer.apple.com/download/files/accessories/dimensional-drawings/homepod-mini-2.pdf)为二维 PDF。[绿色付费款](https://www.turbosquid.com/3d-models/3d-apple-homepod-mini-2-model-2643098)靠贴图表现编织纹，预览未见电源线，已排除。 |
+| 45 | 渴创 Keychron J5 Ultra 8K | 全尺寸机械键盘，黑色、108 键由本人确认。 | [Keychron 产品页](https://www.keychron.co.th/products/keychron-j5-ultra-8k-wireless-gaming-mechanical-keyboard)、[Keychron 兼容列表](https://www.keychron.com/products/keychron-silk-pom-switch) | [官方硬件设计库](https://github.com/Keychron/Keychron-Keyboards-Hardware-Design/blob/main/README.md)列有普通 J5，未见 J5 Ultra 8K 整机。 |
+| 46 | 罗技 MX Master 4 | 黑色无线鼠标，支持触觉反馈、MagSpeed 电磁滚轮和最高 8000 DPI 追踪。 | [罗技产品页](https://www.logitech.com/zh-cn/shop/p/mx-master-4)、[配色与规格](https://news.logitech.com/press-releases/news-details/2025/Remastering-an-Icon-Introducing-Logitech-MX-Master-4/default.aspx) | [黑色款](https://www.cgtrader.com/3d-models/electronics/computer/logitech-mx-master-4-ergonomic-wireless-mouse-black)为付费模型，尺寸未实测。 |
+| 47 | 树莓派 4B | 本人确认 8 GB LPDDR4，BCM2711。 | [产品规格](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)、[8 GB 参考板](https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/) | [模型档案](../../public/models/raspberry-pi-4-model-b/product.json)。个人工程的 8 GB 外观副本，实机批次未核。 |
+| 48 | 树莓派 5 | BCM2712，8 GB LPDDR4X。 | [技术规格](https://www.raspberrypi.com/products/raspberry-pi-5/)、[尺寸图](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) | [模型档案](../../public/models/raspberry-pi-5/product.json)。[官方带丝印 STEP](https://pip.raspberrypi.com/categories/892-raspberry-pi-5)，板框 85 × 56 mm，安装孔距 58 × 49 mm，孔径 2.7 mm。背面标识与实机批次未核。 |
 
 ## 已确认拥有的配件
 
@@ -66,6 +70,9 @@
 | 9 | Pocket 3 收纳包 | Pocket 3 Carrying Bag 用于收纳相机和随行配件。本人为购机后另购。 | [官方资料](https://store.dji.com/product/osmo-pocket-3-carrying-bag) | 未找到可核对包体、分隔和拉链的精细模型。 |
 | 10 | Pocket 3 三脚架 | 官方 Osmo Mini Tripod 使用 1/4 英寸螺纹。实物确有三脚架，具体款式和随附或另购待核。 | [官方资料](https://store.dji.com/product/osmo-mini-tripod) | [含 Osmo Mini Tripod 的套装](https://www.turbosquid.com/FullPreview/2147167)由作者标为中等精度，实物型号也未确定。 |
 | 11 | ESP-Mosaico 磁吸电池底座 | 电池容量约 1000 mAh，使用磁吸触点与主机连接。 | [乐鑫常见问题](https://mosaico.ai/zh-hans/faq) | [底座模型档案](../../public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/model.json) |
+| 12 | 树莓派 4B · Sense HAT V2 | 本人确认 V2，含颜色与亮度传感器、8 × 8 RGB 点阵和五向摇杆。 | [官方文档](https://www.raspberrypi.com/documentation/accessories/sense-hat.html) | [模型档案](../../public/models/raspberry-pi-4-model-b/accessories/raspberry-pi-4-sense-hat/product.json)。个人 V2 工程。 |
+| 13 | 树莓派 5 · Active Cooler 主动散热器 | 双卡销固定，铝制散热片和温控离心风扇。 | [官方产品页](https://www.raspberrypi.com/products/active-cooler/) | [模型档案](../../public/models/raspberry-pi-5/accessories/raspberry-pi-5-active-cooler/product.json)。个人工程，带线束、导热垫与卡销。 |
+| 14 | 树莓派 5 · M.2 HAT+ | 通过 PCIe 2.0 连接 M.2 设备，单独登记扩展板。 | [官方规格](https://www.raspberrypi.com/products/m2-hat-plus/)、[发布公告](https://www.raspberrypi.com/news/m-2-hat-on-sale-now-for-12/) | [模型档案](../../public/models/raspberry-pi-5/accessories/raspberry-pi-5-m2-hat-plus/product.json)。[官方 STEP](https://pip.raspberrypi.com/categories/1000-raspberry-pi-m-2-m-key-hat)，个人工程补绘双面丝印。 |
 
 ## 阅星瞳 X3 的两项本地记录
 
@@ -77,11 +84,17 @@ P22 一体式充电底座是个人设计。Type-C 磁吸转接头沿用实物测
 
 [乐鑫主机外壳](https://mosaico.ai/zh-hans/hardware/bzWKymkXPu95)与[底座外壳](https://makerworld.com/zh/models/3716860-esp-mosaico-battery-base-module#profileId-4272691)用于本地组合工程。展厅版按尺寸单独绘制外壳，主机和底座各提供独立的 Blender 工程与 GLB。两件外观已于 2026-12-12 确认。将 GLB 导回 Blender 核对，顶点位置最大偏差小于 0.00001 mm。内部布局、线束与丝印含示意细节，未按实物逐件测绘。
 
+## 树莓派
+
+4B 原工程参考 2019 年的 4 GB 主板，部分接口和芯片封装来自[社区 STEP](https://github.com/virtualritz/monster-step-viewer/blob/cd046b792cf76fad5aca712c9ba2773948b05056/step-files/Raspberry%20Pi%204%20Model%20B.STEP)。展厅副本参照官方 8 GB 样板调整内存丝印与供电区域。D9ZCL 为参考板标识，元件位置按照片估算，未据此登记实机芯片批次。
+
+2026-12-13 核验两块主板和三件配件。五件 GLB 回读后与各自 Blender 工程三角面数一致，双向最近顶点最大偏差小于 0.00002 mm。此项核验仅覆盖导出精度，整机与实物的 1:1 还原程度待验收。
+
 ## 1:1 模型验收结果
 
 2026-12-12 完成 ESP-Mosaico 主机与磁吸电池底座的外观验收。整机 1:1 精度尚未核实。HomePod mini 2 的[中国大陆产品页](https://www.apple.com.cn/homepod-mini/)、[美国产品页](https://www.apple.com/homepod-mini/)和[开发者 Quick Look 示例库](https://developer.apple.com/augmented-reality/quick-look/)均未发现该款公开的 USDZ 或 GLB。第三方绿色款标注宽 97.8 mm，苹果技术规格列为 97.9 mm。
 
-2026-12-03 送验的 iPhone 5s、iPhone X 和 WH-1000XM5 候选均已淘汰，原因见[产品表](#产品)。
+2026-12-03 送验的 iPhone 5s、iPhone X 和 WH-1000XM5 候选均已淘汰。2026-12-13 收录的银色 iPhone X 来自另一份工程。机身尺寸按苹果规格保留一位小数时相符，后摄凸起差异见[产品表](#产品)。
 
 两台 iPhone 均按网格实际顶点计算外边界，只统一缩放一次来对齐官方高度。宽度包含模型突出部件，表中差值是模型外边界与官方标称宽的比较。未用分轴拉伸凑数。
 

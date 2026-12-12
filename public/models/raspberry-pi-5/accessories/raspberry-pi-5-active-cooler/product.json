@@ -1,0 +1,77 @@
+{
+  "id": "raspberry-pi-5-active-cooler",
+  "gallery_id": "raspberry-pi-5-active-cooler",
+  "name": "Active Cooler 主动散热器",
+  "brand": "Raspberry Pi",
+  "category": "主动散热器",
+  "parent_id": "raspberry-pi-5",
+  "ownership": {
+    "status": "active",
+    "acquired": "2023年12月",
+    "quantity": 1
+  },
+  "configuration": {
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "compatible_device": "Raspberry Pi 5",
+    "heatsink": "aluminium",
+    "fan": "PWM blower",
+    "voltage_v": 5,
+    "connector_pins": 4,
+    "mounting": "Two spring-loaded push pins"
+  },
+  "specifications_source": "https://www.raspberrypi.com/products/active-cooler/",
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi Active Cooler",
+        "source_url": "https://www.raspberrypi.com/products/active-cooler/",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "主动散热器，含叶轮、卡销、导热垫和四线插头",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      77.914,
+      43.17283,
+      13.7
+    ],
+    "mesh_count": 28,
+    "blend_mesh_count": 28,
+    "triangle_count": 153766,
+    "glb_sha256": "7d3523b392e01309f2d0aae303e8b9c45d0cb299a9490a10630a5acb3382b162",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Active-Cooler.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "Raspberry-Pi-5-Active-Cooler.blend",
+    "authored_geometry": true,
+    "exterior": "个人工程的独立散热器，卡销处于未安装状态。",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-13",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "Active Cooler 产品规格",
+      "url": "https://www.raspberrypi.com/products/active-cooler/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

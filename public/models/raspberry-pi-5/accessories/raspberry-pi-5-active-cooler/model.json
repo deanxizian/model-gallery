@@ -1,0 +1,79 @@
+{
+  "id": "raspberry-pi-5-active-cooler",
+  "parentId": "raspberry-pi-5",
+  "name": "Active Cooler 主动散热器",
+  "subtitle": "Raspberry Pi 5 · 温控风扇",
+  "description": "两枚弹簧卡销把铝制散热片固定在主板上，离心风扇随处理器温度调节转速。",
+  "category": "主动散热器",
+  "order": 1,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "25deg 37deg 140%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Active-Cooler.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "拥有记录",
+      "items": [
+        {
+          "label": "使用状态",
+          "value": "在役"
+        },
+        {
+          "label": "购入时间",
+          "value": "2023年12月"
+        },
+        {
+          "label": "数量",
+          "value": "1 个"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "散热与连接",
+      "items": [
+        {
+          "label": "适配设备",
+          "value": "Raspberry Pi 5"
+        },
+        {
+          "label": "散热片",
+          "value": "铝制"
+        },
+        {
+          "label": "风扇",
+          "value": "PWM 调速离心风扇"
+        },
+        {
+          "label": "供电",
+          "value": "5 V · 4 针风扇接口"
+        },
+        {
+          "label": "安装方式",
+          "value": "双弹簧卡销"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Active Cooler 产品规格",
+      "url": "https://www.raspberrypi.com/products/active-cooler/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

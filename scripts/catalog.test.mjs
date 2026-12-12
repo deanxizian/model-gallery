@@ -709,6 +709,7 @@ test('products sort by purchase date newest first without changing accessory ord
 test('purchase sorting supports partial dates and keeps impossible calendar dates last', () => {
   const products = [
     '2024年',
+    '约2024年1月',
     '2024年2月',
     '2024-02-29',
     '2024年2月28日',
@@ -726,6 +727,7 @@ test('purchase sorting supports partial dates and keeps impossible calendar date
       '2024-02-29',
       '2024年2月28日',
       '2024年2月',
+      '约2024年1月',
       '2024年',
       '2024-02-30',
       '2024年13月',

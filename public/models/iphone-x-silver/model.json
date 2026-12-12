@@ -1,0 +1,111 @@
+{
+  "id": "iphone-x-silver",
+  "name": "iPhone X",
+  "subtitle": "银色 · 国行",
+  "description": "iPhone X 采用 5.8 英寸 OLED 全面屏和面容 ID，银色款配备抛光不锈钢边框和玻璃背板。",
+  "category": "智能手机",
+  "brand": "Apple",
+  "order": 39,
+  "ownership": {
+    "status": "retired",
+    "acquired": "约2017年11月",
+    "specification": "银色 · 国行"
+  },
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "iPhone_X_Silver.blend"
+    }
+  ],
+  "source": {
+    "label": "aliartist3d · CGTrader",
+    "url": "https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle"
+  },
+  "specGroups": [
+    {
+      "title": "机身与版本",
+      "items": [
+        {
+          "label": "外观",
+          "value": "银色"
+        },
+        {
+          "label": "存储容量",
+          "value": null
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        },
+        {
+          "label": "机身尺寸",
+          "value": "143.6 × 70.9 × 7.7 毫米"
+        },
+        {
+          "label": "重量",
+          "value": "174 克"
+        },
+        {
+          "label": "硬件型号",
+          "value": null
+        },
+        {
+          "label": "零售部件号",
+          "value": null
+        }
+      ]
+    },
+    {
+      "title": "显示与硬件",
+      "items": [
+        {
+          "label": "显示屏",
+          "value": "5.8 英寸超视网膜高清显示屏 · OLED"
+        },
+        {
+          "label": "分辨率",
+          "value": "2436 × 1125 像素 · 458 ppi"
+        },
+        {
+          "label": "芯片",
+          "value": "A11 仿生"
+        },
+        {
+          "label": "后置摄像头",
+          "value": "1200 万像素广角和长焦双摄"
+        },
+        {
+          "label": "前置摄像头",
+          "value": "700 万像素原深感摄像头"
+        },
+        {
+          "label": "身份验证",
+          "value": "面容 ID"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Apple 技术规格",
+      "url": "https://support.apple.com/zh-cn/111864",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Apple 发布资料",
+      "url": "https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "cameraOrbit": "20deg 86deg 166%"
+}

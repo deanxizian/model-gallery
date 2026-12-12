@@ -1,0 +1,109 @@
+{
+  "id": "raspberry-pi-5",
+  "gallery_id": "raspberry-pi-5",
+  "name": "树莓派 5",
+  "brand": "Raspberry Pi",
+  "category": "单板计算机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2023年12月",
+    "quantity": 1,
+    "specification": "8 GB 内存"
+  },
+  "configuration": {
+    "processor": "Broadcom BCM2712",
+    "memory_gb": 8,
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "processor": "Broadcom BCM2712",
+    "cpu": "四核 Cortex-A76 · 2.4 GHz",
+    "memory_gb": 8,
+    "memory_type": "LPDDR4X-4267",
+    "storage_slot": "microSD",
+    "usb_3_ports": 2,
+    "usb_2_ports": 2,
+    "micro_hdmi_ports": 2,
+    "ethernet_mbps": 1000,
+    "wireless": "Dual-band 802.11ac",
+    "bluetooth": "5.0 + BLE",
+    "gpio_header_pins": 40,
+    "pcie": "PCIe 2.0 ×1"
+  },
+  "specifications_source": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "identification": {
+    "user_reported_name": "树莓派5",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi 5",
+        "source_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi 5 · 8 GB 版发布",
+        "source_url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "dimensional_drawing",
+        "value": "Raspberry Pi 5 外形尺寸图",
+        "source_url": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "带丝印主板，散热器与扩展板单列",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      88.5,
+      57.63035,
+      18.976
+    ],
+    "mesh_count": 1,
+    "blend_mesh_count": 3489,
+    "triangle_count": 2426580,
+    "glb_sha256": "24f30a2b82d76745cc9834eb34accd07c1084b4b0fc3178b4378519b8cf71b0a",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Raspberry-Pi-5.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "Raspberry-Pi-5-Active-Cooler.blend",
+    "source_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
+    "source_id": "RP-010082-CA-1",
+    "license": "MIT",
+    "exterior": "个人装配工程中的 Raspberry Pi 官方 With Graphics STEP。GLB 按材质合并，Blender 保留分件。",
+    "note": "8 GB 为本人确认配置。官方模型为通用板型，实机批次与背面标识未核实。",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-13",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "Raspberry Pi 5 技术规格",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Raspberry Pi 5 发布公告",
+      "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "raspberry-pi-5-nvme-kit",
+  "gallery_id": "raspberry-pi-5-m2-hat-plus",
+  "name": "M.2 HAT+",
+  "brand": "Raspberry Pi",
+  "category": "M.2 扩展板",
+  "parent_id": "raspberry-pi-5",
+  "ownership": {
+    "status": "active",
+    "acquired": "约2024年7月",
+    "quantity": 1,
+    "acquisition_source": "后购"
+  },
+  "configuration": {
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "compatible_device": "Raspberry Pi 5",
+    "interface": "PCIe 2.0 ×1",
+    "socket": "M.2 M Key",
+    "supported_sizes": [
+      "2230",
+      "2242"
+    ],
+    "peak_transfer_MB_s": 500
+  },
+  "specifications_source": "https://www.raspberrypi.com/products/m2-hat-plus/",
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "user_reported_name": "M2 hat",
+    "user_reported_name_history": [
+      "NVME kit",
+      "M2 hat"
+    ],
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi M.2 HAT+",
+        "source_url": "https://www.raspberrypi.com/products/m2-hat-plus/",
+        "checked_at": "2026-12-13"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "标准版 M.2 HAT+ 扩展板，含双面丝印，不含 SSD",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      65,
+      56.5,
+      6.5572
+    ],
+    "mesh_count": 175,
+    "blend_mesh_count": 175,
+    "triangle_count": 238886,
+    "glb_sha256": "c66d55b6d18fa28c82cf3009d00c4c936aafcda349ac8f0ec742460a4a9c7344",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "M2-HAT-Plus.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "Raspberry-Pi-M2-HAT-Plus-Silkscreen.blend",
+    "source_url": "https://pip.raspberrypi.com/categories/1000-raspberry-pi-m-2-m-key-hat",
+    "source_id": "RP-010916-CA-1",
+    "license": "MIT",
+    "exterior": "Raspberry Pi 官方 STEP，正反面丝印由个人项目补绘。",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-13",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "M.2 HAT+ 产品规格",
+      "url": "https://www.raspberrypi.com/products/m2-hat-plus/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "M.2 HAT+ 发布公告",
+      "url": "https://www.raspberrypi.com/news/m-2-hat-on-sale-now-for-12/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}
