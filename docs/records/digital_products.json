@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "locale": "zh-CN",
   "purpose": "数码产品、配件与模型清单",
   "scope": "本人确认拥有的产品和配件，另列阅星瞳 X3 的两项设计或测绘记录。",
@@ -17,20 +17,20 @@
     "specifications": "型号、配色名称和技术参数以厂商资料为准。购买时间、使用状态和实机配置以本人记录为准。"
   },
   "counts": {
-    "product_types": 44,
+    "product_types": 48,
     "gallery_ownership_records": 14,
     "conversation_list_pending_details": 0,
     "new_owned_pending_details": 0,
-    "active_as_recorded": 30,
+    "active_as_recorded": 34,
     "retired_as_recorded": 14,
     "usage_status_unknown": 0,
     "additional_x3_accessory_records": 2,
-    "user_confirmed_ownership_additions": 30,
-    "owned_accessory_groups": 11,
-    "products_with_models": 18,
-    "products_with_gallery_models": 18,
+    "user_confirmed_ownership_additions": 34,
+    "owned_accessory_groups": 14,
+    "products_with_models": 21,
+    "products_with_gallery_models": 21,
     "products_with_local_models_only": 0,
-    "owned_accessory_groups_with_models": 1
+    "owned_accessory_groups_with_models": 4
   },
   "products": [
     {
@@ -1206,7 +1206,7 @@
       "ownership": {
         "status": "retired",
         "acquired": "约2017年11月",
-        "specification": "银色"
+        "specification": "银色 · 国行"
       },
       "configuration": {
         "color": {
@@ -1257,10 +1257,13 @@
         "user_reported_color": "银色白背板"
       },
       "source_files": [
-        "models/apple/iphone_x_silver/product.json"
+        "models/apple/iphone_x_silver/product.json",
+        "数字收藏/验收/2026-12-12/iPhone X 银色/核验.md",
+        "model-gallery/public/models/iphone-x-silver/model.json",
+        "model-gallery/public/models/iphone-x-silver/product.json"
       ],
       "ownership_source_date": "2026-12-12",
-      "reviewed_at": "2026-12-12",
+      "reviewed_at": "2026-12-13",
       "field_evidence": {
         "configuration.sales_region": {
           "source": "AGENTS.md：用户约定未特别说明的销售地区默认国行，配件独立适用",
@@ -1276,7 +1279,15 @@
           "checked_at": "2026-12-12"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "iphone-x-silver",
+      "local_model": {
+        "blend": "数字收藏/验收/2026-12-12/iPhone X 银色/iPhone X 银色 · 外观核验.blend",
+        "source_url": "https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle",
+        "source_id": "2157944",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false
+      }
     },
     {
       "id": "ipad-pro-9-7-rose-gold",
@@ -2418,8 +2429,8 @@
       "ownership": {
         "status": "active",
         "acquired": "2026年11月",
-        "quantity": 2,
-        "specification": "ESP32-S31 · 同款 2 台"
+        "quantity": 1,
+        "specification": "ESP32-S31 · 1 台"
       },
       "configuration": {
         "processor": "ESP32-S31",
@@ -2452,8 +2463,8 @@
         "model-gallery/public/models/espressif-esp-mosaico/model.json",
         "model-gallery/public/models/espressif-esp-mosaico/product.json"
       ],
-      "ownership_source_date": "2026-12-02",
-      "reviewed_at": "2026-12-12",
+      "ownership_source_date": "2026-12-13",
+      "reviewed_at": "2026-12-13",
       "field_evidence": {
         "configuration.sales_region": {
           "source": "AGENTS.md",
@@ -2769,6 +2780,248 @@
         }
       },
       "has_model": false
+    },
+    {
+      "id": "keychron-j5-ultra-8k",
+      "name": "渴创 Keychron J5 Ultra 8K",
+      "brand": "Keychron",
+      "category": "键盘",
+      "parent_id": null,
+      "record_basis": "user_confirmed_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2026年12月",
+        "quantity": 1,
+        "specification": "黑色 · 108 键"
+      },
+      "configuration": {
+        "color": {
+          "zh_CN": "黑色"
+        },
+        "sales_region": "中国大陆（国行）",
+        "key_count": 108
+      },
+      "identification": {
+        "user_reported_name": "keychron渴创J5 Ultra",
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Keychron J5 Ultra 8K",
+            "source_url": "https://www.keychron.co.th/products/keychron-j5-ultra-8k-wireless-gaming-mechanical-keyboard",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "source_files": [],
+      "ownership_source_date": "2026-12-12",
+      "reviewed_at": "2026-12-12",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        },
+        "configuration.color": {
+          "source": "本人确认",
+          "kind": "user_confirmed",
+          "applied_at": "2026-12-12",
+          "value": "黑色"
+        },
+        "configuration.key_count": {
+          "source": "本人确认",
+          "kind": "user_confirmed",
+          "applied_at": "2026-12-12",
+          "value": 108
+        }
+      },
+      "has_model": false
+    },
+    {
+      "id": "logitech-mx-master-4",
+      "name": "罗技 MX Master 4",
+      "brand": "Logitech",
+      "category": "鼠标",
+      "parent_id": null,
+      "record_basis": "user_confirmed_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2026年12月",
+        "quantity": 1,
+        "specification": "黑色"
+      },
+      "configuration": {
+        "color": {
+          "zh_CN": "黑色"
+        },
+        "sales_region": "中国大陆（国行）"
+      },
+      "identification": {
+        "user_reported_name": "罗技MX Master4",
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "罗技 MX Master 4",
+            "source_url": "https://www.logitech.com/zh-cn/shop/p/mx-master-4",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "source_files": [],
+      "ownership_source_date": "2026-12-12",
+      "reviewed_at": "2026-12-12",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        },
+        "configuration.color": {
+          "source": "本人确认",
+          "kind": "user_confirmed",
+          "applied_at": "2026-12-12",
+          "value": "黑色"
+        }
+      },
+      "has_model": false
+    },
+    {
+      "id": "raspberry-pi-4-model-b",
+      "name": "树莓派 4B",
+      "brand": "Raspberry Pi",
+      "category": "单板计算机",
+      "parent_id": null,
+      "record_basis": "user_confirmed_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2022年11月",
+        "quantity": 1,
+        "specification": "8 GB 内存"
+      },
+      "configuration": {
+        "processor": "Broadcom BCM2711",
+        "memory_gb": 8,
+        "sales_region": "中国大陆（国行）"
+      },
+      "identification": {
+        "user_reported_name": "树莓派4B",
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi 4 Model B",
+            "source_url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf",
+            "checked_at": "2026-12-12"
+          },
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi 4 · 8 GB 版发布",
+            "source_url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "source_files": [
+        "Raspberry Pi 4/README.md",
+        "model-gallery/public/models/raspberry-pi-4-model-b/model.json",
+        "model-gallery/public/models/raspberry-pi-4-model-b/product.json"
+      ],
+      "ownership_source_date": "2026-12-13",
+      "reviewed_at": "2026-12-13",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        },
+        "configuration.memory_gb": {
+          "kind": "user_confirmation",
+          "basis": "本人确认树莓派 4B 为 8 GB。",
+          "checked_at": "2026-12-13",
+          "value": 8
+        }
+      },
+      "has_model": true,
+      "gallery_id": "raspberry-pi-4-model-b",
+      "local_model": {
+        "blend": "Raspberry Pi 4/Raspberry-Pi-4B-Sense-HAT-V2.blend",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false,
+        "adaptation": "展厅副本按 8 GB 参考板调整，原工程为 4 GB 参考板。"
+      }
+    },
+    {
+      "id": "raspberry-pi-5",
+      "name": "树莓派 5",
+      "brand": "Raspberry Pi",
+      "category": "单板计算机",
+      "parent_id": null,
+      "record_basis": "user_confirmed_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2023年12月",
+        "quantity": 1,
+        "specification": "8 GB 内存"
+      },
+      "configuration": {
+        "processor": "Broadcom BCM2712",
+        "memory_gb": 8,
+        "sales_region": "中国大陆（国行）"
+      },
+      "identification": {
+        "user_reported_name": "树莓派5",
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi 5",
+            "source_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+            "checked_at": "2026-12-12"
+          },
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi 5 · 8 GB 版发布",
+            "source_url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+            "checked_at": "2026-12-12"
+          },
+          {
+            "kind": "dimensional_drawing",
+            "value": "Raspberry Pi 5 外形尺寸图",
+            "source_url": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "source_files": [
+        "数字收藏/验收/2026-12-12/Raspberry Pi 5/RP-010082-CA-1.zip",
+        "数字收藏/验收/2026-12-12/Raspberry Pi 5/LICENSE.txt",
+        "Raspberry Pi 5/README.md",
+        "model-gallery/public/models/raspberry-pi-5/model.json",
+        "model-gallery/public/models/raspberry-pi-5/product.json"
+      ],
+      "ownership_source_date": "2026-12-12",
+      "reviewed_at": "2026-12-13",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        }
+      },
+      "has_model": true,
+      "local_model": {
+        "blend": "Raspberry Pi 5/Raspberry-Pi-5-Active-Cooler.blend",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false,
+        "source_id": "RP-010082-CA-1",
+        "source_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5"
+      },
+      "gallery_id": "raspberry-pi-5"
     }
   ],
   "additional_accessory_records": [
@@ -2921,7 +3174,7 @@
       "product_ids": [
         "espressif-esp-mosaico"
       ],
-      "source": "用户确认两台同款乐鑫 ESP-Mosaico 均在役，2026 年 11 月购入。"
+      "source": "本人确认乐鑫 ESP-Mosaico 在役，2026 年 11 月购入。"
     },
     {
       "date": "2026-12-02",
@@ -3008,6 +3261,67 @@
         "esp-mosaico-power-base"
       ],
       "source": "本人确认主机和磁吸电池底座的展示外观及底座的购入信息。"
+    },
+    {
+      "date": "2026-12-12",
+      "action": "added_user_confirmed_products",
+      "product_ids": [
+        "keychron-j5-ultra-8k",
+        "logitech-mx-master-4"
+      ],
+      "source": "本人确认两款设备的型号、配置、购入月份及在役状态。"
+    },
+    {
+      "date": "2026-12-12",
+      "action": "added_user_confirmed_products_and_accessories",
+      "product_ids": [
+        "raspberry-pi-4-model-b",
+        "raspberry-pi-5"
+      ],
+      "added_accessory_ids": [
+        "raspberry-pi-4-sense-hat",
+        "raspberry-pi-5-active-cooler",
+        "raspberry-pi-5-nvme-kit"
+      ],
+      "source": "本人确认两台树莓派及配件均在役。Sense HAT 和 Active Cooler 各与主板同月购入，NVMe Kit 后配。"
+    },
+    {
+      "date": "2026-12-13",
+      "action": "updated_accessory_record",
+      "updated_accessory_ids": [
+        "raspberry-pi-5-nvme-kit"
+      ],
+      "source": "根据本人补充，原 NVMe Kit 按 Raspberry Pi M.2 HAT+ 登记，购入月份为估计值。"
+    },
+    {
+      "date": "2026-12-13",
+      "action": "updated_ownership_quantity",
+      "updated_product_ids": [
+        "espressif-esp-mosaico"
+      ],
+      "source": "本人将 ESP-Mosaico 主机数量更正为 1 台。"
+    },
+    {
+      "date": "2026-12-13",
+      "action": "added_raspberry_pi_gallery_models",
+      "updated_product_ids": [
+        "raspberry-pi-4-model-b",
+        "raspberry-pi-5"
+      ],
+      "updated_accessory_ids": [
+        "raspberry-pi-4-sense-hat",
+        "raspberry-pi-5-active-cooler",
+        "raspberry-pi-5-nvme-kit"
+      ],
+      "source": "本人确认树莓派 4B 为 8 GB、Sense HAT 为 V2。两块主板和三件配件采用个人 Blender 工程。"
+    },
+    {
+      "date": "2026-12-13",
+      "action": "added_iphone_x_gallery_model",
+      "updated_product_ids": [
+        "iphone-x-silver"
+      ],
+      "source": "银色 iPhone X 使用已确认的单机模型，保留估计购入月份。"
     }
   ],
   "owned_accessory_records": [
@@ -3442,6 +3756,179 @@
         "model-gallery/public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/model.json",
         "model-gallery/public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/product.json"
       ]
+    },
+    {
+      "id": "raspberry-pi-4-sense-hat",
+      "name": "Sense HAT V2",
+      "parent_id": "raspberry-pi-4-model-b",
+      "brand": "Raspberry Pi",
+      "category": "传感器扩展板",
+      "record_basis": "user_confirmed_accessory_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2022年11月",
+        "quantity": 1,
+        "acquisition_source": null,
+        "confirmation": "owned_or_previously_owned"
+      },
+      "configuration": {
+        "sales_region": "中国大陆（国行）",
+        "board_revision": "V2"
+      },
+      "identification": {
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi Sense HAT",
+            "source_url": "https://www.raspberrypi.com/products/sense-hat/",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "recorded_at": "2026-12-12",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        },
+        "configuration.board_revision": {
+          "kind": "user_confirmation",
+          "basis": "本人确认 Sense HAT 为 V2。",
+          "checked_at": "2026-12-13",
+          "value": "V2"
+        }
+      },
+      "has_model": true,
+      "gallery_id": "raspberry-pi-4-sense-hat",
+      "reviewed_at": "2026-12-13",
+      "source_files": [
+        "Raspberry Pi 4/README.md",
+        "model-gallery/public/models/raspberry-pi-4-model-b/accessories/raspberry-pi-4-sense-hat/model.json",
+        "model-gallery/public/models/raspberry-pi-4-model-b/accessories/raspberry-pi-4-sense-hat/product.json"
+      ],
+      "local_model": {
+        "blend": "Raspberry Pi 4/Raspberry-Pi-4B-Sense-HAT-V2.blend",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false
+      }
+    },
+    {
+      "id": "raspberry-pi-5-active-cooler",
+      "name": "Active Cooler 主动散热器",
+      "parent_id": "raspberry-pi-5",
+      "brand": "Raspberry Pi",
+      "category": "主动散热器",
+      "record_basis": "user_confirmed_accessory_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "2023年12月",
+        "quantity": 1,
+        "acquisition_source": null,
+        "confirmation": "owned_or_previously_owned"
+      },
+      "configuration": {
+        "sales_region": "中国大陆（国行）"
+      },
+      "identification": {
+        "confirmed_unit_model_number": null,
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi Active Cooler",
+            "source_url": "https://www.raspberrypi.com/products/active-cooler/",
+            "checked_at": "2026-12-12"
+          }
+        ]
+      },
+      "recorded_at": "2026-12-12",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        }
+      },
+      "has_model": true,
+      "gallery_id": "raspberry-pi-5-active-cooler",
+      "reviewed_at": "2026-12-13",
+      "source_files": [
+        "Raspberry Pi 5/README.md",
+        "model-gallery/public/models/raspberry-pi-5/accessories/raspberry-pi-5-active-cooler/model.json",
+        "model-gallery/public/models/raspberry-pi-5/accessories/raspberry-pi-5-active-cooler/product.json"
+      ],
+      "local_model": {
+        "blend": "Raspberry Pi 5/Raspberry-Pi-5-Active-Cooler.blend",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false
+      }
+    },
+    {
+      "id": "raspberry-pi-5-nvme-kit",
+      "name": "M.2 HAT+",
+      "parent_id": "raspberry-pi-5",
+      "brand": "Raspberry Pi",
+      "category": "M.2 扩展板",
+      "record_basis": "user_confirmed_accessory_ownership",
+      "ownership": {
+        "status": "active",
+        "acquired": "约2024年7月",
+        "quantity": 1,
+        "acquisition_source": "后购",
+        "confirmation": "owned_or_previously_owned"
+      },
+      "configuration": {
+        "sales_region": "中国大陆（国行）"
+      },
+      "identification": {
+        "confirmed_unit_model_number": null,
+        "user_reported_name": "M2 hat",
+        "user_reported_name_history": [
+          "NVME kit",
+          "M2 hat"
+        ],
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Raspberry Pi M.2 HAT+",
+            "source_url": "https://www.raspberrypi.com/products/m2-hat-plus/",
+            "checked_at": "2026-12-13"
+          }
+        ]
+      },
+      "recorded_at": "2026-12-12",
+      "field_evidence": {
+        "configuration.sales_region": {
+          "source": "AGENTS.md",
+          "kind": "user_default",
+          "applied_at": "2026-12-12",
+          "value": "中国大陆（国行）"
+        },
+        "ownership.acquired": {
+          "kind": "estimated_month_after_release",
+          "basis": "按本人指定的发布后第二个月估记。Raspberry Pi 于 2024 年 5 月 14 日发布 M.2 HAT+。",
+          "source_url": "https://www.raspberrypi.com/news/m-2-hat-on-sale-now-for-12/",
+          "checked_at": "2026-12-13"
+        }
+      },
+      "has_model": true,
+      "reviewed_at": "2026-12-13",
+      "gallery_id": "raspberry-pi-5-m2-hat-plus",
+      "source_files": [
+        "Raspberry Pi 5/M.2 HAT+/README.md",
+        "model-gallery/public/models/raspberry-pi-5/accessories/raspberry-pi-5-m2-hat-plus/model.json",
+        "model-gallery/public/models/raspberry-pi-5/accessories/raspberry-pi-5-m2-hat-plus/product.json"
+      ],
+      "local_model": {
+        "blend": "Raspberry Pi 5/M.2 HAT+/Raspberry-Pi-M2-HAT-Plus-Silkscreen.blend",
+        "checked_at": "2026-12-13",
+        "verified_1_to_1": false,
+        "source_id": "RP-010916-CA-1",
+        "source_url": "https://pip.raspberrypi.com/categories/1000-raspberry-pi-m-2-m-key-hat"
+      }
     }
   ],
   "accessory_coverage_notes": [

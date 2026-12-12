@@ -1,0 +1,103 @@
+{
+  "id": "raspberry-pi-4-model-b",
+  "gallery_id": "raspberry-pi-4-model-b",
+  "name": "树莓派 4B",
+  "brand": "Raspberry Pi",
+  "category": "单板计算机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2022年11月",
+    "quantity": 1,
+    "specification": "8 GB 内存"
+  },
+  "configuration": {
+    "processor": "Broadcom BCM2711",
+    "memory_gb": 8,
+    "sales_region": "中国大陆（国行）"
+  },
+  "specifications": {
+    "processor": "Broadcom BCM2711",
+    "cpu": "四核 Cortex-A72 · 1.8 GHz",
+    "memory_gb": 8,
+    "memory_type": "LPDDR4-3200",
+    "storage_slot": "microSD",
+    "usb_3_ports": 2,
+    "usb_2_ports": 2,
+    "micro_hdmi_ports": 2,
+    "ethernet_mbps": 1000,
+    "wireless": "Dual-band 802.11ac",
+    "bluetooth": "5.0 + BLE",
+    "gpio_header_pins": 40,
+    "av_jack_mm": 3.5
+  },
+  "specifications_source": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+  "identification": {
+    "user_reported_name": "树莓派4B",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi 4 Model B",
+        "source_url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi 4 · 8 GB 版发布",
+        "source_url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "单独主板，含背面 microSD 卡座",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      88.25,
+      58.4,
+      19.7
+    ],
+    "mesh_count": 47,
+    "blend_mesh_count": 47,
+    "triangle_count": 672738,
+    "glb_sha256": "1e74359ed20667f189581fc3c04d3fe0d76da3a115f6658c0a43e985091aa2ca",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Raspberry-Pi-4B-8GB.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "Raspberry-Pi-4B-Sense-HAT-V2.blend",
+    "source_url": "https://github.com/virtualritz/monster-step-viewer/blob/cd046b792cf76fad5aca712c9ba2773948b05056/step-files/Raspberry%20Pi%204%20Model%20B.STEP",
+    "license": "MIT (STEP example)",
+    "reference_url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
+    "exterior": "个人重建，部分连接器和封装取自社区 STEP。按官方 8 GB 参考板重绘 D9ZCL 标识及供电区域。",
+    "note": "元件位置按照片估算。丝印及板卡修订号未与本人实机逐项核对。",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-13",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "Raspberry Pi 4 Model B 技术规格",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "8 GB 版发布公告",
+      "url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

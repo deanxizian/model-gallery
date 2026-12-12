@@ -11,6 +11,7 @@ export function ownedSpecification(ownership?: Ownership) {
 function acquisitionDateKey(value?: string) {
   const date = value
     ?.trim()
+    .replace(/^约\s*/, '')
     .replace('年', '-')
     .replace('月', '-')
     .replace(/日$/, '')

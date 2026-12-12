@@ -1,0 +1,103 @@
+{
+  "id": "raspberry-pi-5",
+  "name": "树莓派 5",
+  "subtitle": "Raspberry Pi 5 · 8 GB",
+  "description": "搭载四核 Cortex-A76 处理器和 RP1 控制器，支持双屏 4K 输出，可通过 PCIe 接口扩展存储。",
+  "category": "单板计算机",
+  "brand": "Raspberry Pi",
+  "ownership": {
+    "status": "active",
+    "specification": "8 GB 内存",
+    "acquired": "2023年12月"
+  },
+  "order": 38,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "26deg 35deg 140%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Raspberry-Pi-5.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "主板与内存",
+      "items": [
+        {
+          "label": "处理器",
+          "value": "Broadcom BCM2712"
+        },
+        {
+          "label": "CPU",
+          "value": "四核 Cortex-A76 · 2.4 GHz"
+        },
+        {
+          "label": "内存",
+          "value": "8 GB"
+        },
+        {
+          "label": "内存类型",
+          "value": "LPDDR4X-4267"
+        },
+        {
+          "label": "存储卡",
+          "value": "microSD"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "连接与扩展",
+      "items": [
+        {
+          "label": "USB 接口",
+          "value": "2 × USB 3.0、2 × USB 2.0"
+        },
+        {
+          "label": "视频输出",
+          "value": "2 × micro HDMI"
+        },
+        {
+          "label": "网络",
+          "value": "千兆以太网、双频 Wi-Fi 5"
+        },
+        {
+          "label": "蓝牙",
+          "value": "蓝牙 5.0、BLE"
+        },
+        {
+          "label": "GPIO",
+          "value": "40 针"
+        },
+        {
+          "label": "高速扩展",
+          "value": "PCIe 2.0 ×1"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Raspberry Pi 5 技术规格",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Raspberry Pi 5 发布公告",
+      "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "raspberry-pi-4-sense-hat",
+  "gallery_id": "raspberry-pi-4-sense-hat",
+  "name": "Sense HAT V2",
+  "brand": "Raspberry Pi",
+  "category": "传感器扩展板",
+  "parent_id": "raspberry-pi-4-model-b",
+  "ownership": {
+    "status": "active",
+    "acquired": "2022年11月",
+    "quantity": 1
+  },
+  "configuration": {
+    "sales_region": "中国大陆（国行）",
+    "board_revision": "V2"
+  },
+  "specifications": {
+    "board_revision": "V2",
+    "matrix": "8 × 8 RGB LED",
+    "joystick": "5-way",
+    "sensors": [
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "temperature",
+      "humidity",
+      "pressure",
+      "colour and brightness"
+    ]
+  },
+  "specifications_source": "https://www.raspberrypi.com/products/sense-hat/",
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Raspberry Pi Sense HAT",
+        "source_url": "https://www.raspberrypi.com/products/sense-hat/",
+        "checked_at": "2026-12-12"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "Sense HAT V2 扩展板，含点阵、传感器和摇杆",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "bounds_xyz_blender_mm": [
+      65,
+      56.5,
+      6.615
+    ],
+    "mesh_count": 99,
+    "blend_mesh_count": 99,
+    "triangle_count": 387652,
+    "glb_sha256": "e59e20ae54aef84b868208bb79d428b21da350722f55f06526cffd425da5220b",
+    "path_base": "relative_to_product_json",
+    "glb": "model.glb",
+    "blend": "Sense-HAT-V2.blend",
+    "previews": {
+      "poster": "poster.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "Raspberry-Pi-4B-Sense-HAT-V2.blend",
+    "authored_geometry": true,
+    "exterior": "从个人树莓派 4B 组合工程拆出 V2 扩展板。",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-13",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "label": "Sense HAT 产品规格",
+      "url": "https://www.raspberrypi.com/products/sense-hat/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Sense HAT 硬件文档",
+      "url": "https://www.raspberrypi.com/documentation/accessories/sense-hat.html",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

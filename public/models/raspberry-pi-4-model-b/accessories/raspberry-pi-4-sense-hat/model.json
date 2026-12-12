@@ -1,0 +1,90 @@
+{
+  "id": "raspberry-pi-4-sense-hat",
+  "parentId": "raspberry-pi-4-model-b",
+  "name": "Sense HAT V2",
+  "subtitle": "8 × 8 RGB 点阵 · 五向摇杆",
+  "description": "通过 40 针接口连接树莓派，可感知运动、环境温湿度和气压。V2 增加了颜色与亮度传感器。",
+  "category": "传感器扩展板",
+  "order": 1,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "23deg 30deg 140%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Sense-HAT-V2.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "拥有记录",
+      "items": [
+        {
+          "label": "使用状态",
+          "value": "在役"
+        },
+        {
+          "label": "购入时间",
+          "value": "2022年11月"
+        },
+        {
+          "label": "数量",
+          "value": "1 块"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "传感器与交互",
+      "items": [
+        {
+          "label": "硬件版本",
+          "value": "V2"
+        },
+        {
+          "label": "显示",
+          "value": "8 × 8 RGB LED 点阵"
+        },
+        {
+          "label": "输入",
+          "value": "五向摇杆"
+        },
+        {
+          "label": "运动传感器",
+          "value": "加速度计、陀螺仪、磁力计"
+        },
+        {
+          "label": "环境传感器",
+          "value": "温度、湿度、气压"
+        },
+        {
+          "label": "光学传感器",
+          "value": "颜色与亮度"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Sense HAT 产品规格",
+      "url": "https://www.raspberrypi.com/products/sense-hat/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Sense HAT 硬件文档",
+      "url": "https://www.raspberrypi.com/documentation/accessories/sense-hat.html",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

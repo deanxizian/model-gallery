@@ -7,8 +7,8 @@
   "ownership": {
     "status": "active",
     "acquired": "2026年11月",
-    "quantity": 2,
-    "specification": "ESP32-S31 · 同款 2 台"
+    "quantity": 1,
+    "specification": "ESP32-S31 · 1 台"
   },
   "configuration": {
     "processor": "ESP32-S31",
@@ -80,7 +80,7 @@
     "note": "外观展示模型。内部布局和丝印含参考绘制的细节，未按实物逐件测绘。",
     "appearance_approved_on": "2026-12-12"
   },
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "unconfirmed_fields": [
     "confirmed_unit_model_number",
     "board_revision"
