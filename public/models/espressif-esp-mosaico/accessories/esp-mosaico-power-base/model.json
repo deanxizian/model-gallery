@@ -1,0 +1,79 @@
+{
+  "id": "esp-mosaico-power-base",
+  "parentId": "espressif-esp-mosaico",
+  "name": "磁吸电池底座",
+  "subtitle": "背挂充电模块 · 约 1000 mAh",
+  "description": "磁吸固定在 ESP-Mosaico 背面，通过弹针为主机供电。连接 USB-C 数据线后，可为主机烧录程序和调试。",
+  "category": "背挂充电模块",
+  "order": 1,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "28deg 52deg 150%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "ESP_Mosaico_Power_Base.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "拥有记录",
+      "items": [
+        {
+          "label": "使用状态",
+          "value": "在役"
+        },
+        {
+          "label": "购入时间",
+          "value": "2026年12月"
+        },
+        {
+          "label": "数量",
+          "value": "1 个"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    },
+    {
+      "title": "供电与连接",
+      "items": [
+        {
+          "label": "适配设备",
+          "value": "ESP-Mosaico"
+        },
+        {
+          "label": "电池容量",
+          "value": "约 1000 mAh"
+        },
+        {
+          "label": "背部连接",
+          "value": "磁吸 · 弹针触点"
+        },
+        {
+          "label": "有线接口",
+          "value": "USB-C"
+        },
+        {
+          "label": "调试接口",
+          "value": "UART"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "ESP-Mosaico 官方常见问题",
+      "url": "https://mosaico.ai/zh-hans/faq",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

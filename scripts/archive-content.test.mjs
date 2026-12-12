@@ -178,7 +178,9 @@ test('the published archive includes completed devices and keeps Pencil and both
   }
   assert.ok(devicesIn(models).some((model) => model.id === 'xteink-x3'));
   assert.ok(devicesIn(models).some((model) => model.id === 'm5stack-sticks3'));
-  assert.ok(devicesIn(models).some((model) => model.id === 'dji-osmo-pocket-3'));
+  assert.ok(
+    devicesIn(models).some((model) => model.id === 'dji-osmo-pocket-3'),
+  );
   assert.ok(!devicesIn(models).some((model) => model.id === 'apple-pencil-2'));
   assert.deepEqual(
     accessoriesOf(models, 'ipad-pro-m2-12-9').map((model) => model.id),
@@ -220,4 +222,59 @@ test('the published archive includes completed devices and keeps Pencil and both
   // The iPad remains active; iPhone 13 Pro, Series 6 and first-generation AirPods Pro are retired.
   assert.equal(ipad.ownership.status, 'active');
   assert.equal(ipad.ownership.acquired, '2024年8月');
+});
+
+test('ESP-Mosaico and its power base keep separate ownership and gallery links', async () => {
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  const models = entries.map(({ meta }) => meta);
+  const inventory = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const device = devicesIn(models).find(
+    ({ id }) => id === 'espressif-esp-mosaico',
+  );
+  assert.ok(device);
+  const accessories = accessoriesOf(models, device.id);
+  assert.deepEqual(
+    accessories.map(({ id }) => id),
+    ['esp-mosaico-power-base'],
+  );
+  const [base] = accessories;
+  const owner = inventory.products.find(
+    (item) => item.gallery_id === device.id,
+  );
+  const accessory = inventory.owned_accessory_records.find(
+    (item) => item.gallery_id === base.id,
+  );
+  assert.equal(accessory.parent_id, owner.id);
+  assert.equal(owner.ownership.quantity, 2);
+  assert.equal(accessory.ownership.quantity, 1);
+  assert.equal(device.ownership.acquired, '2026年11月');
+  const record = base.specGroups.find(({ title }) => title === '拥有记录');
+  assert.equal(
+    record.items.find(({ label }) => label === '购入时间').value,
+    '2026年12月',
+  );
+  for (const [model, item] of [
+    [device, owner],
+    [base, accessory],
+  ]) {
+    assert.ok(item.has_model);
+    const { directory } = entries.find(({ meta }) => meta.id === model.id);
+    const product = JSON.parse(
+      await readFile(resolve(directory, 'product.json'), 'utf8'),
+    );
+    for (const field of ['acquired', 'quantity', 'status'])
+      assert.equal(product.ownership[field], item.ownership[field]);
+    assert.deepEqual(
+      model.downloads.map(({ file }) => file),
+      [product.asset.glb, product.asset.blend],
+    );
+    assert.equal(model.preview, product.asset.glb);
+  }
 });
