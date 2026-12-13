@@ -14,7 +14,7 @@
   "dimensions": "24 × 48 × 15 mm",
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 74deg 130%",
+  "cameraOrbit": "25deg 74deg 110%",
   "downloads": [
     {
       "label": "GLB",

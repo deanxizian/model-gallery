@@ -8,11 +8,12 @@
     "status": "active",
     "acquired": "2026年11月",
     "quantity": 1,
-    "specification": "ESP32-S31 · 1 台"
+    "specification": "ESP32-S31"
   },
   "configuration": {
     "processor": "ESP32-S31",
-    "sales_region": "中国大陆（国行）"
+    "sales_region": "中国大陆（国行）",
+    "board_revision": "V1.2"
   },
   "specifications": {
     "processor": "ESP32-S31",
@@ -27,7 +28,8 @@
     "spi_nor_mb": 16,
     "spi_nand_gbit": 1,
     "battery_mah": 65,
-    "battery_voltage_v": 3.7
+    "battery_voltage_v": 3.7,
+    "board_revision": "V1.2"
   },
   "specifications_source": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
   "identification": {
@@ -49,6 +51,12 @@
         "value": "ESP-Mosaico V1.2 硬件指南",
         "source_url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
         "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "hardware_revision",
+        "value": "V1.2",
+        "source_url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
+        "checked_at": "2026-12-13"
       }
     ]
   },
@@ -83,14 +91,14 @@
   "updated_at": "2026-12-13",
   "unconfirmed_fields": [
     "confirmed_unit_model_number",
-    "board_revision"
+    "unit_board_revision"
   ],
   "sources": [
     {
       "kind": "official",
       "label": "乐鑫 ESP-Mosaico 硬件指南",
       "url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     },
     {
@@ -100,5 +108,13 @@
       "checkedAt": "2026-12-12",
       "timeZone": "Asia/Shanghai"
     }
-  ]
+  ],
+  "field_evidence": {
+    "configuration.board_revision": {
+      "kind": "latest_published_reference",
+      "basis": "按本人指定采用该配置最新公开主板修订版，不代表已读取实机修订号或核对模型丝印。",
+      "source_url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
+      "checked_at": "2026-12-13"
+    }
+  }
 }

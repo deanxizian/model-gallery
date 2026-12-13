@@ -2,13 +2,13 @@
   "id": "x3-type-c-adapter",
   "name": "Type-C 充电转接头",
   "subtitle": "磁吸充电转接头",
-  "description": "适用于阅星瞳 X3 的磁吸充电转接头，通过 Type-C 接口连接电源。",
+  "description": "阅星瞳 X3 原厂磁吸充电转接头，通过 Type-C 接口连接电源。",
   "parentId": "xteink-x3",
   "category": "充电转接头",
   "order": 2,
   "preview": "model-free-pins.glb",
   "poster": "poster-free-pins.png",
-  "cameraOrbit": "-15deg 65deg 100%",
+  "cameraOrbit": "-15deg 65deg 108%",
   "downloads": [
     {
       "label": "GLB",
@@ -64,6 +64,13 @@
     }
   ],
   "specSources": [
+    {
+      "kind": "official",
+      "label": "阅星瞳产品页",
+      "url": "https://www.xteink.com/products/magnetic-charging-adapter-for-x3",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
     {
       "kind": "local-design",
       "label": "个人实测记录与外观重建模型",

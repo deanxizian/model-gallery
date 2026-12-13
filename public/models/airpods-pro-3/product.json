@@ -69,7 +69,7 @@
       "status": "configuration_match",
       "basis": "AirPods Pro 3，随附 USB-C 接口 MagSafe 充电盒，默认国行。",
       "source_ref": "retail_configuration_match",
-      "matched_at": "2026-12-02"
+      "matched_at": "2026-12-13"
     }
   },
   "asset": {
@@ -95,7 +95,7 @@
     "source_sha256": "e39e77471fb84c60c12d14f5449df4f0f4a0dffc281ba3f7ab1068db13164f2a",
     "conversion": "从 Apple AR 资源导入 Blender，使用验收场景内的双耳和充电盒几何、材质导出 GLB。"
   },
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-13",
   "unconfirmed_fields": [
     "confirmed_unit_model_number"
   ],
@@ -118,7 +118,7 @@
     "retail_configuration_match": {
       "kind": "official",
       "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
-      "accessed_at": "2026-12-02"
+      "accessed_at": "2026-12-13"
     }
   }
 }

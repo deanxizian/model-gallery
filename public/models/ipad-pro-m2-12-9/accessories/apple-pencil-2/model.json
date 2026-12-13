@@ -9,7 +9,7 @@
   "dimensions": "长度 166 mm · 直径 8.9 mm",
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 82deg 165%",
+  "cameraOrbit": "25deg 82deg 112%",
   "downloads": [
     {
       "label": "GLB",
@@ -21,23 +21,6 @@
     }
   ],
   "specGroups": [
-    {
-      "title": "拥有记录",
-      "items": [
-        {
-          "label": "使用状态",
-          "value": "在役"
-        },
-        {
-          "label": "购入时间",
-          "value": "2025年4月"
-        },
-        {
-          "label": "销售地区",
-          "value": "中国大陆（国行）"
-        }
-      ]
-    },
     {
       "title": "硬件规格",
       "items": [

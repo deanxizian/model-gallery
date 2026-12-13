@@ -125,8 +125,7 @@ export function validateMetadata(value, folder) {
       throw new Error(
         `${folder}: ownership.status 必须是 active、retired 或 unknown`,
       );
-    if (value.parentId)
-      throw new Error(`${folder}: 配件沿用所属产品的拥有记录`);
+    if (value.parentId) throw new Error(`${folder}: 配件无需填写拥有记录`);
     for (const key of [
       'acquired',
       'retired',

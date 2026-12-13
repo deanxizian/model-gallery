@@ -4,7 +4,7 @@
 
 [打开网站 · Vercel](https://model-gallery-dean.vercel.app/) · [备用入口 · GitHub Pages](https://deanxizian.github.io/model-gallery/)
 
-[完整设备与配件清单](docs/records/digital_products.md) · [结构化记录](docs/records/digital_products.json)（48 类产品、14 组配件，其中 21 类产品和 4 组配件已有展厅模型）
+[完整设备与配件清单](docs/records/digital_products.md) · [结构化记录](docs/records/digital_products.json)（48 类产品、17 组配件，其中 21 类产品和 6 组配件已有展厅模型）
 
 ## 这里有什么
 

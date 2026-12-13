@@ -13,7 +13,9 @@
   "configuration": {
     "processor": "Broadcom BCM2711",
     "memory_gb": 8,
-    "sales_region": "中国大陆（国行）"
+    "sales_region": "中国大陆（国行）",
+    "board_revision": "1.5",
+    "revision_code": "d03115"
   },
   "specifications": {
     "processor": "Broadcom BCM2711",
@@ -28,7 +30,9 @@
     "wireless": "Dual-band 802.11ac",
     "bluetooth": "5.0 + BLE",
     "gpio_header_pins": 40,
-    "av_jack_mm": 3.5
+    "av_jack_mm": 3.5,
+    "board_revision": "1.5",
+    "revision_code": "d03115"
   },
   "specifications_source": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
   "identification": {
@@ -46,6 +50,12 @@
         "value": "Raspberry Pi 4 · 8 GB 版发布",
         "source_url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
         "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "hardware_revision",
+        "value": "Rev 1.5 · d03115",
+        "source_url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-revision-codes",
+        "checked_at": "2026-12-13"
       }
     ]
   },
@@ -82,7 +92,8 @@
   },
   "updated_at": "2026-12-13",
   "unconfirmed_fields": [
-    "confirmed_unit_model_number"
+    "confirmed_unit_model_number",
+    "unit_board_revision"
   ],
   "sources": [
     {
@@ -98,6 +109,21 @@
       "url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
       "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "树莓派修订代码表",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-revision-codes",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
     }
-  ]
+  ],
+  "field_evidence": {
+    "configuration.board_revision": {
+      "kind": "latest_published_reference",
+      "basis": "按本人指定采用该配置最新公开主板修订版，不代表已读取实机修订号或核对模型丝印。",
+      "source_url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-revision-codes",
+      "checked_at": "2026-12-13"
+    }
+  }
 }

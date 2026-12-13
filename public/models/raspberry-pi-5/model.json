@@ -13,7 +13,7 @@
   "order": 38,
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "26deg 35deg 140%",
+  "cameraOrbit": "26deg 35deg 110%",
   "downloads": [
     {
       "label": "GLB",
@@ -31,6 +31,10 @@
         {
           "label": "处理器",
           "value": "Broadcom BCM2712"
+        },
+        {
+          "label": "参考修订版",
+          "value": "Rev 1.1 · d04171"
         },
         {
           "label": "CPU",
@@ -96,6 +100,13 @@
       "kind": "official",
       "label": "Raspberry Pi 5 发布公告",
       "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "树莓派修订代码表",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-revision-codes",
       "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     }

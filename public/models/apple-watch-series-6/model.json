@@ -13,7 +13,7 @@
   },
   "preview": "model-gps-case-only.glb",
   "poster": "poster-gps-case-only.png",
-  "cameraOrbit": "25deg 72deg 100%",
+  "cameraOrbit": "25deg 72deg 112%",
   "downloads": [
     {
       "label": "GLB",

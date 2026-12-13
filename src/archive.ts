@@ -8,6 +8,24 @@ export function ownedSpecification(ownership?: Ownership) {
   );
 }
 
+// Keep the full free-text record in the details, and derive the short label here.
+export function librarySpecification(model: GalleryModel) {
+  const parts = (ownedSpecification(model.ownership) || model.subtitle)
+    .split(/\s*·\s*|\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const ram = parts.find((part) => /^\d+ (GB|TB) (统一)?内存$/.test(part));
+  const ssd = parts.find((part) => /^\d+ (GB|TB) SSD$/.test(part));
+  if (ram && ssd)
+    return [ram.replace(/ (统一)?内存$/, ''), ssd.replace(/ SSD$/, '')].join(
+      ' · ',
+    );
+  return parts
+    .slice(0, 2)
+    .map((part) => part.replace(/^原装随附\s*/, ''))
+    .join(' · ');
+}
+
 function acquisitionDateKey(value?: string) {
   const date = value
     ?.trim()
@@ -54,22 +72,47 @@ export const brandsIn = (models: GalleryModel[]) => [
   ),
 ];
 
+// Keep the list label and the full product name searchable with or without separators.
+const searchText = (value: string) =>
+  value.trim().replaceAll(' · ', ' ').toLocaleLowerCase();
+
+// One library row per device. For accessory-only matches, preview the first
+// result and show the matching names under their shared owner.
+export function searchTargets(
+  device: GalleryModel,
+  accessories: GalleryModel[],
+  query: string,
+) {
+  const term = searchText(query);
+  if (!term) return [device];
+  const candidates = [device, ...accessories];
+  const exact = candidates.find(
+    (model) => model.id === term || searchText(model.name) === term,
+  );
+  if (exact) return [exact];
+  const matches = candidates.filter((model) =>
+    searchText(
+      [model.id, model.name, model.subtitle, model.category, model.brand].join(
+        ' ',
+      ),
+    ).includes(term),
+  );
+  return matches[0] === device ? [device] : matches;
+}
+
 export function filterDevices(
   models: GalleryModel[],
   filter: ArchiveFilter,
   query: string,
   brand = '',
 ) {
-  const term = query.trim().toLocaleLowerCase();
   return devicesIn(models).filter((device) => {
     if (brand && device.brand !== brand) return false;
     if (filter !== 'all' && (device.ownership?.status ?? 'unknown') !== filter)
       return false;
-    return [device, ...accessoriesOf(models, device.id)].some((model) =>
-      [model.id, model.name, model.subtitle, model.category, model.brand]
-        .join(' ')
-        .toLocaleLowerCase()
-        .includes(term),
+    return (
+      !query ||
+      searchTargets(device, accessoriesOf(models, device.id), query).length > 0
     );
   });
 }
@@ -78,6 +121,7 @@ export function archiveSelection(
   models: GalleryModel[],
   selectedId: string,
   visibleDevices = devicesIn(models),
+  query = '',
 ) {
   const requested = models.find(
     (model) => model.id === selectedId || modelRoute(model) === selectedId,
@@ -87,6 +131,14 @@ export function archiveSelection(
       (model) => model.id === (requested?.parentId ?? requested?.id),
     ) ?? visibleDevices[0];
   if (!device) return undefined;
+  if (query.trim()) {
+    const [match] = searchTargets(
+      device,
+      accessoriesOf(models, device.id),
+      query,
+    );
+    if (match) return { device, model: match };
+  }
   const model =
     requested?.id === device.id || requested?.parentId === device.id
       ? requested

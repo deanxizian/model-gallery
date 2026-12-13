@@ -13,7 +13,7 @@
   },
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 72deg 100%",
+  "cameraOrbit": "25deg 72deg 110%",
   "downloads": [
     {
       "label": "GLB",

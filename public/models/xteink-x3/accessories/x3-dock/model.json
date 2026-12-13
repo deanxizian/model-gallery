@@ -7,7 +7,7 @@
   "order": 1,
   "preview": "X3_One_Piece_Dock_P22.stl",
   "poster": "poster-p22.png",
-  "cameraOrbit": "32deg 56deg 100%",
+  "cameraOrbit": "32deg 56deg 109%",
   "downloads": [
     {
       "label": "STL",
@@ -32,6 +32,13 @@
       "kind": "local-design",
       "label": "底座尺寸来自个人设计，转接头尺寸来自实物测量记录",
       "checkedAt": "2026-09-12"
+    },
+    {
+      "kind": "official",
+      "label": "嘉立创 9000HE 材料说明",
+      "url": "https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
     }
   ],
   "specGroups": [
@@ -47,12 +54,16 @@
           "value": "一体式，转接头嵌入安装"
         },
         {
+          "label": "制作方式",
+          "value": "SLA 立体光固化"
+        },
+        {
           "label": "尺寸（长 × 宽 × 高）",
           "value": "68.30 × 39.37 × 13.75 mm"
         },
         {
           "label": "打印材料",
-          "value": null
+          "value": "嘉立创 9000HE 光敏树脂"
         },
         {
           "label": "模型文件",

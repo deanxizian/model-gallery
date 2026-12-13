@@ -6,13 +6,9 @@
   "category": "主动散热器",
   "parent_id": "raspberry-pi-5",
   "ownership": {
-    "status": "active",
-    "acquired": "2023年12月",
-    "quantity": 1
+    "specification": "原厂 · 双卡销固定"
   },
-  "configuration": {
-    "sales_region": "中国大陆（国行）"
-  },
+  "configuration": {},
   "specifications": {
     "compatible_device": "Raspberry Pi 5",
     "heatsink": "aluminium",

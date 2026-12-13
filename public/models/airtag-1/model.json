@@ -14,7 +14,7 @@
   "dimensions": "直径 31.9 mm · 厚度 8.0 mm",
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 74deg 145%",
+  "cameraOrbit": "25deg 74deg 120%",
   "downloads": [
     {
       "label": "GLB",

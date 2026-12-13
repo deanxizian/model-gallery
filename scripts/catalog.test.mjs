@@ -29,6 +29,8 @@ import {
   brandsIn,
   filterDevices,
   archiveSelection,
+  searchTargets,
+  librarySpecification,
   modelRoute,
 } from '../src/archive.ts';
 
@@ -602,7 +604,7 @@ test('ownership and specifications reject ambiguous values while allowing explic
   );
   assert.throws(
     () => validateMetadata({ ...metadata, parentId: 'reader' }, metadata.id),
-    /沿用所属产品/,
+    /配件无需填写拥有记录/,
   );
   assert.throws(
     () =>
@@ -761,6 +763,76 @@ test('the archive counts devices and accessory search returns the owner, not a s
   assert.deepEqual(
     filterDevices(archive, 'unknown', '').map((model) => model.id),
     ['camera'],
+  );
+});
+
+test('an accessory search previews the match while keeping its owner as the only row', () => {
+  const [dock, reader] = archive;
+  const adapter = { id: 'adapter', parentId: 'reader', name: 'Type-C 转接头' };
+  const models = [...archive, adapter];
+  for (const query of [' 充电底座 ', '底座', 'DOCK', '一体式']) {
+    const visible = filterDevices(models, 'active', query, '阅星瞳');
+    assert.deepEqual(visible, [reader]);
+    const match = archiveSelection(models, 'reader', visible, query);
+    assert.equal(match.device, reader);
+    assert.equal(match.model, dock);
+    assert.equal(modelRoute(match.model), 'reader/dock');
+    assert.deepEqual(searchTargets(reader, [dock, adapter], query), [
+      match.model,
+    ]);
+  }
+  assert.equal(
+    archiveSelection(models, 'dock', [reader], 'type-c').model,
+    adapter,
+  );
+  assert.equal(
+    archiveSelection(models, 'dock', [reader], '阅读器').model,
+    reader,
+  );
+  assert.equal(archiveSelection(models, 'dock', [reader], '').model, dock);
+  assert.equal(archiveSelection(models, 'dock', [], '底座'), undefined);
+  assert.deepEqual(searchTargets(reader, [dock, adapter], '不存在'), []);
+});
+
+test('ambiguous accessory searches keep all matching names in one row and prefer exact names', () => {
+  const device = { id: 'reader', name: '阅星瞳 · X3' };
+  const accessories = [
+    { id: 'adapter', parentId: 'reader', name: '充电转接头' },
+    { id: 'dock', parentId: 'reader', name: '充电底座' },
+  ];
+  assert.deepEqual(searchTargets(device, accessories, '充电'), accessories);
+  assert.deepEqual(searchTargets(device, accessories, '充电底座'), [
+    accessories[1],
+  ]);
+  assert.deepEqual(searchTargets(device, accessories, '阅星瞳 x3'), [device]);
+  assert.deepEqual(filterDevices([device, ...accessories], 'all', '充电'), [
+    device,
+  ]);
+});
+
+test('library labels keep RAM and storage together without shortening the full record', () => {
+  const specification =
+    'M5 Max 基础款 · 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD';
+  const model = { ownership: { specification } };
+  assert.equal(librarySpecification(model), '36 GB · 512 GB');
+  assert.equal(model.ownership.specification, specification);
+  assert.equal(
+    librarySpecification({ subtitle: '银色 · 16 GB 内存 · 1 TB SSD · 国行' }),
+    '16 GB · 1 TB',
+  );
+  assert.equal(
+    librarySpecification({ subtitle: '白色 · 原装随附 16 GB 存储卡' }),
+    '白色 · 16 GB 存储卡',
+  );
+  assert.equal(
+    librarySpecification({ subtitle: '黑色 · 512 GB · 国行' }),
+    '黑色 · 512 GB',
+  );
+  assert.equal(
+    librarySpecification({
+      ownership: { color: '灰色', configuration: '8 GB' },
+    }),
+    '灰色 · 8 GB',
   );
 });
 

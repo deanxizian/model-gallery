@@ -13,7 +13,7 @@
   },
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "0deg 56deg 125%",
+  "cameraOrbit": "0deg 56deg 106%",
   "downloads": [
     {
       "label": "GLB",
@@ -106,7 +106,7 @@
       "label": "Apple 中国大陆零售配置",
       "url": "https://www.apple.com.cn/shop/buy-mac/mac-studio",
       "kind": "official",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     }
   ],
