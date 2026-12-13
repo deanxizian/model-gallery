@@ -6,12 +6,9 @@
   "category": "传感器扩展板",
   "parent_id": "raspberry-pi-4-model-b",
   "ownership": {
-    "status": "active",
-    "acquired": "2022年11月",
-    "quantity": 1
+    "specification": "8 × 8 RGB 点阵 · 五向摇杆"
   },
   "configuration": {
-    "sales_region": "中国大陆（国行）",
     "board_revision": "V2"
   },
   "specifications": {

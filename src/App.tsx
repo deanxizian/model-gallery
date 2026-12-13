@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import GitHubMark from './components/GitHubMark';
 import {
   assetUrl,
@@ -67,6 +67,11 @@ export default function App() {
   }, []);
   const filtered = filterDevices(models, filter, query, brand);
   const selected = archiveSelection(models, selectedId, filtered);
+  const content = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    // Return to the viewer and accessory switcher without moving the library.
+    if (content.current) content.current.scrollTop = 0;
+  }, [selected?.model.id]);
   function selectModel(id: string) {
     const model = models.find((model) => model.id === id);
     const route = model ? modelRoute(model) : id;
@@ -90,6 +95,7 @@ export default function App() {
       models,
       selectedId,
       filterDevices(models, nextFilter, nextQuery, nextBrand),
+      nextQuery,
     );
     if (next && next.model.id !== selectedId) selectModel(next.model.id);
   }
@@ -149,7 +155,7 @@ export default function App() {
             onBrand={(value) => updateFilter(filter, query, value)}
             onSelect={selectModel}
           />
-          <main className="model-content">
+          <main ref={content} className="model-content">
             {selected ? (
               <>
                 <ProductModels

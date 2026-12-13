@@ -8,21 +8,27 @@
   "ownership": {
     "status": "retired",
     "acquired": "约2017年11月",
-    "specification": "银色 · 国行"
+    "specification": "银色 · 256 GB · 国行"
   },
   "configuration": {
     "color": {
       "zh_CN": "银色",
       "en": "Silver"
     },
-    "storage": null,
+    "storage": {
+      "value": 256,
+      "unit": "GB"
+    },
     "memory_gb": null,
     "sales_region": "中国大陆（国行）",
-    "retail_part_number": null,
+    "retail_part_number": "MQA92CH/A",
     "connectivity_variant": null
   },
   "specifications": {
-    "storage": null,
+    "storage": {
+      "value": 256,
+      "unit": "GB"
+    },
     "display_inches": 5.8,
     "display_type": "OLED",
     "resolution_px": [
@@ -38,7 +44,16 @@
   },
   "identification": {
     "confirmed_unit_model_number": null,
-    "matched_retail_part_number": null,
+    "matched_retail_part_number": {
+      "value": "MQA92CH/A",
+      "status": "configuration_match",
+      "basis": "iPhone X，国行银色 256 GB，A1865",
+      "source_url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
+      "publisher": "IOSYS",
+      "source_kind": "retailer_catalog",
+      "matched_at": "2026-12-13",
+      "source_ref": "retail_configuration_match"
+    },
     "official_references": [
       {
         "kind": "product_reference",
@@ -50,27 +65,44 @@
         "kind": "technical_specifications",
         "value": "iPhone X",
         "source_url": "https://support.apple.com/zh-cn/111864",
-        "checked_at": "2026-12-12"
+        "checked_at": "2026-12-13"
       }
-    ]
+    ],
+    "matched_official_models": [
+      {
+        "value": "A1865",
+        "kind": "hardware_model_number",
+        "scope": "iPhone X，国行银色 256 GB，A1865",
+        "source_url": "https://support.apple.com/zh-cn/108044"
+      }
+    ],
+    "matched_at": "2026-12-13",
+    "match_basis": "Apple 机型表列出该型号，国行容量、颜色与硬件型号的组合由 IOSYS 商品目录交叉核对。"
   },
   "specifications_source": "https://support.apple.com/zh-cn/111864",
-  "sources": [
-    {
+  "sources": {
+    "specifications": {
       "kind": "official",
-      "label": "Apple 技术规格",
       "url": "https://support.apple.com/zh-cn/111864",
-      "checkedAt": "2026-12-13",
-      "timeZone": "Asia/Shanghai"
+      "accessed_at": "2026-12-13"
     },
-    {
+    "launch": {
       "kind": "official",
-      "label": "Apple 发布资料",
       "url": "https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/",
-      "checkedAt": "2026-12-13",
-      "timeZone": "Asia/Shanghai"
+      "accessed_at": "2026-12-13"
+    },
+    "identify_iphone": {
+      "kind": "official",
+      "url": "https://support.apple.com/zh-cn/108044",
+      "accessed_at": "2026-12-13"
+    },
+    "retail_configuration_match": {
+      "url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
+      "publisher": "IOSYS",
+      "accessed_at": "2026-12-13",
+      "kind": "retailer_catalog"
     }
-  ],
+  },
   "asset": {
     "status": "ready",
     "format": "GLB",
@@ -117,9 +149,16 @@
     }
   },
   "unconfirmed_fields": [
-    "storage",
-    "confirmed_unit_model_number",
-    "retail_part_number"
+    "confirmed_unit_model_number"
   ],
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-13",
+  "field_source_refs": {
+    "configuration.retail_part_number": [
+      "retail_configuration_match"
+    ],
+    "identification.matched_official_models": [
+      "identify_iphone",
+      "retail_configuration_match"
+    ]
+  }
 }

@@ -7,13 +7,13 @@
   "brand": "Espressif",
   "ownership": {
     "status": "active",
-    "specification": "ESP32-S31 · 1 台",
+    "specification": "ESP32-S31",
     "acquired": "2026年11月"
   },
   "order": 36,
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "28deg 52deg 150%",
+  "cameraOrbit": "28deg 52deg 110%",
   "downloads": [
     {
       "label": "GLB",
@@ -31,6 +31,10 @@
         {
           "label": "主控芯片",
           "value": "ESP32-S31 · 双核 RISC-V · 最高 320 MHz"
+        },
+        {
+          "label": "参考修订版",
+          "value": "V1.2"
         },
         {
           "label": "屏幕",
@@ -89,7 +93,7 @@
       "kind": "official",
       "label": "乐鑫 ESP-Mosaico 硬件指南",
       "url": "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s31/esp-mosaico/user_guide.html",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     },
     {

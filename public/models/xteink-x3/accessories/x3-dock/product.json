@@ -1,0 +1,57 @@
+{
+  "id": "x3-dock",
+  "gallery_id": "x3-dock",
+  "name": "X3 一体式充电底座",
+  "brand": null,
+  "category": "充电底座",
+  "parent_id": "xteink-x3",
+  "ownership": {
+    "specification": "嘉立创 9000HE 光敏树脂 · SLA 光固化"
+  },
+  "configuration": {
+    "manufacturing_method": "SLA 立体光固化",
+    "printing_material": "9000HE 光敏树脂",
+    "material_manufacturer": "嘉立创"
+  },
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "retail_part_number": null,
+    "official_references": [
+      {
+        "kind": "material_reference",
+        "value": "9000HE 光敏树脂",
+        "source_url": "https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html",
+        "checked_at": "2026-12-13"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "STL",
+    "path_base": "relative_to_product_json",
+    "stl": "X3_One_Piece_Dock_P22.stl",
+    "step": "X3_One_Piece_Dock_P22.step",
+    "blend": "X3_One_Piece_P22_Owned.blend",
+    "previews": {
+      "poster": "poster-p22.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "个人设计，P22 一体式底座工程"
+  },
+  "sources": [
+    {
+      "kind": "local-design",
+      "label": "底座尺寸来自个人设计，转接头尺寸来自实物测量记录",
+      "checkedAt": "2026-09-12"
+    },
+    {
+      "kind": "official",
+      "label": "嘉立创 9000HE 材料说明",
+      "url": "https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "updated_at": "2026-12-13"
+}

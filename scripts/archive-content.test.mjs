@@ -14,6 +14,7 @@ test('product records contain only owned capacities and reference published asse
   const storageGB = {
     'iphone-17': 512,
     'iphone-13-pro': 256,
+    'iphone-x-silver': 256,
     'ipad-pro-m2-12-9': 128,
     'macbook-air-15-m5': 512,
     'mac-studio-m5-max': 512,
@@ -82,7 +83,7 @@ test('product records contain only owned capacities and reference published asse
   }
 });
 
-test('silver iPhone X keeps the original variant, estimated month and attributed downloads', async () => {
+test('silver iPhone X keeps the original variant, purchase month and attributed downloads', async () => {
   const folder = fileURLToPath(
     new URL('../public/models/iphone-x-silver/', import.meta.url),
   );
@@ -97,7 +98,15 @@ test('silver iPhone X keeps the original variant, estimated month and attributed
   assert.equal(meta.ownership.status, 'retired');
   assert.equal(meta.ownership.acquired, '约2017年11月');
   assert.equal(product.configuration.color.en, 'Silver');
-  assert.equal(product.configuration.storage, null);
+  assert.equal(product.configuration.retail_part_number, 'MQA92CH/A');
+  assert.equal(product.identification.confirmed_unit_model_number, null);
+  assert.equal(
+    meta.specGroups.flatMap((g) => g.items).find((i) => i.label === '硬件型号')
+      ?.value,
+    'A1865',
+  );
+  assert.equal(meta.ownership.specification, '银色 · 256 GB · 国行');
+  assert.ok(!product.unconfirmed_fields.includes('storage'));
   assert.deepEqual(
     meta.downloads.map(({ file }) => file),
     [product.asset.glb, product.asset.blend],
@@ -130,9 +139,19 @@ test('inventory gallery counts and routes match product and accessory records', 
     new URL('../docs/records/digital_products.md', import.meta.url),
     'utf8',
   );
-  for (const item of [...products, ...accessories].filter(
-    (item) => item.gallery_id,
-  )) {
+  const allRecords = [...products, ...accessories];
+  const parents = new Set(products.map(({ id }) => id));
+  assert.equal(new Set(allRecords.map(({ id }) => id)).size, allRecords.length);
+  for (const item of accessories) {
+    assert.ok(parents.has(item.parent_id), item.id);
+    if (item.gallery_id)
+      assert.equal(
+        gallery.get(item.gallery_id)?.parentId,
+        item.parent_id,
+        item.id,
+      );
+  }
+  for (const item of allRecords.filter((item) => item.gallery_id)) {
     const meta = gallery.get(item.gallery_id);
     assert.ok(meta, item.id);
     assert.ok(item.has_model, item.id);
@@ -157,6 +176,224 @@ test('inventory gallery counts and routes match product and accessory records', 
   assert.equal(
     counts.products_with_local_models_only,
     products.filter((o) => o.has_model && !o.gallery_id).length,
+  );
+});
+
+test('device purchases before 2018 are approximate in the list and gallery', async () => {
+  const { products } = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const list = await readFile(
+    new URL('../docs/records/digital_products.md', import.meta.url),
+    'utf8',
+  );
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  const rows = list.split('\n').filter((line) => /^\| \d+ \| /.test(line));
+  for (const [index, item] of products.entries()) {
+    const { id, parent_id, gallery_id, ownership } = item;
+    const date = ownership.acquired;
+    if (parent_id || !date) continue;
+    const [, prefix, year] = date.match(/^(约?)(\d{4})/) ?? [];
+    assert.ok(year, id);
+    assert.equal(prefix, Number(year) < 2018 ? '约' : '', id);
+    assert.equal(rows[index]?.split(' | ')[4], date, id);
+    if (gallery_id) {
+      const entry = entries.find(({ meta }) => meta.id === gallery_id);
+      assert.equal(entry.meta.ownership.acquired, date, id);
+    }
+  }
+});
+
+test('the inventory follows device purchase order and groups accessories by parent', async () => {
+  const {
+    products,
+    owned_accessory_records: accessories,
+    counts,
+  } = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const list = await readFile(
+    new URL('../docs/records/digital_products.md', import.meta.url),
+    'utf8',
+  );
+  const [main, related] = list.split('## 配件');
+  const devices = products.filter((item) => !item.parent_id);
+  const sorted = devicesIn(devices);
+  assert.deepEqual(devices, sorted);
+  const states = devices.map((item) => item.ownership.status);
+  assert.equal(counts.standalone_devices, devices.length);
+  assert.equal(
+    counts.active_as_recorded,
+    states.filter((s) => s === 'active').length,
+  );
+  assert.equal(
+    counts.retired_as_recorded,
+    states.filter((s) => s === 'retired').length,
+  );
+  const rows = main.split('\n').filter((line) => /^\| \d+ \| /.test(line));
+  assert.equal(rows.length, products.length);
+  for (const [index, item] of products.entries()) {
+    const cells = rows[index].split(' | ');
+    assert.equal(cells[0], '| ' + (index + 1));
+    assert.equal(cells[1], item.name);
+    if (item.parent_id) {
+      assert.equal(products[index - 1].id, item.parent_id);
+      assert.deepEqual(cells.slice(3, 5), ['—', '—']);
+    }
+  }
+  const parentRows = new Map(products.map((item, i) => [item.id, i]));
+  const accessoryRows = related
+    .split('\n')
+    .filter((line) => line.startsWith('| '));
+  assert.equal(accessoryRows[0], '| 所属设备 | 配件名称 | 规格 | 3D 模型 |');
+  assert.equal(accessoryRows.length, accessories.length + 2);
+  let previous = -1;
+  for (const [i, item] of accessories.entries()) {
+    const pos = parentRows.get(item.parent_id);
+    assert.ok(pos >= previous, item.id);
+    previous = pos;
+    const cells = accessoryRows[i + 2].split(' | ');
+    assert.equal(cells.length, 4);
+    assert.equal(cells[0], '| ' + products[pos].name);
+    assert.equal(cells[2], item.ownership.specification, item.id);
+    assert.equal(cells[3].includes('[查看模型]'), item.has_model, item.id);
+  }
+});
+
+test('accessories keep specifications without ownership tracking', async () => {
+  const { products, owned_accessory_records: accessories } = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const records = [...accessories, ...products.filter((p) => p.parent_id)];
+  for (const { id, ownership } of records) {
+    assert.deepEqual(Object.keys(ownership), ['specification'], id);
+    assert.ok(ownership.specification.trim(), id);
+  }
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  for (const { directory, meta } of entries) {
+    for (const group of meta.specGroups ?? []) {
+      if (!meta.parentId && group.title !== '表带') continue;
+      assert.notEqual(group.title, '拥有记录', meta.id);
+      for (const item of group.items)
+        assert.doesNotMatch(
+          item.label,
+          /购入|购买|购于|使用状态|销售地区|^数量$/,
+          meta.id,
+        );
+    }
+    if (!meta.parentId) continue;
+    const record = records.find((r) => r.gallery_id === meta.id);
+    const product = JSON.parse(
+      await readFile(resolve(directory, 'product.json'), 'utf8'),
+    );
+    assert.equal(record.parent_id, meta.parentId, meta.id);
+    assert.deepEqual(product.ownership, record.ownership, meta.id);
+    assert.equal(meta.ownership, undefined, meta.id);
+    assert.ok(meta.specGroups?.length, meta.id);
+  }
+});
+
+test('original hardware and later upgrades stay distinct in the collection', async () => {
+  const inventory = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const product = (id) => inventory.products.find((entry) => entry.id === id);
+  const accessories = inventory.owned_accessory_records;
+  const imac = product('imac-27-2019-silver').configuration;
+  assert.equal(imac.memory_gb, imac.original_memory_gb + imac.added_memory_gb);
+  assert.equal(imac.original_storage.ssd_gb, null);
+  assert.deepEqual(imac.retained_hdd, { value: 2, unit: 'TB' });
+  assert.deepEqual(imac.storage, { value: 512, unit: 'GB' });
+  const watch = product('apple-watch-ultra-2');
+  const band = accessories.find((entry) => entry.parent_id === watch.id);
+  assert.equal(watch.ownership.acquired, '2023年11月');
+  assert.equal(band.configuration.size, watch.configuration.band_size);
+  assert.ok(!('acquired' in watch.configuration.band));
+  assert.equal(
+    product('kindle-paperwhite-12-signature').identification
+      .confirmed_unit_model_number,
+    'SA569P',
+  );
+  const x3 = accessories.filter((entry) => entry.parent_id === 'xteink-x3');
+  assert.deepEqual(x3.map((entry) => entry.gallery_id).sort(), [
+    'x3-dock',
+    'x3-type-c-adapter',
+  ]);
+  for (const item of inventory.additional_accessory_records)
+    assert.ok(!accessories.some((entry) => entry.id === item.id), item.id);
+  assert.ok(
+    !accessories.some((entry) => entry.parent_id === 'iphone-5s-silver'),
+  );
+});
+
+test('selected configurations and public references remain distinct from unit readings', async () => {
+  const inventory = JSON.parse(
+    await readFile(
+      new URL('../docs/records/digital_products.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const records = [...inventory.products, ...inventory.owned_accessory_records];
+  const byId = (id) => records.find((entry) => entry.id === id);
+  for (const record of records) {
+    assert.doesNotMatch(record.ownership.specification ?? '', /（估）/);
+    if (record.brand !== 'Apple') continue;
+    const match = record.identification.matched_retail_part_number;
+    if (match) {
+      assert.equal(
+        record.configuration.retail_part_number,
+        match.value,
+        record.id,
+      );
+      assert.ok(match.source_url || match.source_ref, record.id);
+    }
+  }
+  const stryd = byId('stryd-duo-next-gen').identification;
+  assert.equal(stryd.matched_model_range.min, 26);
+  assert.equal(stryd.matched_model_range.max, 27);
+  assert.deepEqual(stryd.confirmed_pod_model_numbers, [null, null]);
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  for (const [id, revision, code] of [
+    ['espressif-esp-mosaico', 'V1.2', undefined],
+    ['raspberry-pi-4-model-b', '1.5', 'd03115'],
+    ['raspberry-pi-5', '1.1', 'd04171'],
+  ]) {
+    const record = byId(id);
+    const { meta } = entries.find((entry) => entry.meta.id === id);
+    assert.equal(record.configuration.board_revision, revision);
+    assert.equal(record.configuration.revision_code, code);
+    assert.equal(record.identification.confirmed_unit_model_number, null);
+    const row = meta.specGroups
+      .flatMap((g) => g.items)
+      .find((item) => item.label === '参考修订版');
+    assert.ok(row.value.includes(revision));
+    if (code) assert.ok(row.value.includes(code));
+  }
+  const { meta: dock } = entries.find((entry) => entry.meta.id === 'x3-dock');
+  const material = dock.specGroups
+    .flatMap((g) => g.items)
+    .find((item) => item.label === '打印材料');
+  assert.match(material.value, /9000HE/);
+  assert.ok(
+    material.value.includes(byId('x3-dock').configuration.printing_material),
   );
 });
 
@@ -269,18 +506,8 @@ test('the published archive includes completed devices and keeps Pencil and both
   const pencilProduct = JSON.parse(
     await readFile(resolve(pencil.directory, 'product.json'), 'utf8'),
   );
-  const pencilRecord = pencil.meta.specGroups.find(
-    (group) => group.title === '拥有记录',
-  );
-  const statuses = { active: '在役', retired: '已退役', unknown: '待确认' };
-  assert.equal(
-    pencilRecord.items.find((item) => item.label === '使用状态')?.value,
-    statuses[pencilProduct.ownership.status],
-  );
-  assert.equal(
-    pencilRecord.items.find((item) => item.label === '购入时间')?.value,
-    pencilProduct.ownership.acquired,
-  );
+  assert.equal(pencilProduct.parent_gallery_id, 'ipad-pro-m2-12-9');
+  assert.equal(pencilProduct.configuration.retail_part_number, 'MU8F2CH/A');
   assert.deepEqual(
     accessoriesOf(models, 'xteink-x3')
       .map((model) => model.id)
@@ -303,7 +530,7 @@ test('the published archive includes completed devices and keeps Pencil and both
   assert.equal(ipad.ownership.acquired, '2024年8月');
 });
 
-test('ESP-Mosaico and its power base keep separate ownership and gallery links', async () => {
+test('ESP-Mosaico and its power base keep separate specifications and gallery links', async () => {
   const entries = await readModelEntries(
     fileURLToPath(new URL('../public/models', import.meta.url)),
   );
@@ -332,15 +559,10 @@ test('ESP-Mosaico and its power base keep separate ownership and gallery links',
   );
   assert.equal(accessory.parent_id, owner.id);
   assert.equal(owner.ownership.quantity, 1);
-  assert.equal(device.ownership.specification, 'ESP32-S31 · 1 台');
+  assert.equal(device.ownership.specification, 'ESP32-S31');
   assert.equal(device.ownership.specification, owner.ownership.specification);
-  assert.equal(accessory.ownership.quantity, 1);
+  assert.equal(accessory.ownership.specification, '磁吸背挂 · USB-C');
   assert.equal(device.ownership.acquired, '2026年11月');
-  const record = base.specGroups.find(({ title }) => title === '拥有记录');
-  assert.equal(
-    record.items.find(({ label }) => label === '购入时间').value,
-    '2026年12月',
-  );
   for (const [model, item] of [
     [device, owner],
     [base, accessory],
@@ -350,8 +572,7 @@ test('ESP-Mosaico and its power base keep separate ownership and gallery links',
     const product = JSON.parse(
       await readFile(resolve(directory, 'product.json'), 'utf8'),
     );
-    for (const field of ['acquired', 'quantity', 'status'])
-      assert.equal(product.ownership[field], item.ownership[field]);
+    assert.deepEqual(product.ownership, item.ownership);
     assert.deepEqual(
       model.downloads.map(({ file }) => file),
       [product.asset.glb, product.asset.blend],
@@ -395,10 +616,10 @@ test('Raspberry Pi boards and accessories keep their variants, dates and model f
   const records = [...inventory.products, ...inventory.owned_accessory_records];
   for (const [id, acquired] of [
     [pi4, '2022年11月'],
-    ['raspberry-pi-4-sense-hat', '2022年11月'],
+    ['raspberry-pi-4-sense-hat'],
     [pi5, '2023年12月'],
-    ['raspberry-pi-5-active-cooler', '2023年12月'],
-    ['raspberry-pi-5-m2-hat-plus', '约2024年7月'],
+    ['raspberry-pi-5-active-cooler'],
+    ['raspberry-pi-5-m2-hat-plus'],
   ]) {
     const { directory, meta } = entries.find(({ meta }) => meta.id === id);
     const record = records.find(({ gallery_id }) => gallery_id === id);
@@ -412,23 +633,22 @@ test('Raspberry Pi boards and accessories keep their variants, dates and model f
     assert.equal(product.parent_id, meta.parentId);
     assert.ok(list.includes('#' + modelRoute(meta) + ')'), id);
     assert.deepEqual(record.configuration, product.configuration);
-    for (const { ownership } of [record, product]) {
-      assert.equal(ownership.status, 'active');
-      assert.equal(ownership.quantity, 1);
-      assert.equal(ownership.acquired, acquired);
-    }
+    assert.deepEqual(product.ownership, record.ownership);
     const field = (label) =>
       meta.specGroups
         .flatMap(({ items }) => items)
         .find((item) => item.label === label)?.value;
     if (meta.parentId) {
-      assert.equal(field('购入时间'), acquired);
-      assert.equal(field('使用状态'), '在役');
+      assert.equal(field('购入时间'), undefined);
+      assert.equal(field('使用状态'), undefined);
       if (meta.parentId === pi4) {
         assert.equal(product.configuration.board_revision, 'V2');
         assert.equal(field('硬件版本'), 'V2');
       }
     } else {
+      assert.equal(product.ownership.status, 'active');
+      assert.equal(product.ownership.quantity, 1);
+      assert.equal(product.ownership.acquired, acquired);
       assert.equal(meta.ownership.acquired, acquired);
       assert.equal(meta.ownership.specification, '8 GB 内存');
       assert.equal(product.configuration.memory_gb, 8);

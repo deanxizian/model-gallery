@@ -1,0 +1,57 @@
+{
+  "id": "x3-type-c-adapter",
+  "gallery_id": "x3-type-c-adapter",
+  "name": "X3 Type-C 磁吸充电转接头",
+  "brand": "阅星瞳",
+  "category": "充电转接头",
+  "parent_id": "xteink-x3",
+  "ownership": {
+    "specification": "阅星瞳原厂 · USB-C"
+  },
+  "configuration": {
+    "connector": "USB-C",
+    "variant": "原厂磁吸充电转接头",
+    "manufacturer": "阅星瞳"
+  },
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "retail_part_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "XTEINK Magnetic Charging Adapter for X3",
+        "source_url": "https://www.xteink.com/products/magnetic-charging-adapter-for-x3",
+        "checked_at": "2026-12-13"
+      }
+    ]
+  },
+  "asset": {
+    "status": "ready",
+    "format": "GLB",
+    "path_base": "relative_to_product_json",
+    "glb": "model-free-pins.glb",
+    "step": "X3_Type_C_Adapter.step",
+    "blend": "X3_Type_C_Adapter_Free_Pins.blend",
+    "previews": {
+      "poster": "poster-free-pins.png"
+    }
+  },
+  "asset_provenance": {
+    "origin": "原厂实物测绘，个人重建模型"
+  },
+  "sources": [
+    {
+      "kind": "official",
+      "label": "阅星瞳产品页",
+      "url": "https://www.xteink.com/products/magnetic-charging-adapter-for-x3",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "local-design",
+      "label": "个人实测记录与外观重建模型",
+      "checkedAt": "2026-09-07"
+    }
+  ],
+  "updated_at": "2026-12-13"
+}

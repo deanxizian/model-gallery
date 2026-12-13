@@ -13,7 +13,7 @@
   },
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "0deg 65deg 125%",
+  "cameraOrbit": "0deg 65deg 109%",
   "downloads": [
     {
       "label": "GLB",
@@ -87,7 +87,7 @@
       "label": "Apple 中国大陆零售配置",
       "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
       "kind": "official",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "id": "iphone-x-silver",
   "name": "iPhone X",
-  "subtitle": "银色 · 国行",
+  "subtitle": "银色 · 256 GB · 国行",
   "description": "iPhone X 采用 5.8 英寸 OLED 全面屏和面容 ID，银色款配备抛光不锈钢边框和玻璃背板。",
   "category": "智能手机",
   "brand": "Apple",
@@ -9,7 +9,7 @@
   "ownership": {
     "status": "retired",
     "acquired": "约2017年11月",
-    "specification": "银色 · 国行"
+    "specification": "银色 · 256 GB · 国行"
   },
   "preview": "model.glb",
   "poster": "poster.png",
@@ -37,7 +37,7 @@
         },
         {
           "label": "存储容量",
-          "value": null
+          "value": "256 GB"
         },
         {
           "label": "销售地区",
@@ -53,11 +53,11 @@
         },
         {
           "label": "硬件型号",
-          "value": null
+          "value": "A1865"
         },
         {
           "label": "零售部件号",
-          "value": null
+          "value": "MQA92CH/A"
         }
       ]
     },
@@ -105,7 +105,21 @@
       "url": "https://www.apple.com.cn/newsroom/2017/09/the-future-is-here-iphone-x/",
       "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Apple 机型识别",
+      "url": "https://support.apple.com/zh-cn/108044",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "retailer",
+      "label": "IOSYS 商品目录",
+      "url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
     }
   ],
-  "cameraOrbit": "20deg 86deg 166%"
+  "cameraOrbit": "20deg 86deg 110%"
 }

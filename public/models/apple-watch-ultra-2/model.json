@@ -13,7 +13,7 @@
   },
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 72deg 100%",
+  "cameraOrbit": "25deg 72deg 126%",
   "downloads": [
     {
       "label": "GLB",
@@ -84,11 +84,15 @@
       ]
     },
     {
-      "title": "版本备注",
+      "title": "表带",
       "items": [
         {
-          "label": "说明",
-          "value": "主机于 2023 年推出，搭配的钛金属米兰尼斯表带为 2024 年款。"
+          "label": "原配表带",
+          "value": "灰白配色野径回环式表带 · M/L"
+        },
+        {
+          "label": "现用表带",
+          "value": "原色钛金属米兰尼斯表带 · M"
         }
       ]
     }

@@ -8,7 +8,7 @@
   "order": 1,
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 37deg 140%",
+  "cameraOrbit": "25deg 37deg 110%",
   "downloads": [
     {
       "label": "GLB",
@@ -20,27 +20,6 @@
     }
   ],
   "specGroups": [
-    {
-      "title": "拥有记录",
-      "items": [
-        {
-          "label": "使用状态",
-          "value": "在役"
-        },
-        {
-          "label": "购入时间",
-          "value": "2023年12月"
-        },
-        {
-          "label": "数量",
-          "value": "1 个"
-        },
-        {
-          "label": "销售地区",
-          "value": "中国大陆（国行）"
-        }
-      ]
-    },
     {
       "title": "散热与连接",
       "items": [

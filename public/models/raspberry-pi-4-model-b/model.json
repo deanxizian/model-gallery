@@ -13,7 +13,7 @@
   "order": 37,
   "preview": "model.glb",
   "poster": "poster.png",
-  "cameraOrbit": "25deg 33deg 140%",
+  "cameraOrbit": "25deg 33deg 110%",
   "downloads": [
     {
       "label": "GLB",
@@ -31,6 +31,10 @@
         {
           "label": "处理器",
           "value": "Broadcom BCM2711"
+        },
+        {
+          "label": "参考修订版",
+          "value": "Rev 1.5 · d03115"
         },
         {
           "label": "CPU",
@@ -96,6 +100,13 @@
       "kind": "official",
       "label": "8 GB 版发布公告",
       "url": "https://www.raspberrypi.com/news/8gb-raspberry-pi-4-on-sale-now-at-75/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "树莓派修订代码表",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#raspberry-pi-revision-codes",
       "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     }

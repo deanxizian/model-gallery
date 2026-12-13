@@ -56,7 +56,7 @@ const metadata = {
 };
 validateMetadata(metadata, values.id);
 if (values.parent && values.status)
-  throw new Error('配件使用所属产品的状态，请省略 --status');
+  throw new Error('配件不记录使用状态，请省略 --status');
 const modelsDirectory = resolve(
   dirname(fileURLToPath(import.meta.url)),
   '../public/models',
