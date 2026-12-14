@@ -53,18 +53,22 @@ AirTag 四件装按一类统计，Apple Pencil 仍在主表中紧随所属 iPad�
 ```sh
 git switch -c feat/add-my-model
 pnpm install --frozen-lockfile
-pnpm model:add --file /你的路径/model.glb --id my-model --name "新模型" --poster /你的路径/cover.png
+pnpm model:add --file /你的路径/model.glb --id my-model --origin official --name "新模型" --poster /你的路径/cover.png
 pnpm dev
 ```
 
 `--poster` 可省略。支持 GLB 和 STL；STL 默认单位为毫米、Z 轴朝上，可用 `--units mm` 和 `--up-axis z` 指定。GLB 应从 Blender 导出时包含材质、贴图并使用标准 glTF 坐标。
+
+`--origin` 记录成品模型来源。使用厂商发布的主体网格或 CAD 时填 `official`（官方模型）。根据照片、尺寸或个人工程重建，或采用其他创作者制作的成品时填 `unofficial`（非官方自建模型）。每个配件单独归类。`model.json` 的 `modelOrigin`、清单里的 `model_origin` 保持一致。下载菜单和可读清单仅对 `unofficial` 显示「非官方自建模型」。具体的模型授权与改动记录保留在产品档案中。
+
+带长线缆的模型可用 `cameraTarget` 把默认视角对准主体。坐标按 GLB 的 X、Y、Z 顺序以米为单位填写，例如 `"0m 0.042m 0m"`。重置视角时也会使用该坐标。
 
 命令会创建 `public/models/my-model/`。编辑其中的 `model.json` 补充拥有记录、参数规格、来源和下载文件。新模型 ID 使用小写英文、数字、连字符，不能与已有目录重复。可通过 `--status active`、`--category "智能手机"`、`--brand "Apple"` 设置分类信息；未确认的状态默认是 `unknown`，不会自动列入在役。
 
 添加配件时用 `--parent` 指向已有产品，配件沿用所属产品的拥有记录：
 
 ```sh
-pnpm model:add --file /你的路径/dock.stl --id my-dock --name "充电底座" --parent my-model
+pnpm model:add --file /你的路径/dock.stl --id my-dock --origin unofficial --name "充电底座" --parent my-model
 ```
 
 在本地检查完成后保存修改：
@@ -110,6 +114,7 @@ public/models/my-model/
   "specSources": [
     { "label": "官方规格（替换为产品官方链接）", "url": "https://example.com/specs", "checkedAt": "2026-09-07" }
   ],
+  "modelOrigin": "official",
   "preview": "model.glb",
   "downloads": [{ "label": "GLB", "file": "model.glb" }]
 }

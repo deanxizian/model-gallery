@@ -13,6 +13,7 @@ declare module 'react' {
         poster?: string;
         'camera-controls'?: boolean;
         'camera-orbit'?: string;
+        'camera-target'?: string;
         'auto-rotate'?: boolean;
         'auto-rotate-delay'?: string;
         'rotation-per-second'?: string;

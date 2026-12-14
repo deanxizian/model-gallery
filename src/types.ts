@@ -32,6 +32,8 @@ export type SpecificationSource = SpecificationSourceRecord &
     | { kind: 'local-design'; url?: never }
   );
 export interface GalleryModel {
+  modelOrigin?: 'official' | 'unofficial';
+  cameraTarget?: string;
   id: string;
   name: string;
   subtitle: string;

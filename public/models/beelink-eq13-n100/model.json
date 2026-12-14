@@ -1,0 +1,84 @@
+{
+  "id": "beelink-eq13-n100",
+  "name": "零刻 EQ13",
+  "subtitle": "Intel N100 · 准系统",
+  "description": "搭载 Intel N100 处理器的迷你主机，内存和固态硬盘为购入后自行加装。",
+  "category": "迷你主机",
+  "modelOrigin": "unofficial",
+  "brand": "Beelink",
+  "ownership": {
+    "status": "active",
+    "acquired": "2024年7月",
+    "specification": "Intel N100 · 准系统 · 自配 16 GB 内存和 1 TB SSD"
+  },
+  "order": 44,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "27deg 60deg 98%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Beelink_EQ13.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "处理器",
+      "items": [
+        {
+          "label": "处理器",
+          "value": "Intel N100"
+        },
+        {
+          "label": "核心与线程",
+          "value": "4 核 · 4 线程"
+        },
+        {
+          "label": "最大睿频",
+          "value": "3.40 GHz"
+        }
+      ]
+    },
+    {
+      "title": "实际配置",
+      "items": [
+        {
+          "label": "购入版本",
+          "value": "准系统"
+        },
+        {
+          "label": "内存",
+          "value": "16 GB"
+        },
+        {
+          "label": "存储容量",
+          "value": "1 TB SSD"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "零刻 EQ13 知识库",
+      "url": "https://doc.bee-link.com.cn/shelves/eq13-n100n200",
+      "checkedAt": "2026-12-01",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Intel N100 技术规格",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

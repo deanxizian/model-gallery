@@ -71,7 +71,7 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
     setRotating(false);
     if (viewer.current) {
       viewer.current.cameraOrbit = model.cameraOrbit;
-      viewer.current.cameraTarget = 'auto auto auto';
+      viewer.current.cameraTarget = model.cameraTarget ?? 'auto auto auto';
       viewer.current.fieldOfView = '30deg';
       viewer.current.resetTurntableRotation();
       viewer.current.jumpCameraToGoal();
@@ -90,6 +90,7 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
         alt={`${model.name}，拖动或使用方向键旋转，滚轮缩放`}
         camera-controls
         camera-orbit={model.cameraOrbit}
+        camera-target={model.cameraTarget}
         auto-rotate={rotating || undefined}
         auto-rotate-delay="0"
         rotation-per-second="15deg"
@@ -99,13 +100,14 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
         shadow-softness="1"
         exposure=".85"
         field-of-view="30deg"
-        min-camera-orbit="auto auto 20%"
+        min-camera-orbit={model.cameraTarget ? 'auto auto 6%' : 'auto auto 20%'}
         max-camera-orbit="auto auto 250%"
         interaction-prompt="none"
         touch-action="pan-y"
         loading="eager"
       >
         <div slot="progress-bar" />
+        <span slot="pan-target" aria-hidden="true" />
       </model-viewer>
       <button
         className="fullscreen icon-button"

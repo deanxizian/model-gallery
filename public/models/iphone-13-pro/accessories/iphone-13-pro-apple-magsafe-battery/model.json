@@ -1,0 +1,66 @@
+{
+  "id": "iphone-13-pro-apple-magsafe-battery",
+  "name": "MagSafe 外接电池",
+  "subtitle": "白色 · A2384",
+  "description": "Apple 原装白色外接电池，可磁吸在 iPhone 背面进行无线充电。",
+  "category": "外接电池",
+  "modelOrigin": "unofficial",
+  "parentId": "iphone-13-pro",
+  "order": 2,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "-15deg 24deg 99%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "MagSafe_Battery_Pack.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "外接电池",
+      "items": [
+        {
+          "label": "硬件型号",
+          "value": "A2384"
+        },
+        {
+          "label": "零售部件号",
+          "value": "MJWY3CH/A"
+        },
+        {
+          "label": "颜色",
+          "value": "白色"
+        },
+        {
+          "label": "充电接口",
+          "value": "Lightning"
+        },
+        {
+          "label": "连接方式",
+          "value": "MagSafe"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Apple 外接电池回收指南",
+      "url": "https://www.apple.com/recycling/recycler-guides/pdf/products/accessories/MagSafe_Battery_Pack_Recycler_Guide_English.pdf#page=4",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "retailer",
+      "label": "Dixons Techub 零售目录",
+      "url": "https://dixons-techub.co.ke/product-category/accessories/battery-pack/",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

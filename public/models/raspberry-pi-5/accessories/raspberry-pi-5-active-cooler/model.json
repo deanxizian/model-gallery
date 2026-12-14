@@ -6,6 +6,7 @@
   "description": "两枚弹簧卡销把铝制散热片固定在主板上，离心风扇随处理器温度调节转速。",
   "category": "主动散热器",
   "order": 1,
+  "modelOrigin": "unofficial",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 37deg 110%",

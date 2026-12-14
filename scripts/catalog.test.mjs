@@ -42,6 +42,22 @@ const sample = () => ({
   preview: 'model.stl',
   downloads: [{ label: 'STL', file: 'model.stl' }],
 });
+test('catalog checks the model origin and optional target in metres', () => {
+  for (const modelOrigin of ['official', 'unofficial']) {
+    const meta = { ...sample(), modelOrigin, cameraTarget: '-0.02m 0.042m 0m' };
+    assert.equal(validateMetadata(meta, meta.id).modelOrigin, modelOrigin);
+  }
+  assert.throws(
+    () => validateMetadata({ ...sample(), modelOrigin: 'Apple' }, 'test-part'),
+    /modelOrigin/,
+  );
+  for (const cameraTarget of ['0 0 0', '0m 1m', 'NaNm 0m 0m', 12])
+    assert.throws(
+      () => validateMetadata({ ...sample(), cameraTarget }, 'test-part'),
+      /cameraTarget/,
+    );
+});
+
 test('published model URLs retain their original files, including cached previews and metadata', async () => {
   const paths = [
     'models/x3-dock/model.stl',

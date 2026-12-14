@@ -12,6 +12,7 @@
     "acquired": "2026年7月"
   },
   "dimensions": "24 × 48 × 15 mm",
+  "modelOrigin": "unofficial",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 74deg 110%",

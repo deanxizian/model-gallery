@@ -1,0 +1,90 @@
+{
+  "id": "beelink-eq13-n100",
+  "gallery_id": "beelink-eq13-n100",
+  "name": "零刻 EQ13",
+  "brand": "Beelink",
+  "category": "迷你主机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2024年7月",
+    "specification": "Intel N100 · 准系统 · 自配 16 GB 内存和 1 TB SSD"
+  },
+  "configuration": {
+    "processor": "Intel N100",
+    "sales_region": "中国大陆（国行）",
+    "purchase_bundle": "准系统",
+    "memory_gb": 16,
+    "storage": {
+      "value": 1,
+      "unit": "TB"
+    },
+    "storage_type": "SSD"
+  },
+  "specifications": {
+    "processor": "Intel N100",
+    "memory_gb": 16,
+    "storage": {
+      "value": 1,
+      "unit": "TB"
+    },
+    "storage_type": "SSD"
+  },
+  "identification": {
+    "user_reported_name": "零刻EQ 13 n100小主机",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "零刻 EQ13",
+        "source_url": "https://doc.bee-link.com.cn/shelves/eq13-n100n200",
+        "checked_at": "2026-12-01"
+      }
+    ]
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "Beelink_EQ13.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "e905d5ecd9176fd7d64ca3ca4904d338969cdbb77c04a3f0232b95faba184eb7",
+    "mesh_count": 817,
+    "triangle_count": 677489,
+    "mesh_instances": 852,
+    "blend_sha256": "a28a7fa4706a1dd09c4d29ac90435de9f3a052dd11c554866eeaeaad82314c16",
+    "bounds_xyz_blender_mm": [
+      126,
+      126.03250122070312,
+      41.717498779296875
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "准系统外观及接口。底板滤网保留全部 7,533 个网孔。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false,
+    "conversion": "复用相同的缓冲数据和滤网分片。外壳与顶盖采用原工程各材质的基色和平均纹理亮度。"
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": {
+    "ref_1": {
+      "publisher": "Beelink",
+      "url": "https://doc.bee-link.com.cn/shelves/eq13-n100n200",
+      "accessed_at": "2026-12-01",
+      "kind": "official_reference"
+    },
+    "ref_2": {
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    }
+  }
+}

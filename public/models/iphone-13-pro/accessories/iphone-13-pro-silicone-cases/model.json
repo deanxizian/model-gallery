@@ -1,0 +1,55 @@
+{
+  "id": "iphone-13-pro-silicone-cases",
+  "name": "MagSafe 硅胶保护壳",
+  "subtitle": "深邃蓝色 · 苜蓿草色 · 金盏花色",
+  "description": "适用于 iPhone 13 Pro 的 Apple 原装硅胶保护壳，内置 MagSafe 磁体。",
+  "category": "保护壳",
+  "modelOrigin": "unofficial",
+  "parentId": "iphone-13-pro",
+  "order": 1,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "-4deg 15deg 90%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "iPhone_13_Pro_Silicone_Cases.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "保护壳",
+      "items": [
+        {
+          "label": "适用机型",
+          "value": "iPhone 13 Pro"
+        },
+        {
+          "label": "材质",
+          "value": "硅胶"
+        },
+        {
+          "label": "颜色",
+          "value": "深邃蓝色、苜蓿草色、金盏花色"
+        },
+        {
+          "label": "磁吸",
+          "value": "MagSafe"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Apple 产品目录",
+      "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List-02-21-2022.pdf#page=33",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

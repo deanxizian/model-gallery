@@ -6,6 +6,7 @@
   "description": "通过 40 针接口连接树莓派，可感知运动、环境温湿度和气压。V2 增加了颜色与亮度传感器。",
   "category": "传感器扩展板",
   "order": 1,
+  "modelOrigin": "unofficial",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "23deg 30deg 110%",

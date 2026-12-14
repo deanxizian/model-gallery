@@ -1,0 +1,91 @@
+{
+  "id": "kindle-paperwhite-12-signature",
+  "name": "Kindle Paperwhite 第 12 代签名版",
+  "subtitle": "黑色 · 32 GB · 日版",
+  "description": "配备 7 英寸电子墨水屏的阅读器，支持自动调节前光亮度和无线充电。",
+  "category": "电子书阅读器",
+  "modelOrigin": "unofficial",
+  "brand": "Amazon",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年5月13日",
+    "specification": "黑色 · 32 GB · 日版 · SA569P"
+  },
+  "order": 42,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "-8deg 15deg 100%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "Kindle_Paperwhite_12_Signature.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "屏幕与充电",
+      "items": [
+        {
+          "label": "屏幕",
+          "value": "7 英寸电子墨水屏"
+        },
+        {
+          "label": "前光",
+          "value": "自动调光"
+        },
+        {
+          "label": "充电",
+          "value": "USB-C · 无线充电"
+        }
+      ]
+    },
+    {
+      "title": "硬件规格",
+      "items": [
+        {
+          "label": "硬件型号",
+          "value": "SA569P"
+        },
+        {
+          "label": "存储容量",
+          "value": "32 GB"
+        },
+        {
+          "label": "颜色",
+          "value": "金属黑"
+        },
+        {
+          "label": "销售地区",
+          "value": "日本（日版）"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Amazon 日本设备识别",
+      "url": "https://digprjsurvey.amazon.co.jp/csad/help/node/GK33S847NN4V6Y83",
+      "checkedAt": "2026-12-03",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Amazon 合规资料",
+      "url": "https://digprjsurvey.amazon.com/csad/help/node/TTWjMJ2xjovvl2P5jX",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Amazon 日本发布资料",
+      "url": "https://press.aboutamazon.com/jp/2024/10/amazon-revamps-kindle-series",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

@@ -73,7 +73,12 @@ export default function DownloadMenu({ model }: { model: GalleryModel }) {
           role="group"
           aria-label="选择下载格式"
         >
-          <p className="download-heading">选择文件格式</p>
+          <p className="download-heading">
+            选择文件格式
+            {model.modelOrigin === 'unofficial' && (
+              <small>非官方自建模型</small>
+            )}
+          </p>
           <ul>
             {model.downloads.map((file) => {
               const extension =

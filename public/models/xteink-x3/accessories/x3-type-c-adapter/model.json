@@ -6,6 +6,7 @@
   "parentId": "xteink-x3",
   "category": "充电转接头",
   "order": 2,
+  "modelOrigin": "unofficial",
   "preview": "model-free-pins.glb",
   "poster": "poster-free-pins.png",
   "cameraOrbit": "-15deg 65deg 108%",

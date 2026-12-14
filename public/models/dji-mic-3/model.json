@@ -1,0 +1,67 @@
+{
+  "id": "dji-mic-3",
+  "name": "DJI Mic 3 发射器",
+  "subtitle": "DMT03 · 国行",
+  "description": "小型无线麦克风发射器，背部磁吸结构方便固定在衣物上。",
+  "category": "无线麦克风",
+  "modelOrigin": "unofficial",
+  "brand": "DJI",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年11月4日",
+    "specification": "发射器 · DMT03"
+  },
+  "order": 41,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "17deg 28deg 102%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "DJI_Mic_3_TX.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "发射器",
+      "items": [
+        {
+          "label": "硬件型号",
+          "value": "DMT03"
+        },
+        {
+          "label": "设备类型",
+          "value": "无线麦克风发射器"
+        },
+        {
+          "label": "固定方式",
+          "value": "磁吸"
+        },
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "大疆技术规格",
+      "url": "https://www.dji.com/mic-3/specs",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "DJI Mic 3 产品介绍",
+      "url": "https://www.dji.com/cn/mic-3",
+      "checkedAt": "2026-12-01",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

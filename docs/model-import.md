@@ -1,10 +1,10 @@
 # 已完成模型与配件目录
 
-当前接入 14 款 Apple 设备、大疆 Osmo Pocket 3、阅星瞳 X3、M5Stack StickS3、乐鑫 ESP-Mosaico、树莓派 4B 和树莓派 5，共 20 款设备。另有 X3 底座、Type-C 转接头、iPad 的 Apple Pencil 二代、ESP-Mosaico 磁吸电池底座及树莓派的三件配件，共 7 件配件。只有已完成的模型进入展厅，暂缓建模的产品不会生成空白卡片。`product.json` 保留产品资料与已确认的拥有信息，`model.json` 控制页面展示；不把官方型号候选、容量和内存选项混作实机配置。待确认项目见 [待补充设备信息](device-records.md)。
+当前展厅收录 25 款设备和 9 组配件。Apple Pencil 在完整清单中单列，在展厅中归入 iPad。iPhone 13 Pro 的三色硅胶保护壳合为一组，白色 MagSafe 外接电池另列一组。实际配置与待确认信息见[我的设备](device-records.md)。
 
 [银色 iPhone X](../public/models/iphone-x-silver/) 采用 [aliartist3d 的银色单机模型](https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle)，另获公开分发许可。网页与 Blender 工程均保留 141,163 个三角面和原始比例，GLB 的玻璃与屏幕材质适配网页查看器。
 
-[树莓派 4B](../public/models/raspberry-pi-4-model-b/) 下有 Sense HAT V2，[树莓派 5](../public/models/raspberry-pi-5/) 下有 Active Cooler 和 M.2 HAT+。五件均有独立 GLB、Blender 工程与封面。4B 展示副本按 8 GB 样板调整。树莓派 5 的 GLB 按材质合并网格，Blender 工程保留 3,489 个网格。详见[还原范围](records/collection-audit.md#树莓派)和[第三方许可](../THIRD_PARTY_NOTICES.md)。
+[树莓派 4B](../public/models/raspberry-pi-4-model-b/) 下有 Sense HAT V2，[树莓派 5](../public/models/raspberry-pi-5/) 下有 Active Cooler 和 M.2 HAT+。五件均有独立 GLB、Blender 工程与封面。4B 展示副本按 8 GB 样板调整。树莓派 5 的 GLB 按材质合并网格，Blender 工程保留 3,489 个网格。详见[还原范围](records/collection-audit.md#树莓派)。
 
 乐鑫 [ESP-Mosaico](../public/models/espressif-esp-mosaico/) 和[磁吸电池底座](../public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/)来自个人成品工程。两份外观模型的外壳均按尺寸重绘，目录中仅提供展示用 GLB、独立 Blender 工程和封面。
 

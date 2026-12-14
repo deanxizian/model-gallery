@@ -1,0 +1,103 @@
+{
+  "id": "kindle-paperwhite-12-signature",
+  "gallery_id": "kindle-paperwhite-12-signature",
+  "name": "Kindle Paperwhite 第 12 代签名版",
+  "brand": "Amazon",
+  "category": "电子书阅读器",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年5月13日",
+    "specification": "黑色 · 32 GB · 日版 · SA569P"
+  },
+  "configuration": {
+    "generation": 12,
+    "edition": "签名版",
+    "color": {
+      "zh_CN": "黑色"
+    },
+    "storage": {
+      "value": 32,
+      "unit": "GB"
+    },
+    "sales_region": "日本（日版）"
+  },
+  "specifications": {
+    "hardware_model": "SA569P",
+    "display_inches": 7,
+    "storage": {
+      "unit": "GB",
+      "value": 32
+    },
+    "auto_adjusting_front_light": true,
+    "wireless_charging": true
+  },
+  "identification": {
+    "user_reported_model_number": "SA569P",
+    "confirmed_unit_model_number": "SA569P",
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "Kindle Paperwhite 第 12 代签名版（32 GB）",
+        "source_url": "https://digprjsurvey.amazon.co.jp/csad/help/node/GK33S847NN4V6Y83",
+        "checked_at": "2026-12-03"
+      },
+      {
+        "kind": "hardware_model_number",
+        "value": "SA569P",
+        "source_url": "https://digprjsurvey.amazon.com/csad/help/node/TTWjMJ2xjovvl2P5jX",
+        "checked_at": "2026-12-13"
+      }
+    ],
+    "verification_status": "user_confirmed"
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "Kindle_Paperwhite_12_Signature.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "4e08ce258f365e6c502efdc99ac063a24982282bd59481d3bebea925c1816564",
+    "mesh_count": 90,
+    "triangle_count": 78535,
+    "mesh_instances": 90,
+    "blend_sha256": "28c1af1b2f3d4b34e302eeb60284a69df1ea7c909cea02da2be64275d7a59e71",
+    "bounds_xyz_blender_mm": [
+      127.5999984741211,
+      176.9362030029297,
+      7.809000015258789
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "日版签名版机身，含感光窗、背标和曲面底边。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false,
+    "display": "待机图由原始线稿烘焙为 2528 × 3360 贴图，嵌入 GLB 与 Blender 工程。"
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [],
+  "sources": {
+    "ref_1": {
+      "publisher": "Amazon",
+      "url": "https://digprjsurvey.amazon.co.jp/csad/help/node/GK33S847NN4V6Y83",
+      "accessed_at": "2026-12-03",
+      "kind": "official_reference"
+    },
+    "ref_2": {
+      "publisher": "Amazon",
+      "url": "https://digprjsurvey.amazon.com/csad/help/node/TTWjMJ2xjovvl2P5jX",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    },
+    "ref_3": {
+      "publisher": "Amazon",
+      "url": "https://press.aboutamazon.com/jp/2024/10/amazon-revamps-kindle-series",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    }
+  }
+}
