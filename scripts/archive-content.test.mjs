@@ -248,6 +248,30 @@ test('the seven reviewed models keep their original scale, files and download bu
         !gltf.extensionsRequired?.includes('KHR_draco_mesh_compression'),
         id,
       );
+      if (id === 'kindle-paperwhite-12-signature') {
+        // A single mipmapped display prevents the old layers of ink from
+        // competing for the same depth when the viewer rotates or zooms.
+        const panels = gltf.meshes.flatMap((mesh) =>
+          mesh.primitives.filter(
+            (part) =>
+              gltf.materials[part.material]?.name === 'Ink Carta • paper',
+          ),
+        );
+        assert.equal(panels.length, 1);
+        const [panel] = panels;
+        assert.ok(Number.isInteger(panel.attributes.TEXCOORD_0));
+        const { baseColorTexture } =
+          gltf.materials[panel.material].pbrMetallicRoughness;
+        const texture = gltf.textures[baseColorTexture.index];
+        const image = gltf.images[texture.source];
+        assert.ok(Number.isInteger(image.bufferView), 'embed the sleep screen');
+        assert.equal(gltf.samplers[texture.sampler].minFilter, 9987); // LINEAR_MIPMAP_LINEAR
+        assert.ok(
+          !gltf.nodes.some(
+            (node) => node.name === 'E-ink • Books and bicycles',
+          ),
+        );
+      }
       if (id === cases) {
         const names = gltf.nodes.map((node) => node.name);
         for (const color of ['Abyss Blue', 'Clover', 'Marigold'])

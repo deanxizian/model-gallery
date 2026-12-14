@@ -397,6 +397,16 @@ button {
   --poster-color: transparent;
   outline: none;
 }
+/* Keep the pan marker visible while panning, without intercepting drags at the center. */
+.stage model-viewer [slot='pan-target'] {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px rgb(0 0 0 / 80%);
+  pointer-events: none;
+}
 .stage model-viewer::part(default-ar-button) {
   display: none;
 }

@@ -39,10 +39,4 @@ pnpm dev
 
 ## 模型来源
 
-下载菜单和清单只为非官方模型标注「非官方自建模型」。分类依据是整件模型的主体来源，配件单独判断。按官方照片或尺寸自行建模的作品归入后者。
-
-HomePod mini 2、Kindle Paperwhite 第 12 代签名版、DJI Mic 3 发射器、Osmo Nano、零刻 EQ13、iPhone 13 Pro 的两组配件和阅星瞳 X3 及其配件均来自个人建模工程。银色 iPhone X 来自 [aliartist3d 的作品](https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle)。其余 Apple 设备及 Apple Pencil 使用 Apple 公开的 AR 资源。Osmo Pocket 3 来自大疆官网的 AR 展示模型。M5Stack StickS3 使用官方外壳模型，并参考实物补全外观。乐鑫 ESP-Mosaico 和磁吸电池底座来自个人 Blender 工程，展示用外壳按尺寸重绘。
-
-树莓派 4B、树莓派 5 和三件配件来自个人 Blender 工程，其中树莓派 5 和 M.2 HAT+ 使用官方 STEP 几何。Osmo Nano 改作按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供，[模型档案](public/models/dji-osmo-nano/product.json)保留署名与改动说明。具体来源保留在各产品的资料文件中，第三方模型与商标的权利归各自权利人，本项目不另行授予许可。
-
-外观模型用于展示。下载 X3 底座用于 3D 打印时，夹紧程度和充电接触仍需试装确认。
+展厅收录厂商公开的模型和创作者自建的模型，后者在下载菜单和清单中标为「非官方自建模型」。各模型的来源、署名和许可见[对应档案](public/models/)，其中 [Osmo Nano 改作](public/models/dji-osmo-nano/product.json)沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。

@@ -107,6 +107,7 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
         loading="eager"
       >
         <div slot="progress-bar" />
+        <span slot="pan-target" aria-hidden="true" />
       </model-viewer>
       <button
         className="fullscreen icon-button"
