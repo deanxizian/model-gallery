@@ -18,7 +18,7 @@
 | AirTag 第一代 | 中国大陆（国行） | A2187 | [官方型号资料](https://support.apple.com/zh-cn/102170) |
 | Apple Watch Series 6 | 中国大陆（国行） | A2292 | [官方资料 1](https://support.apple.com/zh-cn/108056) |
 | AirPods Pro 初代 | 中国大陆（国行） | 耳机型号组：A2084 / A2083；充电盒：A2190 | [官方资料 1](https://support.apple.com/zh-cn/109525) |
-| iPhone X | 中国大陆（国行） | A1865 | [Apple 机型识别](https://support.apple.com/zh-cn/108044) · [IOSYS](https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494) |
+| iPhone X | 中国大陆（国行） | A1865 | [Apple 机型识别](https://support.apple.com/zh-cn/108044) |
 | iPhone 7 Plus | 中国大陆（国行） | A1661 | [Apple 机型识别](https://support.apple.com/zh-cn/108044) · [IOSYS](https://iosys.co.jp/items/smartphone/iphone/simfree/iphone_7_plus/161056) |
 
 AirPods 的官方识别页按代际列出耳机型号组，未逐一说明这些编号的地区及左右耳映射；不能仅凭美版或国行强行选择其中一个。充电盒的编号分开记录，A2190 按用户已确认的 2019 无线盒区分，未混作后来的初代 MagSafe 盒。
@@ -51,7 +51,7 @@ AirTag 四件装和早期 Apple Pencil 第二代根据用户补充，于 2026-09
 | Apple Watch Series 6 | MG173CH/A | Apple Watch Nike Series 6；44 毫米深空灰铝金属；GPS；煤黑/黑色 Nike 运动表带；中国大陆标准套装。用户称煤灰色洞洞表带，佩戴 M/L；按原配套装匹配，未读取实机部件号；[Mobax 名古屋](https://mobax-nagoya.com/p-2007/) |
 | AirPods Pro 初代 | MWP22CH/A | AirPods Pro 初代；2019 无线充电盒；中国大陆零售配置；[SHI](https://eu.shi.com/product/41719653/Apple-AirPods-Pro-1st-generation) |
 | iMac 27 英寸（2019 款） | MRR12CH/A | 2019 款 27 英寸 iMac，国行原配 3.7 GHz 六核 i5、8 GB、2 TB Fusion Drive、Radeon Pro 580X · [寺库](https://item.secoo.com/47338729.shtml) |
-| iPhone X | MQA92CH/A | iPhone X，国行银色 256 GB，A1865 · [IOSYS](https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494) |
+| iPhone X | MQA92CH/A | iPhone X，国行银色 256 GB，A1865 |
 | AirPods 第一代 | MMEF2CH/A | AirPods 第一代，国行白色 · [寺库](https://www.secoo.com/appActivity/womenday0301.shtml?fromShare=1) |
 | iPhone 7 Plus | MNRJ2CH/A | iPhone 7 Plus，国行黑色 32 GB，A1661 · [IOSYS](https://iosys.co.jp/items/smartphone/iphone/simfree/iphone_7_plus/161056) |
 | iPad Pro（9.7 英寸） | MM192CH/A | 9.7 英寸 iPad Pro，国行玫瑰金色 128 GB Wi-Fi · [苏宁易购](https://cuxiao.suning.com/dn00532.html) |

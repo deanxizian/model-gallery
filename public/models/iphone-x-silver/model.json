@@ -11,6 +11,7 @@
     "acquired": "约2017年11月",
     "specification": "银色 · 256 GB · 国行"
   },
+  "modelOrigin": "unofficial",
   "preview": "model.glb",
   "poster": "poster.png",
   "downloads": [
@@ -110,13 +111,6 @@
       "kind": "official",
       "label": "Apple 机型识别",
       "url": "https://support.apple.com/zh-cn/108044",
-      "checkedAt": "2026-12-13",
-      "timeZone": "Asia/Shanghai"
-    },
-    {
-      "kind": "retailer",
-      "label": "IOSYS 商品目录",
-      "url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
       "checkedAt": "2026-12-13",
       "timeZone": "Asia/Shanghai"
     }

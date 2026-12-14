@@ -155,10 +155,25 @@ test('inventory gallery counts and routes match product and accessory records', 
     const meta = gallery.get(item.gallery_id);
     assert.ok(meta, item.id);
     assert.ok(item.has_model, item.id);
-    assert.ok(list.includes('#' + modelRoute(meta) + ')'), item.id);
+    const row = list
+      .split('\n')
+      .find((line) => line.includes('#' + modelRoute(meta) + ')'));
+    assert.ok(row, item.id);
+    assert.ok(['official', 'unofficial'].includes(meta.modelOrigin), item.id);
+    assert.equal(item.model_origin, meta.modelOrigin, item.id);
+    assert.equal(
+      row.includes('| 非官方自建模型 · ['),
+      meta.modelOrigin === 'unofficial',
+      item.id,
+    );
+    assert.ok(!row.includes('| 官方模型'), item.id);
     if (item.id === 'iphone-x-silver')
       assert.deepEqual(item.ownership, meta.ownership);
   }
+  assert.deepEqual(
+    new Set(allRecords.map((record) => record.gallery_id).filter(Boolean)),
+    new Set(gallery.keys()),
+  );
   assert.equal(counts.product_types, products.length);
   assert.equal(counts.owned_accessory_groups, accessories.length);
   assert.equal(
@@ -177,6 +192,85 @@ test('inventory gallery counts and routes match product and accessory records', 
     counts.products_with_local_models_only,
     products.filter((o) => o.has_model && !o.gallery_id).length,
   );
+});
+
+test('the seven reviewed models keep their original scale, files and download budget', async () => {
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  const gallery = new Map(entries.map((entry) => [entry.meta.id, entry]));
+  const cases = 'iphone-13-pro-silicone-cases';
+  const battery = 'iphone-13-pro-apple-magsafe-battery';
+  assert.equal(gallery.get('iphone-13-pro').meta.modelOrigin, 'official');
+  assert.equal(gallery.get('dji-osmo-pocket-3').meta.modelOrigin, 'official');
+  for (const id of [
+    'homepod-mini-2',
+    'dji-mic-3',
+    'kindle-paperwhite-12-signature',
+    'dji-osmo-nano',
+    'beelink-eq13-n100',
+    cases,
+    battery,
+  ]) {
+    const { meta, directory } = gallery.get(id);
+    assert.equal(meta.modelOrigin, 'unofficial', id);
+    assert.equal(
+      meta.parentId,
+      [cases, battery].includes(id) ? 'iphone-13-pro' : undefined,
+      id,
+    );
+    const { asset } = JSON.parse(
+      await readFile(resolve(directory, 'product.json'), 'utf8'),
+    );
+    assert.equal(asset.geometry_units, 'meters', id);
+    assert.deepEqual(
+      meta.downloads.map((file) => file.file),
+      [meta.preview, asset.blend],
+      id,
+    );
+    for (const format of ['glb', 'blend']) {
+      const bytes = await readFile(resolve(directory, asset[format]));
+      assert.ok(bytes.length < 10_000_000, id);
+      assert.equal(
+        createHash('sha256').update(bytes).digest('hex'),
+        asset[format + '_sha256'],
+        id,
+      );
+      if (format !== 'glb') continue;
+      const gltf = JSON.parse(
+        bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8'),
+      );
+      assert.ok(
+        !gltf.extensionsUsed?.includes('KHR_draco_mesh_compression'),
+        id,
+      );
+      assert.ok(
+        !gltf.extensionsRequired?.includes('KHR_draco_mesh_compression'),
+        id,
+      );
+      if (id === cases) {
+        const names = gltf.nodes.map((node) => node.name);
+        for (const color of ['Abyss Blue', 'Clover', 'Marigold'])
+          assert.ok(
+            names.some((name) => name?.includes(color)),
+            color,
+          );
+      }
+      if (id === 'beelink-eq13-n100') {
+        const top = gltf.materials.filter((m) =>
+          m.name?.startsWith('Tessellation'),
+        );
+        assert.equal(top.length, 3);
+        for (const { pbrMetallicRoughness } of top) {
+          const [r, , b] = pbrMetallicRoughness.baseColorFactor;
+          assert.ok(
+            b > r,
+            'the three blue top-panel shades must survive GLB export',
+          );
+        }
+      }
+    }
+  }
 });
 
 test('device purchases before 2018 are approximate in the list and gallery', async () => {
@@ -448,6 +542,17 @@ test('retail configuration matches have traceable sources and stay distinct from
       meta.id,
     );
     const source = product.sources[match.source_ref];
+    if (meta.id === 'iphone-x-silver') {
+      // The retail match is recorded by catalog number, without a public link.
+      assert.equal(source.kind, 'retailer_catalog');
+      assert.equal(source.publisher, match.publisher);
+      assert.equal(source.source_id, '178494');
+      assert.equal(source.accessed_at, match.matched_at);
+      assert.equal(source.url, undefined);
+      assert.equal(match.source_url, undefined);
+      assert.ok(meta.specSources.every((item) => item.kind === 'official'));
+      continue;
+    }
     const published = meta.specSources.find((item) => item.url === source.url);
     assert.ok(published, meta.id);
     assert.equal(published.checkedAt, source.accessed_at, meta.id);

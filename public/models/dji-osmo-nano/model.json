@@ -1,0 +1,84 @@
+{
+  "id": "dji-osmo-nano",
+  "name": "DJI Osmo Nano",
+  "subtitle": "128 GB · 主相机与多功能图传模块",
+  "description": "磁吸穿戴相机，可与带触摸屏和电池的多功能图传模块组合使用。",
+  "category": "穿戴相机",
+  "modelOrigin": "unofficial",
+  "brand": "DJI",
+  "ownership": {
+    "status": "active",
+    "acquired": "2025年9月23日",
+    "specification": "128 GB · 主相机与多功能图传模块"
+  },
+  "order": 43,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "158deg 66deg 99%",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "DJI_Osmo_Nano.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "主相机",
+      "items": [
+        {
+          "label": "影像传感器",
+          "value": "1/1.3 英寸 CMOS"
+        },
+        {
+          "label": "存储容量",
+          "value": "128 GB"
+        },
+        {
+          "label": "尺寸",
+          "value": "57.3 × 29.5 × 28 mm"
+        },
+        {
+          "label": "重量",
+          "value": "52 g"
+        }
+      ]
+    },
+    {
+      "title": "多功能图传模块",
+      "items": [
+        {
+          "label": "功能",
+          "value": "触摸屏取景与供电"
+        },
+        {
+          "label": "尺寸",
+          "value": "59.1 × 42.2 × 22.3 mm"
+        },
+        {
+          "label": "重量",
+          "value": "72 g"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "大疆技术规格",
+      "url": "https://www.dji.com/cn/nano/specs",
+      "checkedAt": "2026-12-01",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "大疆商城 128 GB 版",
+      "url": "https://store.dji.com/cn/product/osmo-nano?set_region=CN&vid=198471",
+      "checkedAt": "2026-12-02",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

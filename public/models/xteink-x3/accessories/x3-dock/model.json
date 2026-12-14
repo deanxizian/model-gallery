@@ -5,6 +5,7 @@
   "description": "适用于阅星瞳 X3 的一体式桌面底座，提供倾斜支撑，并配合磁吸转接头为设备充电。",
   "dimensions": "68.30 × 39.37 × 13.75 mm",
   "order": 1,
+  "modelOrigin": "unofficial",
   "preview": "X3_One_Piece_Dock_P22.stl",
   "poster": "poster-p22.png",
   "cameraOrbit": "32deg 56deg 109%",

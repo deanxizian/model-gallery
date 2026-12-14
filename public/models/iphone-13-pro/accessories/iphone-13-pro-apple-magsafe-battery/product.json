@@ -1,0 +1,97 @@
+{
+  "id": "iphone-13-pro-apple-magsafe-battery",
+  "gallery_id": "iphone-13-pro-apple-magsafe-battery",
+  "name": "MagSafe 外接电池",
+  "brand": "Apple",
+  "category": "外接电池",
+  "ownership": {
+    "specification": "白色"
+  },
+  "configuration": {
+    "material": null,
+    "color": "白色",
+    "variant": "MagSafe Battery Pack",
+    "retail_part_number": "MJWY3CH/A"
+  },
+  "specifications": {
+    "hardware_model": "A2384",
+    "charging_port": "Lightning",
+    "connection": "MagSafe"
+  },
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "retail_part_number": "MJWY3CH/A",
+    "matched_official_models": [
+      {
+        "value": "A2384",
+        "kind": "hardware_model_number",
+        "scope": "Apple MagSafe 外接电池",
+        "source_url": "https://www.apple.com/recycling/recycler-guides/pdf/products/accessories/MagSafe_Battery_Pack_Recycler_Guide_English.pdf#page=4"
+      }
+    ],
+    "matched_at": "2026-12-13",
+    "match_basis": "按本人确认的版本或组件匹配厂商资料。",
+    "matched_retail_part_number": {
+      "value": "MJWY3CH/A",
+      "status": "configuration_match",
+      "basis": "Apple MagSafe 外接电池，白色国行款",
+      "source_url": "https://dixons-techub.co.ke/product-category/accessories/battery-pack/",
+      "publisher": "Dixons Techub",
+      "source_kind": "retailer_catalog",
+      "matched_at": "2026-12-13",
+      "source_ref": "retail_configuration_match"
+    }
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "MagSafe_Battery_Pack.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "001e6dc30356c429fd8a25e1668eb2c0c0dc94d384d54a6243da2c7a2d30d672",
+    "mesh_count": 50,
+    "triangle_count": 77352,
+    "mesh_instances": 50,
+    "blend_sha256": "ec3796f05c1be689725ffd0811aadfe4475a22ad243556b9fc1059d53072e4ab",
+    "bounds_xyz_blender_mm": [
+      64.12999725341797,
+      95.80000305175781,
+      11.28950023651123
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "白色外接电池，含 Lightning 接口、下陷圆环及定位条。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "parent_id": "iphone-13-pro",
+  "parent_gallery_id": "iphone-13-pro",
+  "field_source_refs": {
+    "configuration.retail_part_number": [
+      "retail_configuration_match"
+    ]
+  },
+  "sources": {
+    "ref_1": {
+      "publisher": "Apple",
+      "url": "https://www.apple.com/recycling/recycler-guides/pdf/products/accessories/MagSafe_Battery_Pack_Recycler_Guide_English.pdf#page=4",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    },
+    "retail_configuration_match": {
+      "publisher": "Dixons Techub",
+      "url": "https://dixons-techub.co.ke/product-category/accessories/battery-pack/",
+      "accessed_at": "2026-12-13",
+      "kind": "retailer_catalog"
+    }
+  }
+}

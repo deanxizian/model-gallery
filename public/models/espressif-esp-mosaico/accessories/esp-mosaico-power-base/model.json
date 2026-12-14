@@ -6,6 +6,7 @@
   "description": "磁吸固定在 ESP-Mosaico 背面，通过弹针为主机供电。连接 USB-C 数据线后，可为主机烧录程序和调试。",
   "category": "背挂充电模块",
   "order": 1,
+  "modelOrigin": "unofficial",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "28deg 52deg 112%",

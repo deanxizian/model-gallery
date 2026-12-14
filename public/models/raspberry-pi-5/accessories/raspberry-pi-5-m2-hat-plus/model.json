@@ -6,6 +6,7 @@
   "description": "通过排线连接树莓派 5 的 PCIe 接口，可安装 2230 或 2242 规格的 M.2 M Key 设备。",
   "category": "M.2 扩展板",
   "order": 2,
+  "modelOrigin": "official",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "24deg 31deg 110%",

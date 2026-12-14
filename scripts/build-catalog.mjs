@@ -133,6 +133,8 @@ for (const { directory, relativePath, meta } of await readModelEntries(
     preview,
     poster,
     thumbnail,
+    modelOrigin: meta.modelOrigin,
+    cameraTarget: meta.cameraTarget,
     cameraOrbit: meta.cameraOrbit ?? '30deg 65deg 100%',
     downloads: modelDownloads(downloads, {
       label: 'GLB',

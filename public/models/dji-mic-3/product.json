@@ -1,0 +1,95 @@
+{
+  "id": "dji-mic-3",
+  "gallery_id": "dji-mic-3",
+  "name": "DJI Mic 3 发射器",
+  "brand": "DJI",
+  "category": "无线麦克风",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年11月4日",
+    "specification": "发射器 · DMT03"
+  },
+  "configuration": {
+    "sales_region": "中国大陆（国行）",
+    "components": [
+      "发射器"
+    ]
+  },
+  "specifications": {
+    "hardware_model": "DMT03",
+    "component": "transmitter"
+  },
+  "identification": {
+    "user_reported_name": "大疆Mic三",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "DJI Mic 3",
+        "source_url": "https://www.dji.com/cn/mic-3",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "kind": "technical_specifications",
+        "value": "DJI Mic 3 发射器 · DMT03",
+        "source_url": "https://www.dji.com/mic-3/specs",
+        "checked_at": "2026-12-13"
+      }
+    ],
+    "matched_official_models": [
+      {
+        "value": "DMT03",
+        "kind": "hardware_model_number",
+        "scope": "DJI Mic 3 发射器",
+        "source_url": "https://www.dji.com/mic-3/specs"
+      }
+    ],
+    "matched_at": "2026-12-13",
+    "match_basis": "按本人确认的版本或组件匹配厂商资料。"
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "DJI_Mic_3_TX.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "56178d4f616c410b3744e16f286b6ea4f91ee2529b7253f75206c0b86e9e1edc",
+    "mesh_count": 101,
+    "triangle_count": 174316,
+    "mesh_instances": 101,
+    "blend_sha256": "2c88345f6a0e1e84708f79700979b6c1334f3f20aecaf0aecf0629885537226d",
+    "bounds_xyz_blender_mm": [
+      28.770000457763672,
+      28.356000900268555,
+      16.332500457763672
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "发射器及背部磁铁，不含接收器和充电盒。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": {
+    "ref_1": {
+      "publisher": "DJI",
+      "url": "https://www.dji.com/mic-3/specs",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    },
+    "ref_2": {
+      "publisher": "DJI",
+      "url": "https://www.dji.com/cn/mic-3",
+      "accessed_at": "2026-12-01",
+      "kind": "official_reference"
+    }
+  }
+}

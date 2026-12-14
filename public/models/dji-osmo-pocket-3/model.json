@@ -11,6 +11,7 @@
     "acquired": "2024年1月15日",
     "specification": "标准版"
   },
+  "modelOrigin": "official",
   "preview": "model.glb",
   "poster": "poster.png",
   "cameraOrbit": "0deg 72deg 111%",

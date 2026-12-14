@@ -1,0 +1,72 @@
+{
+  "id": "iphone-13-pro-silicone-cases",
+  "gallery_id": "iphone-13-pro-silicone-cases",
+  "name": "MagSafe 硅胶保护壳",
+  "brand": "Apple",
+  "category": "保护壳",
+  "ownership": {
+    "specification": "深邃蓝色、苜蓿草色、金盏花色"
+  },
+  "configuration": {
+    "material": "硅胶",
+    "color": [
+      "深邃蓝色",
+      "苜蓿草色",
+      "金盏花色"
+    ],
+    "variant": "MagSafe 硅胶保护壳"
+  },
+  "specifications": {
+    "material": "硅胶",
+    "colors": [
+      "深邃蓝色",
+      "苜蓿草色",
+      "金盏花色"
+    ]
+  },
+  "identification": {
+    "confirmed_unit_model_number": null,
+    "retail_part_number": null
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "iPhone_13_Pro_Silicone_Cases.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "5e95e4fddeeb2e51764fb8e855e3d8427aa638612e370d576fd352a576deb32b",
+    "mesh_count": 93,
+    "triangle_count": 148389,
+    "mesh_instances": 93,
+    "blend_sha256": "de92ba025bdd1022369af53fc50665a6ef6d20e3140d22c2c3fc6e633ab2572d",
+    "bounds_xyz_blender_mm": [
+      245.88600158691406,
+      149.86000061035156,
+      13.050000190734863
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "按深邃蓝色、苜蓿草色、金盏花色从左至右并排展示，保留各自独立网格。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "parent_id": "iphone-13-pro",
+  "parent_gallery_id": "iphone-13-pro",
+  "sources": {
+    "ref_1": {
+      "publisher": "Apple",
+      "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List-02-21-2022.pdf#page=33",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    }
+  }
+}

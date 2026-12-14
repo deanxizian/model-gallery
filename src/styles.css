@@ -768,9 +768,18 @@ button {
     0 2px 6px #18202c08;
 }
 .download-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   margin: 6px 10px 8px;
   color: var(--muted);
   font-size: 13px;
+}
+.download-heading small {
+  font-size: 11px;
+  white-space: nowrap;
 }
 .download-options ul {
   list-style: none;

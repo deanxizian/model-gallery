@@ -1,0 +1,113 @@
+{
+  "id": "homepod-mini-2",
+  "gallery_id": "homepod-mini-2",
+  "name": "HomePod mini 2",
+  "brand": "Apple",
+  "category": "智能音箱",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年12月10日",
+    "specification": "绿色 · 国行"
+  },
+  "configuration": {
+    "generation": 2,
+    "color": {
+      "zh_CN": "绿色",
+      "en": "Green"
+    },
+    "sales_region": "中国大陆（国行）",
+    "retail_part_number": "MGHL4CH/A",
+    "storage": null
+  },
+  "specifications": {
+    "height_mm": 84.3,
+    "width_mm": 97.9,
+    "weight_g": 335
+  },
+  "identification": {
+    "user_reported_name": "HomePod mini2",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "HomePod mini 2",
+        "source_url": "https://www.apple.com.cn/homepod-mini/specs/",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "kind": "dimensional_drawing",
+        "value": "HomePod mini 2 外形尺寸图（PDF）",
+        "source_url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/homepod-mini-2.pdf",
+        "checked_at": "2026-12-12"
+      }
+    ],
+    "matched_retail_part_number": {
+      "value": "MGHL4CH/A",
+      "status": "configuration_match",
+      "basis": "HomePod mini 2，国行绿色",
+      "source_url": "https://www.apple.com.cn/shop/buy-homepod/homepod-mini/mghl4ch/a",
+      "publisher": "Apple",
+      "source_kind": "official",
+      "matched_at": "2026-12-13",
+      "source_ref": "retail_configuration_match"
+    }
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "HomePod_mini_2.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "87b631dabfe2adac5fcf68cf1f9cad09b16744079a71ab0a75b1e5c9e5995bb0",
+    "mesh_count": 42,
+    "triangle_count": 880504,
+    "mesh_instances": 46,
+    "blend_sha256": "5ffbdc6beffc1660b5627320d9e8255c60ddca110375c44ffa7e7a78f98f4d66",
+    "bounds_xyz_blender_mm": [
+      406.93359375,
+      274.7644958496094,
+      84.30000305175781
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "绿色音箱、网布、触控面板和电源线。保留完整电源线，按重复网孔复用网格。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false,
+    "edition": "精简版",
+    "note": "外观验收针对原稿，网页与下载使用保留立体网孔的精简版。"
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "field_source_refs": {
+    "configuration.retail_part_number": [
+      "retail_configuration_match"
+    ]
+  },
+  "sources": {
+    "ref_1": {
+      "publisher": "Apple",
+      "url": "https://www.apple.com.cn/homepod-mini/specs/",
+      "accessed_at": "2026-12-12",
+      "kind": "official_reference"
+    },
+    "ref_2": {
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/homepod-mini-2.pdf",
+      "accessed_at": "2026-12-12",
+      "kind": "official_reference"
+    },
+    "retail_configuration_match": {
+      "publisher": "Apple",
+      "url": "https://www.apple.com.cn/shop/buy-homepod/homepod-mini/mghl4ch/a",
+      "accessed_at": "2026-12-13",
+      "kind": "official_reference"
+    }
+  }
+}

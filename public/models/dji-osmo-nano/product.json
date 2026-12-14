@@ -1,0 +1,118 @@
+{
+  "id": "dji-osmo-nano",
+  "gallery_id": "dji-osmo-nano",
+  "name": "DJI Osmo Nano",
+  "brand": "DJI",
+  "category": "穿戴相机",
+  "ownership": {
+    "status": "active",
+    "acquired": "2025年9月23日",
+    "specification": "128 GB · 主相机与多功能图传模块"
+  },
+  "configuration": {
+    "storage": {
+      "value": 128,
+      "unit": "GB"
+    },
+    "sales_region": "中国大陆（国行）",
+    "components": [
+      "主相机",
+      "多功能图传模块（带屏幕与电池）"
+    ]
+  },
+  "specifications": {
+    "camera": {
+      "dimensions_mm": [
+        57.3,
+        29.5,
+        28
+      ],
+      "weight_g": 52
+    },
+    "storage": {
+      "unit": "GB",
+      "value": 128
+    },
+    "vision_dock": {
+      "dimensions_mm": [
+        59.1,
+        42.2,
+        22.3
+      ],
+      "weight_g": 72
+    }
+  },
+  "identification": {
+    "user_reported_name": "Osmo Nano 128 GB",
+    "confirmed_unit_model_number": null,
+    "official_references": [
+      {
+        "kind": "product_reference",
+        "value": "DJI Osmo Nano",
+        "source_url": "https://www.dji.com/cn/nano/specs",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "kind": "product_reference",
+        "value": "Osmo Nano 128 GB 相机与多功能图传模块",
+        "source_url": "https://store.dji.com/cn/product/osmo-nano?set_region=CN&vid=198471",
+        "checked_at": "2026-12-02"
+      }
+    ],
+    "user_reported_name_history": [
+      "大疆Osmo Nano2",
+      "Osmo Nano 128 GB"
+    ]
+  },
+  "asset": {
+    "glb": "model.glb",
+    "blend": "DJI_Osmo_Nano.blend",
+    "previews": {
+      "poster": "poster.png"
+    },
+    "glb_sha256": "910fca9b108c3a729d9df15fa6df1abba60d489ae165c54136a4936512ae0353",
+    "mesh_count": 670,
+    "triangle_count": 590947,
+    "mesh_instances": 670,
+    "blend_sha256": "5fe97f9ca1d259b839e6077a805080e0bf16c0d02551eb88526154156b7a70a8",
+    "bounds_xyz_blender_mm": [
+      59.099998474121094,
+      28.399999618530273,
+      68.88050079345703
+    ],
+    "status": "ready",
+    "format": "GLB",
+    "modeled_scope": "主相机与多功能图传模块的组合。Blender 工程保留舱盖开合。",
+    "geometry_units": "meters",
+    "glb_up_axis": "Y",
+    "path_base": "relative_to_product_json"
+  },
+  "asset_provenance": {
+    "origin": "个人 Blender 工程",
+    "verified_1_to_1": false,
+    "source_title": "DJI Osmo Nano Dummy Model",
+    "author": "albertomaciel",
+    "source_url": "https://www.thingiverse.com/thing:7159286",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "沿用 Lens_Cap 网格并调整位置与材质。重新绘制镜片、机身、按键、接口、标识与多功能图传模块。GLB 复用相同数据，法线采用 16 位归一化存储。"
+  },
+  "updated_at": "2026-12-15",
+  "unconfirmed_fields": [
+    "confirmed_unit_model_number"
+  ],
+  "sources": {
+    "ref_1": {
+      "publisher": "DJI",
+      "url": "https://www.dji.com/cn/nano/specs",
+      "accessed_at": "2026-12-01",
+      "kind": "official_reference"
+    },
+    "ref_2": {
+      "publisher": "DJI",
+      "url": "https://store.dji.com/cn/product/osmo-nano?set_region=CN&vid=198471",
+      "accessed_at": "2026-12-02",
+      "kind": "official_reference"
+    }
+  }
+}

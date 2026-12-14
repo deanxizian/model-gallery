@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "locale": "zh-CN",
   "purpose": "数码产品、配件与模型清单",
   "scope": "本人确认拥有或曾经拥有的产品和配件，含自制配件。",
@@ -17,24 +17,25 @@
     "specifications": "型号、配色名称和技术参数以厂商资料为准。主机购入时间、使用状态和实机配置以本人记录为准。",
     "board_revision": "ESP-Mosaico 和两款树莓派按核对时厂商公布的对应型号、内存版本的最新主板修订版登记，仅作参考。",
     "purchase_dates": "主机按提供的年月日精度登记购入时间。2018 年以前统一在日期前加“约”，2018 年及以后不加。配件不记录购入时间。",
-    "ordering": "主机按购入时间从新到旧排列。“约”不影响顺序。同月已知日期的排在仅知月份的前面，同日或同月同精度保留原顺序。未知日期排最后。配件按所属设备顺序分组，同一设备的配件保持原顺序。"
+    "ordering": "主机按购入时间从新到旧排列。“约”不影响顺序。同月已知日期的排在仅知月份的前面，同日或同月同精度保留原顺序。未知日期排最后。配件按所属设备顺序分组，同一设备的配件保持原顺序。",
+    "model_origin": "按成品模型的主体来源分类。official 为官方模型，unofficial 为非官方自建模型。设备与配件各自标记。"
   },
   "counts": {
-    "product_types": 48,
+    "product_types": 49,
     "gallery_ownership_records": 14,
     "conversation_list_pending_details": 0,
     "new_owned_pending_details": 0,
     "active_as_recorded": 33,
     "retired_as_recorded": 14,
-    "usage_status_unknown": 0,
+    "usage_status_unknown": 1,
     "additional_x3_accessory_records": 0,
-    "user_confirmed_ownership_additions": 34,
+    "user_confirmed_ownership_additions": 35,
     "owned_accessory_groups": 17,
-    "products_with_models": 21,
-    "products_with_gallery_models": 21,
+    "products_with_models": 26,
+    "products_with_gallery_models": 26,
     "products_with_local_models_only": 0,
-    "owned_accessory_groups_with_models": 6,
-    "standalone_devices": 47
+    "owned_accessory_groups_with_models": 8,
+    "standalone_devices": 48
   },
   "products": [
     {
@@ -86,7 +87,10 @@
           "matched_at": "2026-12-13"
         }
       },
-      "source_files": [],
+      "source_files": [
+        "model-gallery/public/models/homepod-mini-2/model.json",
+        "model-gallery/public/models/homepod-mini-2/product.json"
+      ],
       "ownership_source_date": "2026-12-12",
       "reviewed_at": "2026-12-13",
       "field_evidence": {
@@ -97,7 +101,9 @@
           "value": "中国大陆（国行）"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "homepod-mini-2",
+      "model_origin": "unofficial"
     },
     {
       "id": "keychron-j5-ultra-8k",
@@ -261,7 +267,10 @@
         "matched_at": "2026-12-13",
         "match_basis": "按本人确认的版本或组件匹配厂商资料。"
       },
-      "source_files": [],
+      "source_files": [
+        "model-gallery/public/models/dji-mic-3/model.json",
+        "model-gallery/public/models/dji-mic-3/product.json"
+      ],
       "ownership_source_date": "2026-12-01",
       "reviewed_at": "2026-12-13",
       "field_evidence": {
@@ -278,7 +287,9 @@
           "checked_at": "2026-12-13"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "dji-mic-3",
+      "model_origin": "unofficial"
     },
     {
       "id": "airpods-pro-3",
@@ -333,7 +344,8 @@
         }
       },
       "gallery_id": "airpods-pro-3",
-      "has_model": true
+      "has_model": true,
+      "model_origin": "official"
     },
     {
       "id": "espressif-esp-mosaico",
@@ -409,7 +421,8 @@
         "checked_at": "2026-12-12",
         "verified_1_to_1": false
       },
-      "gallery_id": "espressif-esp-mosaico"
+      "gallery_id": "espressif-esp-mosaico",
+      "model_origin": "unofficial"
     },
     {
       "id": "mac-studio-m5-max",
@@ -479,7 +492,77 @@
         }
       },
       "gallery_id": "mac-studio-m5-max",
-      "has_model": true
+      "has_model": true,
+      "model_origin": "official"
+    },
+    {
+      "id": "garmin-cirqa",
+      "name": "佳明 CIRQA",
+      "brand": "Garmin",
+      "category": "智能手环",
+      "parent_id": null,
+      "record_basis": "user_confirmed_ownership",
+      "ownership": {
+        "status": "unknown",
+        "acquired": "2026年9月",
+        "specification": "夜岩黑 · S-M"
+      },
+      "configuration": {
+        "color": "夜岩黑",
+        "band_size": "S-M",
+        "band_material": "ComfortFit 针织腕带",
+        "wrist_circumference_mm": {
+          "min": 120,
+          "max": 200
+        },
+        "dimensions_mm": [
+          27,
+          47,
+          9
+        ],
+        "weight_with_band_g": 20.7,
+        "sales_region": "中国大陆（国行）",
+        "retail_part_number": "010-04675-30"
+      },
+      "identification": {
+        "user_reported_name": "佳明 CIRQA",
+        "confirmed_unit_model_number": null,
+        "verification_status": "official_product_match",
+        "official_references": [
+          {
+            "kind": "product_reference",
+            "value": "Garmin CIRQA Smart Band · 夜岩黑 · S-M",
+            "source_url": "https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/",
+            "checked_at": "2026-12-13"
+          }
+        ],
+        "matched_retail_part_number": {
+          "value": "010-04675-30",
+          "status": "configuration_match",
+          "basis": "CIRQA Smart Band · 夜岩黑 · S-M · 中国大陆",
+          "source_url": "https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/",
+          "publisher": "Garmin 佳明中国",
+          "source_kind": "official",
+          "matched_at": "2026-12-13"
+        }
+      },
+      "source_files": [],
+      "ownership_source_date": "2026-12-13",
+      "reviewed_at": "2026-12-13",
+      "field_evidence": {
+        "configuration.color": {
+          "source": "本人称岩石黑，按佳明中国官网的黑色款名称登记。",
+          "date": "2026-12-13",
+          "value": "夜岩黑"
+        },
+        "configuration.sales_region": {
+          "source": "用户约定未特别说明时默认国行",
+          "kind": "user_default",
+          "applied_at": "2026-12-13",
+          "value": "中国大陆（国行）"
+        }
+      },
+      "has_model": false
     },
     {
       "id": "siri-remote-3",
@@ -538,7 +621,8 @@
         "已确认单独购买遥控器；不能据此推定拥有 Apple TV 主机。"
       ],
       "has_model": true,
-      "gallery_id": "siri-remote-3"
+      "gallery_id": "siri-remote-3",
+      "model_origin": "official"
     },
     {
       "id": "studio-display-2026",
@@ -602,7 +686,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "studio-display-2026"
+      "gallery_id": "studio-display-2026",
+      "model_origin": "official"
     },
     {
       "id": "xteink-x3",
@@ -636,7 +721,8 @@
         }
       },
       "has_model": true,
-      "gallery_id": "xteink-x3"
+      "gallery_id": "xteink-x3",
+      "model_origin": "unofficial"
     },
     {
       "id": "m5stack-sticks3",
@@ -664,7 +750,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "m5stack-sticks3"
+      "gallery_id": "m5stack-sticks3",
+      "model_origin": "unofficial"
     },
     {
       "id": "kindle-paperwhite-12-signature",
@@ -698,7 +785,10 @@
         ],
         "verification_status": "user_confirmed"
       },
-      "source_files": [],
+      "source_files": [
+        "model-gallery/public/models/kindle-paperwhite-12-signature/model.json",
+        "model-gallery/public/models/kindle-paperwhite-12-signature/product.json"
+      ],
       "ownership_source_date": "2026-12-03",
       "reviewed_at": "2026-12-13",
       "configuration": {
@@ -727,7 +817,9 @@
           "checked_at": "2026-12-13"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "kindle-paperwhite-12-signature",
+      "model_origin": "unofficial"
     },
     {
       "id": "macbook-air-15-m5",
@@ -805,7 +897,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "macbook-air-15-m5"
+      "gallery_id": "macbook-air-15-m5",
+      "model_origin": "official"
     },
     {
       "id": "iphone-17",
@@ -889,7 +982,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "iphone-17"
+      "gallery_id": "iphone-17",
+      "model_origin": "official"
     },
     {
       "id": "coros-apex-4",
@@ -1003,7 +1097,10 @@
           "Osmo Nano 128 GB"
         ]
       },
-      "source_files": [],
+      "source_files": [
+        "model-gallery/public/models/dji-osmo-nano/model.json",
+        "model-gallery/public/models/dji-osmo-nano/product.json"
+      ],
       "ownership_source_date": "2026-12-01",
       "reviewed_at": "2026-12-02",
       "field_evidence": {
@@ -1014,7 +1111,9 @@
           "value": "中国大陆（国行）"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "dji-osmo-nano",
+      "model_origin": "unofficial"
     },
     {
       "id": "shokz-openrun-pro-2-s820",
@@ -1327,7 +1426,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "ipad-pro-m2-12-9"
+      "gallery_id": "ipad-pro-m2-12-9",
+      "model_origin": "official"
     },
     {
       "id": "apple-pencil-2",
@@ -1372,7 +1472,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "apple-pencil-2"
+      "gallery_id": "apple-pencil-2",
+      "model_origin": "official"
     },
     {
       "id": "beelink-eq13-n100",
@@ -1409,7 +1510,10 @@
           }
         ]
       },
-      "source_files": [],
+      "source_files": [
+        "model-gallery/public/models/beelink-eq13-n100/model.json",
+        "model-gallery/public/models/beelink-eq13-n100/product.json"
+      ],
       "ownership_source_date": "2026-12-01",
       "reviewed_at": "2026-12-13",
       "field_evidence": {
@@ -1426,7 +1530,9 @@
           "checked_at": "2026-12-13"
         }
       },
-      "has_model": false
+      "has_model": true,
+      "gallery_id": "beelink-eq13-n100",
+      "model_origin": "unofficial"
     },
     {
       "id": "garmin-255",
@@ -1587,7 +1693,8 @@
         }
       },
       "gallery_id": "dji-osmo-pocket-3",
-      "has_model": true
+      "has_model": true,
+      "model_origin": "official"
     },
     {
       "id": "raspberry-pi-5",
@@ -1670,7 +1777,8 @@
         "source_id": "RP-010082-CA-1",
         "source_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5"
       },
-      "gallery_id": "raspberry-pi-5"
+      "gallery_id": "raspberry-pi-5",
+      "model_origin": "official"
     },
     {
       "id": "apple-watch-ultra-2",
@@ -1750,7 +1858,8 @@
         "原配灰白野径回环式表带 M/L，现用另购的原色钛金属米兰尼斯表带 M 码。"
       ],
       "has_model": true,
-      "gallery_id": "apple-watch-ultra-2"
+      "gallery_id": "apple-watch-ultra-2",
+      "model_origin": "official"
     },
     {
       "id": "stryd-duo-next-gen",
@@ -1950,7 +2059,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "iphone-13-pro"
+      "gallery_id": "iphone-13-pro",
+      "model_origin": "official"
     },
     {
       "id": "raspberry-pi-4-model-b",
@@ -2030,7 +2140,8 @@
         "checked_at": "2026-12-13",
         "verified_1_to_1": false,
         "adaptation": "展厅副本按 8 GB 参考板调整，原工程为 4 GB 参考板。"
-      }
+      },
+      "model_origin": "unofficial"
     },
     {
       "id": "airpods-pro-2-lightning",
@@ -2131,7 +2242,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "airpods-pro-2-lightning"
+      "gallery_id": "airpods-pro-2-lightning",
+      "model_origin": "official"
     },
     {
       "id": "airtag-1",
@@ -2186,7 +2298,8 @@
       ],
       "pack_quantity": 4,
       "has_model": true,
-      "gallery_id": "airtag-1"
+      "gallery_id": "airtag-1",
+      "model_origin": "official"
     },
     {
       "id": "logitech-mx-keys",
@@ -2335,7 +2448,8 @@
         "拥有记录为煤灰色 Nike 洞洞运动表带 M/L；当前 3D 仅表壳，不影响实物配置记录。"
       ],
       "has_model": true,
-      "gallery_id": "apple-watch-series-6"
+      "gallery_id": "apple-watch-series-6",
+      "model_origin": "official"
     },
     {
       "id": "logitech-mx-master-3",
@@ -2535,7 +2649,8 @@
       "reviewed_at": "2026-10-22",
       "notes": [],
       "has_model": true,
-      "gallery_id": "airpods-pro-1"
+      "gallery_id": "airpods-pro-1",
+      "model_origin": "official"
     },
     {
       "id": "imac-27-2019-silver",
@@ -2744,7 +2859,7 @@
           "value": "MQA92CH/A",
           "status": "configuration_match",
           "basis": "iPhone X，国行银色 256 GB，A1865",
-          "source_url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
+          "source_ref": "retail_configuration_match",
           "publisher": "IOSYS",
           "source_kind": "retailer_catalog",
           "matched_at": "2026-12-13"
@@ -2797,7 +2912,8 @@
         "source_id": "2157944",
         "checked_at": "2026-12-13",
         "verified_1_to_1": false
-      }
+      },
+      "model_origin": "unofficial"
     },
     {
       "id": "airpods-1",
@@ -3811,6 +3927,30 @@
       "date": "2026-12-13",
       "action": "simplify_and_sort_accessory_inventory",
       "source": "产品按购入时间倒序，配件按所属设备的顺序排列。配件清单只保留所属设备、配件名称、规格和模型。"
+    },
+    {
+      "date": "2026-12-13",
+      "action": "added_user_confirmed_products",
+      "product_ids": [
+        "garmin-cirqa"
+      ],
+      "source": "本人提供佳明 CIRQA 的配色、尺码和购入月份。配色名称与产品料号按佳明中国官网核对。"
+    },
+    {
+      "date": "2026-12-15",
+      "action": "added_gallery_models",
+      "product_ids": [
+        "homepod-mini-2",
+        "dji-mic-3",
+        "kindle-paperwhite-12-signature",
+        "dji-osmo-nano",
+        "beelink-eq13-n100"
+      ],
+      "accessory_ids": [
+        "iphone-13-pro-silicone-cases",
+        "iphone-13-pro-apple-magsafe-battery"
+      ],
+      "source": "本人确认外观。HomePod mini 2 采用普通 GLB 精简版，保护壳三色合为一组。"
     }
   ],
   "owned_accessory_records": [
@@ -3842,7 +3982,8 @@
       "source_files": [
         "model-gallery/public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/model.json",
         "model-gallery/public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/product.json"
-      ]
+      ],
+      "model_origin": "unofficial"
     },
     {
       "id": "x3-dock",
@@ -3885,7 +4026,8 @@
           "source_url": "https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html",
           "checked_at": "2026-12-13"
         }
-      }
+      },
+      "model_origin": "unofficial"
     },
     {
       "id": "x3-type-c-adapter",
@@ -3920,7 +4062,8 @@
       "gallery_id": "x3-type-c-adapter",
       "source_files": [
         "model-gallery/public/models/xteink-x3/accessories/x3-type-c-adapter/model.json"
-      ]
+      ],
+      "model_origin": "unofficial"
     },
     {
       "id": "dji-osmo-pocket-3-battery-handle",
@@ -4047,7 +4190,8 @@
         "blend": "Raspberry Pi 5/Raspberry-Pi-5-Active-Cooler.blend",
         "checked_at": "2026-12-13",
         "verified_1_to_1": false
-      }
+      },
+      "model_origin": "unofficial"
     },
     {
       "id": "raspberry-pi-5-nvme-kit",
@@ -4091,7 +4235,8 @@
         "verified_1_to_1": false,
         "source_id": "RP-010916-CA-1",
         "source_url": "https://pip.raspberrypi.com/categories/1000-raspberry-pi-m-2-m-key-hat"
-      }
+      },
+      "model_origin": "official"
     },
     {
       "id": "apple-watch-ultra-2-titanium-milanese-loop",
@@ -4150,7 +4295,6 @@
       },
       "source_statement": "本人确认三款均为 Apple 原装。",
       "recorded_at": "2026-10-22",
-      "model_work_status": "deferred_by_user",
       "field_evidence": {
         "configuration": {
           "kind": "user_confirmed",
@@ -4166,8 +4310,14 @@
           "localization_url": "https://www.cnbeta.com.tw/articles/tech/1180599.htm"
         }
       },
-      "has_model": false,
-      "reviewed_at": "2026-12-13"
+      "has_model": true,
+      "reviewed_at": "2026-12-13",
+      "gallery_id": "iphone-13-pro-silicone-cases",
+      "source_files": [
+        "model-gallery/public/models/iphone-13-pro/accessories/iphone-13-pro-silicone-cases/model.json",
+        "model-gallery/public/models/iphone-13-pro/accessories/iphone-13-pro-silicone-cases/product.json"
+      ],
+      "model_origin": "unofficial"
     },
     {
       "id": "iphone-13-pro-apple-magsafe-battery",
@@ -4210,7 +4360,6 @@
       },
       "source_statement": "本人确认 Apple 原装白色外接电池。",
       "recorded_at": "2026-10-22",
-      "model_work_status": "deferred_by_user",
       "field_evidence": {
         "configuration": {
           "kind": "user_confirmed",
@@ -4219,8 +4368,14 @@
           "checked_at": "2026-12-13"
         }
       },
-      "has_model": false,
-      "reviewed_at": "2026-12-13"
+      "has_model": true,
+      "reviewed_at": "2026-12-13",
+      "gallery_id": "iphone-13-pro-apple-magsafe-battery",
+      "source_files": [
+        "model-gallery/public/models/iphone-13-pro/accessories/iphone-13-pro-apple-magsafe-battery/model.json",
+        "model-gallery/public/models/iphone-13-pro/accessories/iphone-13-pro-apple-magsafe-battery/product.json"
+      ],
+      "model_origin": "unofficial"
     },
     {
       "id": "raspberry-pi-4-sense-hat",
@@ -4267,7 +4422,8 @@
         "blend": "Raspberry Pi 4/Raspberry-Pi-4B-Sense-HAT-V2.blend",
         "checked_at": "2026-12-13",
         "verified_1_to_1": false
-      }
+      },
+      "model_origin": "unofficial"
     },
     {
       "id": "iphone-x-silicone-cases",

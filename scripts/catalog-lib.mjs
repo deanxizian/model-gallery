@@ -84,6 +84,17 @@ export function validateMetadata(value, folder) {
       throw new Error(`${folder}: ${key} 必须是文本`);
   }
   if (
+    value.modelOrigin !== undefined &&
+    !['official', 'unofficial'].includes(value.modelOrigin)
+  )
+    throw new Error(`${folder}: modelOrigin 只支持 official 或 unofficial`);
+  if (
+    value.cameraTarget !== undefined &&
+    (typeof value.cameraTarget !== 'string' ||
+      !/^-?\d+(?:\.\d+)?m(?: -?\d+(?:\.\d+)?m){2}$/.test(value.cameraTarget))
+  )
+    throw new Error(`${folder}: cameraTarget 需要三个以米为单位的坐标`);
+  if (
     value.cameraOrbit &&
     !/^-?\d+(?:\.\d+)?deg \d+(?:\.\d+)?deg \d+(?:\.\d+)?%$/.test(
       value.cameraOrbit,

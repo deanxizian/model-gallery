@@ -1,0 +1,88 @@
+{
+  "id": "homepod-mini-2",
+  "name": "HomePod mini 2",
+  "subtitle": "绿色 · 国行",
+  "description": "绿色球形智能音箱，外层包覆编织网布，顶部触控面板可调节音量。",
+  "category": "智能音箱",
+  "modelOrigin": "unofficial",
+  "brand": "Apple",
+  "ownership": {
+    "status": "active",
+    "acquired": "2026年12月10日",
+    "specification": "绿色 · 国行"
+  },
+  "order": 40,
+  "preview": "model.glb",
+  "poster": "poster.png",
+  "cameraOrbit": "-18deg 60deg 18%",
+  "cameraTarget": "0m 0.042m 0m",
+  "downloads": [
+    {
+      "label": "GLB",
+      "file": "model.glb"
+    },
+    {
+      "label": "Blender",
+      "file": "HomePod_mini_2.blend"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "外观与尺寸",
+      "items": [
+        {
+          "label": "颜色",
+          "value": "绿色"
+        },
+        {
+          "label": "高度",
+          "value": "84.3 mm"
+        },
+        {
+          "label": "宽度",
+          "value": "97.9 mm"
+        },
+        {
+          "label": "重量",
+          "value": "335 g"
+        }
+      ]
+    },
+    {
+      "title": "产品信息",
+      "items": [
+        {
+          "label": "销售地区",
+          "value": "中国大陆（国行）"
+        },
+        {
+          "label": "零售部件号",
+          "value": "MGHL4CH/A"
+        }
+      ]
+    }
+  ],
+  "specSources": [
+    {
+      "kind": "official",
+      "label": "Apple 技术规格",
+      "url": "https://www.apple.com.cn/homepod-mini/specs/",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Apple 外形尺寸图",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/homepod-mini-2.pdf",
+      "checkedAt": "2026-12-12",
+      "timeZone": "Asia/Shanghai"
+    },
+    {
+      "kind": "official",
+      "label": "Apple 中国大陆商店",
+      "url": "https://www.apple.com.cn/shop/buy-homepod/homepod-mini/mghl4ch/a",
+      "checkedAt": "2026-12-13",
+      "timeZone": "Asia/Shanghai"
+    }
+  ]
+}

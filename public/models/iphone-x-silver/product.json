@@ -48,7 +48,6 @@
       "value": "MQA92CH/A",
       "status": "configuration_match",
       "basis": "iPhone X，国行银色 256 GB，A1865",
-      "source_url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
       "publisher": "IOSYS",
       "source_kind": "retailer_catalog",
       "matched_at": "2026-12-13",
@@ -97,7 +96,7 @@
       "accessed_at": "2026-12-13"
     },
     "retail_configuration_match": {
-      "url": "https://iosys.co.jp/items/smartphone/iphonex/simfree/iphonex_a1865/178494",
+      "source_id": "178494",
       "publisher": "IOSYS",
       "accessed_at": "2026-12-13",
       "kind": "retailer_catalog"
