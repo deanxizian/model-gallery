@@ -56,11 +56,11 @@
     "previews": {
       "poster": "poster.png"
     },
-    "glb_sha256": "4e08ce258f365e6c502efdc99ac063a24982282bd59481d3bebea925c1816564",
+    "glb_sha256": "8896fc34ad3eb254c92879c33163deb47f1855c799ddde45229f73298636a256",
     "mesh_count": 90,
-    "triangle_count": 78535,
+    "triangle_count": 78616,
     "mesh_instances": 90,
-    "blend_sha256": "28c1af1b2f3d4b34e302eeb60284a69df1ea7c909cea02da2be64275d7a59e71",
+    "blend_sha256": "b1acf734f84df1d2a6fcc6538d0a743a78fd078dc78c02a6c64e90c6e2b66993",
     "bounds_xyz_blender_mm": [
       127.5999984741211,
       176.9362030029297,
@@ -78,7 +78,7 @@
     "verified_1_to_1": false,
     "display": "待机图由原始线稿烘焙为 2528 × 3360 贴图，嵌入 GLB 与 Blender 工程。"
   },
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "unconfirmed_fields": [],
   "sources": {
     "ref_1": {
