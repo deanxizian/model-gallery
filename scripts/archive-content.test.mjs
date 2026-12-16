@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { readModelEntries, localAsset } from './catalog-lib.mjs';
 import { devicesIn, accessoriesOf, modelRoute } from '../src/archive.ts';
 
@@ -710,6 +711,49 @@ test('ESP-Mosaico and its power base keep separate specifications and gallery li
   }
 });
 
+test('X3 dock downloads the standalone Blender project and retains the assembly', async () => {
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  const { directory, meta } = entries.find(({ meta }) => meta.id === 'x3-dock');
+  const { asset, asset_provenance } = JSON.parse(
+    await readFile(resolve(directory, 'product.json'), 'utf8'),
+  );
+  assert.equal(
+    meta.downloads.find((d) => d.label === 'Blender').file,
+    asset.blend,
+  );
+  assert.notEqual(asset.blend, asset_provenance.source_blend);
+  await localAsset(directory, asset_provenance.source_blend);
+  const blend = await readFile(resolve(directory, asset.blend));
+  assert.ok(blend.length <= 15_000_000);
+  assert.equal(
+    createHash('sha256').update(blend).digest('hex'),
+    asset.blend_sha256,
+  );
+});
+
+// Count the assembled scene. Three expands strips into indexed triangles,
+// including repeated indices used to join strips without drawing a face.
+async function renderedTriangles(glb) {
+  const { scene } = await new GLTFLoader().parseAsync(
+    glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength),
+    '',
+  );
+  let triangles = 0;
+  scene.traverse((node) => {
+    if (!node.isMesh) return;
+    const indices = node.geometry.index.array;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i],
+        b = indices[i + 1],
+        c = indices[i + 2];
+      if (a !== b && a !== c && b !== c) triangles++;
+    }
+  });
+  return triangles;
+}
+
 test('Raspberry Pi boards and accessories keep their variants, dates and model files in sync', async () => {
   const entries = await readModelEntries(
     fileURLToPath(new URL('../public/models', import.meta.url)),
@@ -795,13 +839,23 @@ test('Raspberry Pi boards and accessories keep their variants, dates and model f
       asset.glb_sha256,
     );
     const doc = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
-    const triangles = doc.meshes
-      .flatMap(({ primitives }) => primitives)
-      .reduce(
-        (total, { indices }) => total + doc.accessors[indices].count / 3,
-        0,
+    assert.equal(await renderedTriangles(glb), asset.triangle_count, id);
+    if (id === pi5) {
+      assert.ok(glb.length <= 15_000_000);
+      assert.deepEqual(doc.extensionsRequired, ['KHR_mesh_quantization']);
+      assert.equal(doc.meshes.length, asset.mesh_count);
+      assert.equal(
+        doc.nodes.filter((n) => n.mesh != null).length,
+        asset.mesh_instances,
       );
-    assert.equal(asset.triangle_count, triangles, id);
+      const { source_glb, source_glb_sha256 } = product.asset_provenance;
+      const source = await readFile(resolve(directory, source_glb));
+      assert.equal(
+        createHash('sha256').update(source).digest('hex'),
+        source_glb_sha256,
+      );
+      assert.equal(await renderedTriangles(source), asset.triangle_count);
+    }
     if (product.asset_provenance.license)
       assert.match(doc.asset.extras.license, /Permission is hereby granted/);
   }

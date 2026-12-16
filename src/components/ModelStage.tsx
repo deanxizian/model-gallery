@@ -1,33 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Box, Maximize, Minimize, Pause, RotateCw } from 'lucide-react';
 import type { ModelViewerElement } from '@google/model-viewer';
+import { markPreviewFailed, previewSource } from '../modelLoading';
 import { installModelRendering } from '../modelRendering';
 import { assetUrl, type GalleryModel } from '../types';
 
 export default function ModelStage({ model }: { model: GalleryModel }) {
   const viewer = useRef<ModelViewerElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const path = assetUrl(model.preview);
+  const [src, setSrc] = useState(() => previewSource(path, document.baseURI));
+  const [status, setStatus] = useState<
+    'loading' | 'loaded' | 'loadfailure' | 'webglcontextlost'
+  >('loading');
+  const loaded = status === 'loaded';
+  const contextLost = status === 'webglcontextlost';
   const [rotating, setRotating] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [reload, setReload] = useState(0);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = viewer.current;
     if (!element) return;
     let restore: (() => void) | undefined;
+    let lost = false;
     const onLoad = () => {
+      if (lost) return;
       restore?.();
       if (model.modelOrigin === 'unofficial') {
         restore = installModelRendering(element, model.id);
       }
-      setLoaded(true);
-      setFailed(false);
+      setStatus('loaded');
     };
-    const onError = () => {
-      setFailed(true);
-      setLoaded(false);
+    const onError = (event: Event) => {
+      if (lost) return;
+      const { detail } = event as CustomEvent<{ type: string }>;
+      lost = detail?.type === 'webglcontextlost';
+      if (!lost) markPreviewFailed(path);
+      setStatus(lost ? 'webglcontextlost' : 'loadfailure');
       setRotating(false);
     };
     const onProgress = (e: Event) =>
@@ -44,7 +53,7 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
       element.removeEventListener('error', onError);
       element.removeEventListener('progress', onProgress);
     };
-  }, [model.id, model.modelOrigin, reload]);
+  }, [model.id, model.modelOrigin, path, src]);
   useEffect(() => {
     const change = () => {
       if (!document.fullscreenElement) setExpanded(false);
@@ -91,9 +100,9 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
       aria-label={`${model.name} 3D 预览`}
     >
       <model-viewer
-        key={reload}
+        key={src}
         ref={viewer}
-        src={assetUrl(model.preview)}
+        src={src}
         alt={`${model.name}，拖动或使用方向键旋转，滚轮缩放`}
         camera-controls
         camera-orbit={model.cameraOrbit}
@@ -124,7 +133,7 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
       >
         {expanded ? <Minimize /> : <Maximize />}
       </button>
-      {!loaded && !failed && (
+      {status === 'loading' && (
         <div className="loading-model" role="status">
           <span>正在加载模型…</span>
           <div className="progress-track">
@@ -132,18 +141,26 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
           </div>
         </div>
       )}
-      {failed && (
+      {(status === 'loadfailure' || contextLost) && (
         <div className="loading-model" role="alert">
-          <span>3D 模型加载失败</span>
-          <small>请检查网络或浏览器的 WebGL 支持。</small>
+          <span>{contextLost ? '3D 渲染已中断' : '3D 模型加载失败'}</span>
+          <small>
+            {contextLost
+              ? '浏览器的 WebGL 连接已中断，请刷新页面。'
+              : '模型下载或解析失败，请重试。'}
+          </small>
           <button
             onClick={() => {
-              setFailed(false);
+              if (contextLost) {
+                window.location.reload();
+                return;
+              }
+              setStatus('loading');
               setProgress(0);
-              setReload((n) => n + 1);
+              setSrc(previewSource(path, document.baseURI));
             }}
           >
-            重新加载
+            {contextLost ? '刷新页面' : '重新加载'}
           </button>
         </div>
       )}

@@ -12,13 +12,13 @@
   },
   "order": 38,
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Raspberry-Pi-5-web.glb",
   "poster": "poster.png",
   "cameraOrbit": "26deg 35deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Raspberry-Pi-5-web.glb"
     },
     {
       "label": "Blender",
