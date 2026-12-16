@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { NodeIO } from '@gltf-transform/core';
 import {
   Group,
   Mesh,
@@ -84,6 +85,54 @@ test('flush X3 inserts win depth ties without changing shared materials', () => 
     dispose();
     assert.equal(insert.material, neighbour.material);
   }
+});
+
+test('EQ13 keeps the USB-C panel and the other three walls flat up to the cutouts', async () => {
+  const doc = await new NodeIO().read(
+    'public/models/beelink-eq13-n100/model.glb',
+  );
+  const shell = doc
+    .getRoot()
+    .listNodes()
+    .find((node) => node.getName() === 'Housing • curved corners');
+  const part = shell.getMesh().listPrimitives()[0];
+  const mesh = new Mesh();
+  mesh.userData.name = shell.getName();
+  const position = part.getAttribute('POSITION').getArray();
+  const normals = part.getAttribute('NORMAL').getArray();
+  mesh.geometry.setAttribute('position', new BufferAttribute(position, 3));
+  mesh.geometry.setAttribute('normal', new BufferAttribute(normals, 3));
+
+  // Derive the expected normals from planar triangles. Port walls can share
+  // the same coordinates as the outer surface, but use separate vertices.
+  const expected = normals.slice();
+  const indices = part.getIndices().getArray();
+  for (const axis of [0, 2]) {
+    for (const side of [-1, 1]) {
+      let triangles = 0;
+      for (let i = 0; i < indices.length; i += 3) {
+        const face = indices.subarray(i, i + 3);
+        if (
+          !face.every(
+            (index) =>
+              Math.abs(position[3 * index + axis] - side * 0.063) < 1e-7,
+          )
+        )
+          continue;
+        triangles++;
+        for (const index of face) {
+          expected.fill(0, 3 * index, 3 * index + 3);
+          expected[3 * index + axis] = side;
+        }
+      }
+      assert.ok(triangles > 0);
+    }
+  }
+  const { dispose } = viewerFor('beelink-eq13-n100', mesh);
+  assert.deepEqual(mesh.geometry.attributes.normal.array, expected);
+  assert.deepEqual(mesh.geometry.attributes.position.array, position);
+  dispose();
+  assert.equal(mesh.geometry.attributes.normal.array, normals);
 });
 
 test('Nano only flattens the two outward planes, preserving bore and bevel normals', () => {

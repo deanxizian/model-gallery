@@ -20,7 +20,7 @@ type Mesh = {
 };
 type Attribute = {
   count: number;
-  getX(index: number): number;
+  getComponent(index: number, axis: number): number;
   setXYZ(index: number, x: number, y: number, z: number): void;
 };
 
@@ -36,18 +36,23 @@ function nearPlane(
   return Math.max(original, Math.min(distance / 4, clearance / 2));
 }
 
-// Both mouldings end at ±28.65 mm in local X. Leave the rounded edges and
-// the perpendicular walls of the microphone bores alone.
-function flattenEnd(mesh: Mesh, side: 1 | -1) {
+// Match an outward-facing plane in mesh-local metres. The normal check
+// excludes the inside walls of ports and bores that meet the same plane.
+type Wall = [axis: 'x' | 'z', coordinate: number];
+function flattenWalls(mesh: Mesh, ...walls: Wall[]) {
   const original = mesh.geometry;
   const copy = original.clone();
   const { position, normal } = copy.attributes;
-  for (let i = 0; i < position.count; i++) {
-    if (
-      Math.abs(position.getX(i) - side * 0.02865) < 1e-7 &&
-      side * normal.getX(i) > 0.95
-    ) {
-      normal.setXYZ(i, side, 0, 0);
+  for (const [axis, coordinate] of walls) {
+    const component = axis === 'x' ? 0 : 2;
+    const side = Math.sign(coordinate);
+    for (let i = 0; i < position.count; i++) {
+      if (
+        Math.abs(position.getComponent(i, component) - coordinate) < 1e-7 &&
+        side * normal.getComponent(i, component) > 0.95
+      ) {
+        normal.setXYZ(i, axis === 'x' ? side : 0, 0, axis === 'z' ? side : 0);
+      }
     }
   }
   mesh.geometry = copy;
@@ -73,14 +78,35 @@ function preferInsert(mesh: Mesh) {
 }
 
 function prepareSurfaces(scene: Scene, id: string) {
-  if (!['dji-osmo-nano', 'xteink-x3', 'x3-type-c-adapter'].includes(id)) return;
+  if (
+    ![
+      'beelink-eq13-n100',
+      'dji-osmo-nano',
+      'xteink-x3',
+      'x3-type-c-adapter',
+    ].includes(id)
+  )
+    return;
   const restore: Array<() => void> = [];
   scene.model.traverse((mesh: Mesh) => {
     if (!mesh.isMesh) return;
     const name = mesh.userData.name;
+    if (id === 'beelink-eq13-n100' && name === 'Housing • curved corners') {
+      restore.push(
+        flattenWalls(
+          mesh,
+          ['x', -0.063],
+          ['x', 0.063],
+          ['z', -0.063],
+          ['z', 0.063],
+        ),
+      );
+    }
     if (id === 'dji-osmo-nano') {
-      if (name === 'Camera • housing') restore.push(flattenEnd(mesh, 1));
-      if (name === 'Dock • drawn corners') restore.push(flattenEnd(mesh, -1));
+      if (name === 'Camera • housing')
+        restore.push(flattenWalls(mesh, ['x', 0.02865]));
+      if (name === 'Dock • drawn corners')
+        restore.push(flattenWalls(mesh, ['x', -0.02865]));
     }
     if (
       (id === 'xteink-x3' && name === 'Top key well | Power.001') ||
