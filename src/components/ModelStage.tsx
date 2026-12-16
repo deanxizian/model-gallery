@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Maximize, Minimize, Pause, RotateCw } from 'lucide-react';
 import type { ModelViewerElement } from '@google/model-viewer';
+import { installModelRendering } from '../modelRendering';
 import { assetUrl, type GalleryModel } from '../types';
 
 export default function ModelStage({ model }: { model: GalleryModel }) {
@@ -15,7 +16,12 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
   useEffect(() => {
     const element = viewer.current;
     if (!element) return;
+    let restore: (() => void) | undefined;
     const onLoad = () => {
+      restore?.();
+      if (model.modelOrigin === 'unofficial') {
+        restore = installModelRendering(element, model.id);
+      }
       setLoaded(true);
       setFailed(false);
     };
@@ -33,11 +39,12 @@ export default function ModelStage({ model }: { model: GalleryModel }) {
     element.addEventListener('progress', onProgress);
     if (element.loaded) onLoad();
     return () => {
+      restore?.();
       element.removeEventListener('load', onLoad);
       element.removeEventListener('error', onError);
       element.removeEventListener('progress', onProgress);
     };
-  }, [reload]);
+  }, [model.id, model.modelOrigin, reload]);
   useEffect(() => {
     const change = () => {
       if (!document.fullscreenElement) setExpanded(false);
