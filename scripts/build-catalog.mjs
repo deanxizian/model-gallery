@@ -6,6 +6,7 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildThumbnail } from './thumbnails.mjs';
+import { compactDock } from './compact-dock.mjs';
 import {
   localAsset,
   modelDownloads,
@@ -79,6 +80,7 @@ async function convertStl(source, destination, meta) {
   document.createScene().addChild(document.createNode(meta.name).setMesh(mesh));
   await new NodeIO().write(destination, document);
   geometry.dispose();
+  return document;
 }
 
 const models = [];
@@ -94,8 +96,25 @@ for (const { directory, relativePath, meta } of await readModelEntries(
       .update(JSON.stringify([meta.units, meta.upAxis]))
       .digest('hex')
       .slice(0, 12);
-    const name = `${meta.id}-${hash}.glb`;
-    await convertStl(previewFile.path, resolve(generatedDir, name), meta);
+    let name = `${meta.id}-${hash}.glb`;
+    const document = await convertStl(
+      previewFile.path,
+      resolve(generatedDir, name),
+      meta,
+    );
+    if (meta.id === 'x3-dock') {
+      // Keep the original URL above valid for cached catalogs. Serve the
+      // compact GLB under its own content hash for both viewing and download.
+      const bytes = await compactDock(document);
+      if (bytes.byteLength > 15_000_000)
+        throw new Error('X3 充电底座网页模型超过 15 MB');
+      const digest = createHash('sha256')
+        .update(bytes)
+        .digest('hex')
+        .slice(0, 12);
+      name = `${meta.id}-${digest}.glb`;
+      await writeFile(resolve(generatedDir, name), bytes);
+    }
     glbFile = await localAsset(generatedDir, name);
     preview = `generated/${name}`;
   } else await validateGlb(previewFile.path);

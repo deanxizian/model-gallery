@@ -4,7 +4,7 @@
 
 [银色 iPhone X](../public/models/iphone-x-silver/) 采用 [aliartist3d 的银色单机模型](https://www.cgtrader.com/free-3d-models/electronics/phone/iphone-x-in-all-official-colors-bundle)，另获公开分发许可。网页与 Blender 工程均保留 141,163 个三角面和原始比例，GLB 的玻璃与屏幕材质适配网页查看器。
 
-[树莓派 4B](../public/models/raspberry-pi-4-model-b/) 下有 Sense HAT V2，[树莓派 5](../public/models/raspberry-pi-5/) 下有 Active Cooler 和 M.2 HAT+。五件均有独立 GLB、Blender 工程与封面。4B 展示副本按 8 GB 样板调整。树莓派 5 的 GLB 按材质合并网格，Blender 工程保留 3,489 个网格。详见[还原范围](records/collection-audit.md#树莓派)。
+[树莓派 4B](../public/models/raspberry-pi-4-model-b/) 下有 Sense HAT V2，[树莓派 5](../public/models/raspberry-pi-5/) 下有 Active Cooler 和 M.2 HAT+。五件均有独立 GLB、Blender 工程与封面。4B 展示副本按 8 GB 样板调整。树莓派 5 的网页预览与下载使用 `Raspberry-Pi-5-web.glb`，2,755 个实例共享 247 个网格。原 `model.glb` 保留在旧地址，Blender 工程保留 3,489 个网格。详见[还原范围](records/collection-audit.md#树莓派)。
 
 乐鑫 [ESP-Mosaico](../public/models/espressif-esp-mosaico/) 和[磁吸电池底座](../public/models/espressif-esp-mosaico/accessories/esp-mosaico-power-base/)来自个人成品工程。两份外观模型的外壳均按尺寸重绘，目录中仅提供展示用 GLB、独立 Blender 工程和封面。
 
@@ -20,6 +20,7 @@ public/models/xteink-x3/
 └── accessories/
     ├── x3-dock/
     │   ├── model.json
+    │   ├── X3_One_Piece_Dock_P22.blend
     │   ├── X3_One_Piece_P22_Owned.blend
     │   ├── X3_One_Piece_Dock_P22.stl
     │   └── X3_One_Piece_Dock_P22.step
@@ -31,6 +32,8 @@ public/models/xteink-x3/
 ```
 
 `parentId` 必须与目录中的所属产品一致，不支持配件再次嵌套配件。`pnpm model:add --parent xteink-x3` 会写入对应目录。网页使用 `#xteink-x3/x3-dock` 和 `#xteink-x3/x3-type-c-adapter`，旧 `#x3-dock` 链接仍可打开。
+
+X3 底座从 P22 STL 生成网页 GLB，构建时复用顶点并用三角带编码，保留原始坐标和硬边。下载菜单提供单独的底座工程 `X3_One_Piece_Dock_P22.blend`。旧 GLB 与装配工程的链接仍然有效。
 
 StickS3 位于 `public/models/m5stack-sticks3/`，采用已按实物照片修订的完整外观版 `real-device-screen-fit`，包括默认 STICK S3 屏幕。提供完整 GLB 和对应 Blender 工程，封面由现成正面预览生成缩略图；外壳单独的 STL 不作为整机打印文件提供。公开规格按 [M5Stack 官方文档](https://docs.m5stack.com/en/core/StickS3)填写，原外壳来源的许可保留在同目录的 `m5stack-source-license.txt`。
 

@@ -71,17 +71,14 @@
     "modeled_scope": "带丝印主板，散热器与扩展板单列",
     "geometry_units": "meters",
     "glb_up_axis": "Y",
-    "bounds_xyz_blender_mm": [
-      88.5,
-      57.63035,
-      18.976
-    ],
-    "mesh_count": 1,
+    "bounds_xyz_blender_mm": [88.5, 57.63035, 18.976],
+    "mesh_count": 247,
+    "mesh_instances": 2755,
     "blend_mesh_count": 3489,
     "triangle_count": 2426580,
-    "glb_sha256": "24f30a2b82d76745cc9834eb34accd07c1084b4b0fc3178b4378519b8cf71b0a",
+    "glb_sha256": "0b09ed1750169ed6f3097a54a5a8481ffd3f8a7c6c63f94076b4424163ff94e9",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
+    "glb": "Raspberry-Pi-5-web.glb",
     "blend": "Raspberry-Pi-5.blend",
     "previews": {
       "poster": "poster.png"
@@ -92,15 +89,14 @@
     "source_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
     "source_id": "RP-010082-CA-1",
     "license": "MIT",
-    "exterior": "个人装配工程中的 Raspberry Pi 官方 With Graphics STEP。GLB 按材质合并，Blender 保留分件。",
+    "source_glb": "model.glb",
+    "source_glb_sha256": "24f30a2b82d76745cc9834eb34accd07c1084b4b0fc3178b4378519b8cf71b0a",
+    "exterior": "个人装配工程中的 Raspberry Pi 官方 With Graphics STEP。网页 GLB 复用相同零件的网格并量化法线，Blender 保留分件。",
     "note": "8 GB 为本人确认配置。官方模型为通用板型，实机批次与背面标识未核实。",
     "verified_1_to_1": false
   },
-  "updated_at": "2026-12-13",
-  "unconfirmed_fields": [
-    "confirmed_unit_model_number",
-    "unit_board_revision"
-  ],
+  "updated_at": "2026-12-17",
+  "unconfirmed_fields": ["confirmed_unit_model_number", "unit_board_revision"],
   "sources": [
     {
       "kind": "official",
