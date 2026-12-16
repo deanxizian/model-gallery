@@ -47,11 +47,11 @@
     "previews": {
       "poster": "poster.png"
     },
-    "glb_sha256": "e905d5ecd9176fd7d64ca3ca4904d338969cdbb77c04a3f0232b95faba184eb7",
-    "mesh_count": 817,
-    "triangle_count": 677489,
-    "mesh_instances": 852,
-    "blend_sha256": "a28a7fa4706a1dd09c4d29ac90435de9f3a052dd11c554866eeaeaad82314c16",
+    "glb_sha256": "e2d2c283ff467aa632b03ed0da21ef10857c25db42d25978337077a1a2f27d60",
+    "mesh_count": 800,
+    "triangle_count": 688150,
+    "mesh_instances": 835,
+    "blend_sha256": "a31009f108da62480cb15e2b8524be6ec4296d81f55bcbf047655353bf3145c8",
     "bounds_xyz_blender_mm": [
       126,
       126.03250122070312,
@@ -69,7 +69,7 @@
     "verified_1_to_1": false,
     "conversion": "复用相同的缓冲数据和滤网分片。外壳与顶盖采用原工程各材质的基色和平均纹理亮度。"
   },
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "unconfirmed_fields": [
     "confirmed_unit_model_number"
   ],
