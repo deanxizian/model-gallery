@@ -130,8 +130,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "AirPods_Pro_1.blend",
-    "glb": "model.glb",
+    "blend": "AirPods Pro 初代.blend",
+    "glb": "AirPods Pro 初代.glb",
     "previews": {
       "poster": "poster.png"
     },

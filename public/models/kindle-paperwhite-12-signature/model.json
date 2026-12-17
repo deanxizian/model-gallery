@@ -12,17 +12,17 @@
     "specification": "黑色 · 32 GB · 日版 · SA569P"
   },
   "order": 42,
-  "preview": "model.glb",
+  "preview": "Kindle Paperwhite 第 12 代签名版.glb",
   "poster": "poster.png",
   "cameraOrbit": "-8deg 15deg 100%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Kindle Paperwhite 第 12 代签名版.glb"
     },
     {
       "label": "Blender",
-      "file": "Kindle_Paperwhite_12_Signature.blend"
+      "file": "Kindle Paperwhite 第 12 代签名版.blend"
     }
   ],
   "specGroups": [

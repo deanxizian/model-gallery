@@ -82,8 +82,8 @@
     "triangle_count": 110192,
     "embedded_texture_count": 7,
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "AirPods_Pro_3.blend",
+    "glb": "AirPods Pro 3.glb",
+    "blend": "AirPods Pro 3.blend",
     "previews": {
       "poster": "poster.png"
     }

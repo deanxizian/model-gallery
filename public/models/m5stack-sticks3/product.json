@@ -46,8 +46,8 @@
     "revision": "real-device-screen-fit",
     "embedded_texture_count": 4,
     "note": "根据用户四张实物照片修订的完整外观展示版。官方外壳、前盖与按键的原始几何保持不变；补建接口、标签、红外器件、螺丝和指示灯。屏幕恢复 M5Stack 官方产品图中的白底 STICK S3 默认画面。补建几何不是官方 CAD。",
-    "glb": "model.glb",
-    "blend": "M5Stack_StickS3_Complete.blend",
+    "glb": "M5Stack StickS3.glb",
+    "blend": "M5Stack StickS3.blend",
     "previews": {
       "poster": "poster.png"
     },

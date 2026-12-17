@@ -13,6 +13,14 @@ export const supportedDownloads = new Set([
 ]);
 export const maxAssetBytes = 95 * 1024 * 1024;
 
+// The import command and the publisher share the same flat R2 namespace.
+export function modelFileStem(name) {
+  const stem = name.trim().normalize('NFC');
+  if (!stem || /[/\\\p{Cc}]/u.test(stem))
+    throw new Error('模型文件需要非空的单层名称 ' + name);
+  return stem;
+}
+
 // Every viewer has a downloadable GLB, including previews generated from STL.
 // Preserve original file descriptors; normalize common format labels and order.
 export function modelDownloads(files, previewGlb) {
@@ -83,6 +91,11 @@ export function validateMetadata(value, folder) {
     if (value[key] !== undefined && typeof value[key] !== 'string')
       throw new Error(`${folder}: ${key} 必须是文本`);
   }
+  if (
+    value.poster &&
+    !['.png', '.jpg', '.jpeg', '.webp', '.avif'].includes(extname(value.poster))
+  )
+    throw new Error(`${folder}: 缩略图需要 PNG、JPG、WebP 或 AVIF`);
   if (
     value.modelOrigin !== undefined &&
     !['official', 'unofficial'].includes(value.modelOrigin)

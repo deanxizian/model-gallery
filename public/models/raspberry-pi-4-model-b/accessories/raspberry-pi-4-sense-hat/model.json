@@ -7,17 +7,17 @@
   "category": "传感器扩展板",
   "order": 1,
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "Sense HAT V2.glb",
   "poster": "poster.png",
   "cameraOrbit": "23deg 30deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Sense HAT V2.glb"
     },
     {
       "label": "Blender",
-      "file": "Sense-HAT-V2.blend"
+      "file": "Sense HAT V2.blend"
     }
   ],
   "specGroups": [

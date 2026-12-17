@@ -29,9 +29,9 @@
     "status": "ready",
     "format": "GLB",
     "path_base": "relative_to_product_json",
-    "glb": "model-free-pins.glb",
-    "step": "X3_Type_C_Adapter.step",
-    "blend": "X3_Type_C_Adapter_Free_Pins.blend",
+    "glb": "Type-C 充电转接头.glb",
+    "step": "Type-C 充电转接头.step",
+    "blend": "Type-C 充电转接头.blend",
     "previews": {
       "poster": "poster-free-pins.png"
     }

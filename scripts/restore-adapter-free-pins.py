@@ -13,7 +13,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/models/xteink-x3/accessories/x3-type-c-adapter'
-SOURCE = OUT / 'X3_Type_C_Adapter.blend'
+SOURCE = OUT / 'Type-C 充电转接头 - 旧版.blend'
 
 def mesh_fingerprint(obj):
     data = {
@@ -69,8 +69,8 @@ for obj in meshes:
     obj.hide_set(False)
     obj.select_set(True)
 bpy.context.view_layer.objects.active = step
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'X3_Type_C_Adapter_Free_Pins.blend'))
-bpy.ops.export_scene.gltf(filepath=str(OUT / 'model-free-pins.glb'), export_format='GLB',
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'Type-C 充电转接头.blend'))
+bpy.ops.export_scene.gltf(filepath=str(OUT / 'Type-C 充电转接头.glb'), export_format='GLB',
                           use_selection=True, export_apply=True, export_animations=False)
 report = {
     'source': str(SOURCE.relative_to(ROOT)),
@@ -79,7 +79,7 @@ report = {
     'after_pin_extension_mm': after,
     'pin_part_translation_mm': shifts,
     'unchanged_meshes': fixed,
-    'original_files_retained': ['model.glb', 'X3_Type_C_Adapter.blend', 'poster.png', 'X3_Type_C_Adapter.step'],
+    'original_files_retained': ['Type-C 充电转接头 - 旧版.glb', 'Type-C 充电转接头 - 旧版.blend', 'poster.png', 'Type-C 充电转接头.step'],
     'actual_pin_height_measured': False,
     'assembly_and_manufacturing_geometry_modified': False,
 }

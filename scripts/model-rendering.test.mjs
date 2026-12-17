@@ -89,7 +89,7 @@ test('flush X3 inserts win depth ties without changing shared materials', () => 
 
 test('EQ13 keeps the USB-C panel and the other three walls flat up to the cutouts', async () => {
   const doc = await new NodeIO().read(
-    'public/models/beelink-eq13-n100/model.glb',
+    'public/models/beelink-eq13-n100/零刻 EQ13.glb',
   );
   const shell = doc
     .getRoot()

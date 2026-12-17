@@ -7,21 +7,21 @@
   "category": "充电转接头",
   "order": 2,
   "modelOrigin": "unofficial",
-  "preview": "model-free-pins.glb",
+  "preview": "Type-C 充电转接头.glb",
   "poster": "poster-free-pins.png",
   "cameraOrbit": "-15deg 65deg 108%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model-free-pins.glb"
+      "file": "Type-C 充电转接头.glb"
     },
     {
       "label": "STEP",
-      "file": "X3_Type_C_Adapter.step"
+      "file": "Type-C 充电转接头.step"
     },
     {
       "label": "Blender",
-      "file": "X3_Type_C_Adapter_Free_Pins.blend"
+      "file": "Type-C 充电转接头.blend"
     }
   ],
   "specGroups": [

@@ -65,8 +65,8 @@
     ]
   },
   "asset": {
-    "glb": "model.glb",
-    "blend": "DJI_Osmo_Nano.blend",
+    "glb": "DJI Osmo Nano.glb",
+    "blend": "DJI Osmo Nano.blend",
     "previews": {
       "poster": "poster.png"
     },

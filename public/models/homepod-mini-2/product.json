@@ -53,8 +53,8 @@
     }
   },
   "asset": {
-    "glb": "model.glb",
-    "blend": "HomePod_mini_2.blend",
+    "glb": "HomePod mini 2.glb",
+    "blend": "HomePod mini 2.blend",
     "previews": {
       "poster": "poster.png"
     },

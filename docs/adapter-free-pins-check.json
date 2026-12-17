@@ -1,5 +1,5 @@
 {
-  "source": "public/models/xteink-x3/accessories/x3-type-c-adapter/X3_Type_C_Adapter.blend",
+  "source": "public/models/xteink-x3/accessories/x3-type-c-adapter/Type-C 充电转接头 - 旧版.blend",
   "source_sha256": "accc4c087a576917f77ab7e6fce973464660aef0c5b58b08619fed93b37199f2",
   "before_pin_extension_mm": [
     0.10899920016527176,
@@ -33,10 +33,10 @@
     "Adapter | Recessed USB-C socket interior": "29e9ac1d1bf37c948773bfc5f054bc6cc548799ad65e3e3f0723bed9921e1ec7"
   },
   "original_files_retained": [
-    "model.glb",
-    "X3_Type_C_Adapter.blend",
+    "Type-C 充电转接头 - 旧版.glb",
+    "Type-C 充电转接头 - 旧版.blend",
     "poster.png",
-    "X3_Type_C_Adapter.step"
+    "Type-C 充电转接头.step"
   ],
   "actual_pin_height_measured": false,
   "assembly_and_manufacturing_geometry_modified": false

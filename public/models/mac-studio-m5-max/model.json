@@ -12,17 +12,17 @@
     "specification": "M5 Max 基础款 · 18 核 CPU · 32 核 GPU · 36 GB 统一内存 · 512 GB SSD"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Mac Studio · M5 Max.glb",
   "poster": "poster.png",
   "cameraOrbit": "0deg 56deg 106%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Mac Studio · M5 Max.glb"
     },
     {
       "label": "Blender",
-      "file": "Mac_Studio_M5_Max.blend"
+      "file": "Mac Studio · M5 Max.blend"
     }
   ],
   "specGroups": [

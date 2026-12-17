@@ -118,8 +118,8 @@
     "glb_sha256": "caba61d5d12115b78bad2397d42dd6198a3834cb0620f62c0686cf25f36792cb",
     "blend_sha256": "a6b3a20f0d5422d7664e4e38dd5740c7d68d930df59798ec927af3ce86219b36",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "iPhone_X_Silver.blend",
+    "glb": "iPhone X.glb",
+    "blend": "iPhone X.blend",
     "previews": {
       "poster": "poster.png"
     }

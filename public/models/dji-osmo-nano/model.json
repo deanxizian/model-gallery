@@ -12,17 +12,17 @@
     "specification": "128 GB · 主相机与多功能图传模块"
   },
   "order": 43,
-  "preview": "model.glb",
+  "preview": "DJI Osmo Nano.glb",
   "poster": "poster.png",
   "cameraOrbit": "158deg 66deg 99%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "DJI Osmo Nano.glb"
     },
     {
       "label": "Blender",
-      "file": "DJI_Osmo_Nano.blend"
+      "file": "DJI Osmo Nano.blend"
     }
   ],
   "specGroups": [

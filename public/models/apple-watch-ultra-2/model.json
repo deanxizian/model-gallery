@@ -12,17 +12,17 @@
     "acquired": "2023年11月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Apple Watch Ultra 2.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 126%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Apple Watch Ultra 2.glb"
     },
     {
       "label": "Blender",
-      "file": "Apple_Watch_Ultra_2_Natural_Milanese.blend"
+      "file": "Apple Watch Ultra 2.blend"
     }
   ],
   "specGroups": [

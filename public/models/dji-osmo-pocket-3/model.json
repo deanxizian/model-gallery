@@ -12,17 +12,17 @@
     "specification": "标准版"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "DJI Osmo Pocket 3.glb",
   "poster": "poster.png",
   "cameraOrbit": "0deg 72deg 111%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "DJI Osmo Pocket 3.glb"
     },
     {
       "label": "Blender",
-      "file": "Osmo_Pocket_3.blend"
+      "file": "DJI Osmo Pocket 3.blend"
     }
   ],
   "specGroups": [

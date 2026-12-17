@@ -3,10 +3,24 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { extname, resolve } from 'node:path';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { readModelEntries, localAsset } from './catalog-lib.mjs';
 import { devicesIn, accessoriesOf, modelRoute } from '../src/archive.ts';
+
+test('published files use the display name and a lowercase format extension', async () => {
+  const entries = await readModelEntries(
+    fileURLToPath(new URL('../public/models', import.meta.url)),
+  );
+  for (const { meta } of entries) {
+    const paths = new Set([
+      meta.preview,
+      ...meta.downloads.map((file) => file.file),
+    ]);
+    for (const path of paths)
+      assert.equal(path, meta.name + extname(path).toLowerCase(), meta.id);
+  }
+});
 
 test('product records contain only owned capacities and reference published assets', async () => {
   const entries = await readModelEntries(

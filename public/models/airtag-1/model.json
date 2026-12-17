@@ -13,17 +13,17 @@
   },
   "dimensions": "直径 31.9 mm · 厚度 8.0 mm",
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "AirTag 第一代.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 74deg 120%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "AirTag 第一代.glb"
     },
     {
       "label": "Blender",
-      "file": "AirTag_1st_Generation.blend"
+      "file": "AirTag 第一代.blend"
     }
   ],
   "specGroups": [

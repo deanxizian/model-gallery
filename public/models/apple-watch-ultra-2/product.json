@@ -115,8 +115,8 @@
   "updated_at": "2026-12-13",
   "asset": {
     "status": "ready",
-    "blend": "Apple_Watch_Ultra_2_Natural_Milanese.blend",
-    "glb": "model.glb",
+    "blend": "Apple Watch Ultra 2.blend",
+    "glb": "Apple Watch Ultra 2.glb",
     "previews": {
       "poster": "poster.png"
     },

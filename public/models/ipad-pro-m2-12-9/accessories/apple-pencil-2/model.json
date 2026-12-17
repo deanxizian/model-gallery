@@ -8,17 +8,17 @@
   "description": "适用于 iPad 的触控笔，支持磁吸配对、无线充电和轻点两下切换工具；搭配 M2 iPad Pro 可使用悬停功能。",
   "dimensions": "长度 166 mm · 直径 8.9 mm",
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Apple Pencil 第二代.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 82deg 112%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Apple Pencil 第二代.glb"
     },
     {
       "label": "Blender",
-      "file": "Apple_Pencil_2nd_Generation.blend"
+      "file": "Apple Pencil 第二代.blend"
     }
   ],
   "specGroups": [

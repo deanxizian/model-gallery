@@ -60,4 +60,8 @@ export const statusLabels: Record<OwnershipStatus, string> = {
   unknown: '状态待确认',
 };
 export const repositoryUrl = 'https://github.com/deanxizian/model-gallery';
-export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+export const assetUrl = (path: string) =>
+  path.startsWith('https://model.deanxi.xyz/') ||
+  path.startsWith('https://models.deanxi.xyz/')
+    ? path
+    : `${import.meta.env.BASE_URL}${path}`;

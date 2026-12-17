@@ -9,6 +9,9 @@
   },
   "scripts": {
     "catalog": "node scripts/build-catalog.mjs",
+    "r2:plan": "node scripts/model-storage.mjs plan",
+    "r2:check": "node scripts/model-storage.mjs check",
+    "pages:legacy": "node scripts/model-storage.mjs pages",
     "dev": "pnpm catalog && vite --host 127.0.0.1",
     "build": "pnpm catalog && tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",

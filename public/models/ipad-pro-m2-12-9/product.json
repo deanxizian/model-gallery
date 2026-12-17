@@ -119,8 +119,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "iPad_Pro_M2_12_9_Cellular_Space_Gray.blend",
-    "glb": "model.glb",
+    "blend": "iPad Pro 12.9 英寸 · M2.blend",
+    "glb": "iPad Pro 12.9 英寸 · M2.glb",
     "previews": {
       "poster": "poster.png"
     },

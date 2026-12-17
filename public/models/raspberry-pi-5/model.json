@@ -12,17 +12,17 @@
   },
   "order": 38,
   "modelOrigin": "official",
-  "preview": "Raspberry-Pi-5-web.glb",
+  "preview": "树莓派 5.glb",
   "poster": "poster.png",
   "cameraOrbit": "26deg 35deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "Raspberry-Pi-5-web.glb"
+      "file": "树莓派 5.glb"
     },
     {
       "label": "Blender",
-      "file": "Raspberry-Pi-5.blend"
+      "file": "树莓派 5.blend"
     }
   ],
   "specGroups": [

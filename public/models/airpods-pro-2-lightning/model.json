@@ -12,17 +12,17 @@
     "acquired": "2022年10月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "AirPods Pro 2 · Lightning.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 112%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "AirPods Pro 2 · Lightning.glb"
     },
     {
       "label": "Blender",
-      "file": "AirPods_Pro_2_Lightning_2022.blend"
+      "file": "AirPods Pro 2 · Lightning.blend"
     }
   ],
   "specGroups": [

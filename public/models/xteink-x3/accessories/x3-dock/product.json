@@ -29,9 +29,9 @@
     "status": "ready",
     "format": "STL",
     "path_base": "relative_to_product_json",
-    "stl": "X3_One_Piece_Dock_P22.stl",
-    "step": "X3_One_Piece_Dock_P22.step",
-    "blend": "X3_One_Piece_Dock_P22.blend",
+    "stl": "X3 充电底座.stl",
+    "step": "X3 充电底座.step",
+    "blend": "X3 充电底座.blend",
     "blend_sha256": "94bf64c781c3bdf714635f204563d446a8b3dfa781e064ba3cd1439231a82690",
     "previews": {
       "poster": "poster-p22.png"
@@ -39,7 +39,7 @@
   },
   "asset_provenance": {
     "origin": "个人设计，P22 一体式底座工程",
-    "source_blend": "X3_One_Piece_P22_Owned.blend",
+    "source_blend": "X3 充电底座 - P22 完整装配.blend",
     "exterior": "网页下载的 Blender 工程仅保留可编辑的底座网格与材质。"
   },
   "sources": [

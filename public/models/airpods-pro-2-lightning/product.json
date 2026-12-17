@@ -143,8 +143,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "AirPods_Pro_2_Lightning_2022.blend",
-    "glb": "model.glb",
+    "blend": "AirPods Pro 2 · Lightning.blend",
+    "glb": "AirPods Pro 2 · Lightning.glb",
     "previews": {
       "poster": "poster.png"
     },

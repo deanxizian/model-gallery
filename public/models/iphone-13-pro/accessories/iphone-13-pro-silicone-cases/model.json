@@ -7,17 +7,17 @@
   "modelOrigin": "unofficial",
   "parentId": "iphone-13-pro",
   "order": 1,
-  "preview": "model.glb",
+  "preview": "MagSafe 硅胶保护壳.glb",
   "poster": "poster.png",
   "cameraOrbit": "-4deg 15deg 90%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "MagSafe 硅胶保护壳.glb"
     },
     {
       "label": "Blender",
-      "file": "iPhone_13_Pro_Silicone_Cases.blend"
+      "file": "MagSafe 硅胶保护壳.blend"
     }
   ],
   "specGroups": [

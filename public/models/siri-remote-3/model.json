@@ -12,17 +12,17 @@
     "acquired": "2026年8月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Siri Remote 第三代.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Siri Remote 第三代.glb"
     },
     {
       "label": "Blender",
-      "file": "Siri_Remote_3.blend"
+      "file": "Siri Remote 第三代.blend"
     }
   ],
   "specGroups": [

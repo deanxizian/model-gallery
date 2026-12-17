@@ -13,17 +13,17 @@
   },
   "dimensions": "24 × 48 × 15 mm",
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "M5Stack StickS3.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 74deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "M5Stack StickS3.glb"
     },
     {
       "label": "Blender",
-      "file": "M5Stack_StickS3_Complete.blend"
+      "file": "M5Stack StickS3.blend"
     }
   ],
   "specGroups": [

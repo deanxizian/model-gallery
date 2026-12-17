@@ -71,7 +71,7 @@ pnpm dev
 pnpm model:add --file /你的路径/dock.stl --id my-dock --origin unofficial --name "充电底座" --parent my-model
 ```
 
-在本地检查完成后保存修改：
+在本地检查并按下方流程发布模型文件后保存修改。
 
 ```sh
 git add public/models/my-model
@@ -80,18 +80,27 @@ git commit -m "Add my-model"
 
 平时先在分支上完成修改和验证；只有明确要求「提 PR」时才提交 Pull Request。PR 需要经过 GitHub Codex Code Review，处理审查意见并通过构建检查后，再合并到 `main`，最后删除已合并的分支。完整规则见 [AGENTS.md](../AGENTS.md)。
 
-合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。不需要手动构建 GLB、不需要改页面代码，也不需要部署密钥。构建失败时，上一份已发布网站继续可用；错误可在对应平台的部署记录中查看。
+合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。GitHub Actions 通过 `CHECK_R2=1` 在构建时复用文件校验结果，逐个核对 R2 响应头。普通本地构建不访问 R2。构建和 PR 检查无需 R2 密钥。网站构建失败时，上一份已发布网站继续可用。
 
-也可使用 GitHub 网页的 **Add file → Upload files** 上传完整模型文件夹，提交到新分支后走同样的 PR 审查流程。大文件更适合使用本地 Git 提交。
+## 发布模型文件
+
+两个网站共用 Cloudflare R2 的 `model` 存储桶和公开域名 `https://model.deanxi.xyz`。旧域名 `models.deanxi.xyz` 保留，用于兼容已分享的链接。模型直接放在桶的根目录，例如 `AirPods Pro 3.glb` 和 `AirPods Pro 3.blend`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。
+
+1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 为展厅名称加小写扩展名。GitHub 中的模型和 R2 使用相同文件名。历史版本按需在名称后加版本说明。原始导入记录的 `source_file` 保留当时的来源文件名。
+2. 用有权限的 R2 客户端按 `key` 单次上传原始文件。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`。网址用 SHA-256 的前 12 位作为 `?v=` 缓存版本。查询参数不属于文件名，也不能恢复被覆盖的旧数据。替换前先把需要保留的版本另存为带版本说明的文件，避免在审查期间覆盖正式站文件。
+3. 迁移前已发布的模型在 `scripts/legacy-assets.mjs` 中各占一行，依次记录旧路径、对象文件名、完整 SHA-256 和可选的更早路径。替换模型时保留旧路径，按清单更新文件名和摘要。开发服务器、Vercel 和 GitHub Pages 共用这份映射。新增模型直接引用 R2 地址，无需在表中添加跳转。
+4. 运行 `pnpm r2:check` 确认每个对象的可用性、ETag、长度、类型、跨域响应和下载文件名。检查按单次上传的 ETag 比对文件，分片上传的 ETag 计算方式不同。首次上传还要从公开 `url` 回读并核对 SHA-256。再运行 `pnpm test`、`pnpm build` 和 `pnpm preview` 验证网页。
+
+存储桶的[跨域规则](https://developers.cloudflare.com/r2/buckets/cors/)允许匿名跨域 GET 和 HEAD，支持 Range，并公开 Content-Disposition、Content-Length、Content-Range、Accept-Ranges 和 ETag。写入凭据只在上传端使用。
 
 ## 文件夹与说明文件
 
 ```text
 public/models/my-model/
 ├── model.json
-├── model.glb       # 或 model.stl，用于预览
+├── 新模型.glb       # 或 新模型.stl，用于预览
 ├── poster.png      # 可选封面
-└── model.step      # 可选附加下载
+└── 新模型.step      # 可选附加下载
 ```
 
 产品档案示例（示例日期与配置仅作格式演示）：
@@ -115,8 +124,8 @@ public/models/my-model/
     { "label": "官方规格（替换为产品官方链接）", "url": "https://example.com/specs", "checkedAt": "2026-09-07" }
   ],
   "modelOrigin": "official",
-  "preview": "model.glb",
-  "downloads": [{ "label": "GLB", "file": "model.glb" }]
+  "preview": "新模型.glb",
+  "downloads": [{ "label": "GLB", "file": "新模型.glb" }]
 }
 ```
 
@@ -168,10 +177,12 @@ pnpm build     # 校验资源、转换 STL 预览、TypeScript 检查、构建
 pnpm preview   # 检查 dist 中的生产构建
 ```
 
-使用 React、Vite 和 Google `<model-viewer>`。`scripts/build-catalog.mjs` 自动扫描模型目录，生成 `public/catalog.json`，并用 Three.js 与 glTF Transform 转换 STL 预览。原始下载文件逐字节复制到部署目录，预览材质及法线的处理不改变它们。
+使用 React、Vite 和 Google `<model-viewer>`。`scripts/build-catalog.mjs` 自动扫描模型目录，生成本地 `public/catalog.json`，并用 Three.js 与 glTF Transform 转换 STL 预览。生产构建在 `dist/catalog.r2.json` 中写入预览和下载的 R2 地址。封面、缩略图和资料随站点发布。`catalog.json` 继续供缓存的旧版页面使用。
+
+`pnpm build` 生成的 `dist/` 不包含模型文件。Vercel 和本地 `pnpm preview` 用 307 跳转兼容旧直链。GitHub Pages 发布前单独运行 `pnpm pages:legacy`，只为迁移前已公开的地址补回对应文件。两个站点的新页面均直连 R2。
 
 GitHub Pages 的发布源为 **GitHub Actions**。主分支推送执行完整构建和部署，Pull Request 仅构建校验。工作流位于 `.github/workflows/deploy.yml`，使用 GitHub 内置令牌，不包含个人访问令牌。
 
-Vercel 项目 `model-gallery` 已连接同一 GitHub 仓库，以 `main` 为生产分支，功能分支仅用于预览。`vercel.json` 提供 Vite 构建配置，使用 Node.js 24、`pnpm install --frozen-lockfile` 和 `pnpm test && pnpm build`。项目已设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，按 `packageManager` 固定 pnpm 版本；参见 [Vercel Corepack 配置](https://vercel.com/docs/builds/configure-a-build#corepack)。
+Vercel 项目 `model-gallery` 已连接同一 GitHub 仓库，以 `main` 为生产分支，功能分支仅用于预览。`vercel.mjs` 根据历史路径生成跳转并提供 Vite 构建配置，使用 Node.js 24、`pnpm install --frozen-lockfile` 和 `pnpm test && pnpm build`。项目已设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，按 `packageManager` 固定 pnpm 版本，参见 [Vercel Corepack 配置](https://vercel.com/docs/builds/configure-a-build#corepack)。
 
 官方参考：[GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)、[model-viewer 控制示例](https://modelviewer.dev/examples/staging-and-camera-control.html)。

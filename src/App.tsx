@@ -34,7 +34,8 @@ export default function App() {
   const [error, setError] = useState('');
   useEffect(() => {
     const controller = new AbortController();
-    fetch(assetUrl('catalog.json'), { signal: controller.signal })
+    const catalog = import.meta.env.PROD ? 'catalog.r2.json' : 'catalog.json';
+    fetch(assetUrl(catalog), { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error('目录加载失败');
         const data = await response.json();
