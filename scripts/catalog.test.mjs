@@ -330,6 +330,12 @@ test('accessory brands are inherited and invalid CLI options create no model fil
     );
     assert.equal(added.parentId, 'reader');
     assert.equal(added.brand, undefined);
+    assert.equal(added.preview, 'Dock.stl');
+    assert.equal(added.downloads[0].file, 'Dock.stl');
+    assert.deepEqual(
+      await readFile(resolve(models, 'reader/accessories/dock/Dock.stl')),
+      await readFile(source),
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

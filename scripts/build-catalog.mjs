@@ -7,6 +7,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildThumbnail } from './thumbnails.mjs';
 import { compactDock } from './compact-dock.mjs';
+import { originalPaths } from './legacy-assets.mjs';
 import {
   localAsset,
   modelDownloads,
@@ -19,8 +20,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = resolve(root, 'public');
 const modelDir = resolve(publicDir, 'models');
 const generatedDir = resolve(publicDir, 'generated');
-const url = (path, file) =>
-  `models/${path}/${file.split('/').map(encodeURIComponent).join('/')}`;
+function url(path, file) {
+  const source = `models/${path}/${file}`;
+  return (originalPaths.get(source) ?? source)
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/');
+}
 await rm(generatedDir, { recursive: true, force: true });
 await mkdir(generatedDir, { recursive: true });
 
@@ -134,10 +140,11 @@ for (const { directory, relativePath, meta } of await readModelEntries(
   const downloads = [];
   for (const item of meta.downloads) {
     const file = await localAsset(directory, item.file);
+    const href = url(relativePath, item.file);
     downloads.push({
       label: item.label,
-      url: url(relativePath, item.file),
-      filename: item.file.split('/').at(-1),
+      url: href,
+      filename: decodeURIComponent(href.split('/').at(-1)),
       bytes: file.bytes,
     });
   }
@@ -161,7 +168,7 @@ for (const { directory, relativePath, meta } of await readModelEntries(
       filename:
         extname(meta.preview).toLowerCase() === '.stl'
           ? 'model.glb'
-          : meta.preview.split('/').at(-1),
+          : decodeURIComponent(preview.split('/').at(-1)),
       bytes: glbFile.bytes,
     }),
     note: meta.note,

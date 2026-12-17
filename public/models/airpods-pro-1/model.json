@@ -12,17 +12,17 @@
     "acquired": "2019年10月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "AirPods Pro 初代.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 114%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "AirPods Pro 初代.glb"
     },
     {
       "label": "Blender",
-      "file": "AirPods_Pro_1.blend"
+      "file": "AirPods Pro 初代.blend"
     }
   ],
   "specGroups": [

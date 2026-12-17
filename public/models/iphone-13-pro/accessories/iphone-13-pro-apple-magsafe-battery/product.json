@@ -43,8 +43,8 @@
     }
   },
   "asset": {
-    "glb": "model.glb",
-    "blend": "MagSafe_Battery_Pack.blend",
+    "glb": "MagSafe 外接电池.glb",
+    "blend": "MagSafe 外接电池.blend",
     "previews": {
       "poster": "poster.png"
     },

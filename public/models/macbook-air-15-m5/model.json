@@ -12,17 +12,17 @@
     "acquired": "2026年5月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "MacBook Air 15 英寸 · M5.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 106%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "MacBook Air 15 英寸 · M5.glb"
     },
     {
       "label": "Blender",
-      "file": "MacBook_Air_15_M5_Silver.blend"
+      "file": "MacBook Air 15 英寸 · M5.blend"
     }
   ],
   "specGroups": [

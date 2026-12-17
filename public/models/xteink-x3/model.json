@@ -7,17 +7,17 @@
   "revision": "白色",
   "order": 1,
   "modelOrigin": "unofficial",
-  "preview": "model-owned.glb",
+  "preview": "阅星瞳 X3.glb",
   "poster": "poster-owned.png",
   "cameraOrbit": "25deg 77deg 100%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model-owned.glb"
+      "file": "阅星瞳 X3.glb"
     },
     {
       "label": "Blender",
-      "file": "XTEINK_X3_White_Owned.blend"
+      "file": "阅星瞳 X3.blend"
     }
   ],
   "category": "电子书阅读器",

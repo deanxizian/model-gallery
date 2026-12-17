@@ -43,8 +43,8 @@
     "triangle_count": 127382,
     "glb_sha256": "521bd969ca6d1bc9e89f0c615c23a9ecfdc2864143f09df391ad0e3e4e3dad2e",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "ESP_Mosaico_Power_Base.blend",
+    "glb": "磁吸电池底座.glb",
+    "blend": "磁吸电池底座.blend",
     "previews": {
       "poster": "poster.png"
     }

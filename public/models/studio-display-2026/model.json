@@ -12,17 +12,17 @@
     "acquired": "2026年7月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "Studio Display 2026.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 100%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Studio Display 2026.glb"
     },
     {
       "label": "Blender",
-      "file": "Studio_Display_2026_Standard.blend"
+      "file": "Studio Display 2026.blend"
     }
   ],
   "specGroups": [

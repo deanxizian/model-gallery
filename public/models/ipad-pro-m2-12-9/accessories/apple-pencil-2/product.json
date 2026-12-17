@@ -38,8 +38,8 @@
     "triangle_count": 11463,
     "embedded_texture_count": 1,
     "note": "苹果官方第二代 Apple Pencil 网格单独提取，无补建部件；约 166.319 mm 的原始 AR 几何长度保持不变。",
-    "glb": "model.glb",
-    "blend": "Apple_Pencil_2nd_Generation.blend",
+    "glb": "Apple Pencil 第二代.glb",
+    "blend": "Apple Pencil 第二代.blend",
     "previews": {
       "poster": "poster.png"
     },

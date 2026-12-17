@@ -42,8 +42,8 @@
     ]
   },
   "asset": {
-    "glb": "model.glb",
-    "blend": "Beelink_EQ13.blend",
+    "glb": "零刻 EQ13.glb",
+    "blend": "零刻 EQ13.blend",
     "previews": {
       "poster": "poster.png"
     },

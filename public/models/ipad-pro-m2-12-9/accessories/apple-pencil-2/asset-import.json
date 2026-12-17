@@ -6,13 +6,13 @@
   "files": [
     {
       "source_file": "Apple_Pencil_2nd_Generation.glb",
-      "file": "model.glb",
+      "file": "Apple Pencil 第二代.glb",
       "bytes": 647260,
       "sha256": "84bc8ab23b315554c5a4f8b08dd7ff8b3ef31314cdad52ba664006bda922a068"
     },
     {
       "source_file": "Apple_Pencil_2nd_Generation.blend",
-      "file": "Apple_Pencil_2nd_Generation.blend",
+      "file": "Apple Pencil 第二代.blend",
       "bytes": 616186,
       "sha256": "90f338c11f0d0d925e46acbe52e427dcb4bb7a99bd1dbe9e165b78fe4580b9ef"
     },

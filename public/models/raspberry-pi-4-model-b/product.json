@@ -75,8 +75,8 @@
     "triangle_count": 672738,
     "glb_sha256": "1e74359ed20667f189581fc3c04d3fe0d76da3a115f6658c0a43e985091aa2ca",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "Raspberry-Pi-4B-8GB.blend",
+    "glb": "树莓派 4B.glb",
+    "blend": "树莓派 4B.blend",
     "previews": {
       "poster": "poster.png"
     }

@@ -12,17 +12,17 @@
     "specification": "Intel N100 · 准系统 · 自配 16 GB 内存和 1 TB SSD"
   },
   "order": 44,
-  "preview": "model.glb",
+  "preview": "零刻 EQ13.glb",
   "poster": "poster.png",
   "cameraOrbit": "27deg 60deg 98%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "零刻 EQ13.glb"
     },
     {
       "label": "Blender",
-      "file": "Beelink_EQ13.blend"
+      "file": "零刻 EQ13.blend"
     }
   ],
   "specGroups": [

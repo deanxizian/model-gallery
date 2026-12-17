@@ -78,8 +78,8 @@
     "triangle_count": 2426580,
     "glb_sha256": "0b09ed1750169ed6f3097a54a5a8481ffd3f8a7c6c63f94076b4424163ff94e9",
     "path_base": "relative_to_product_json",
-    "glb": "Raspberry-Pi-5-web.glb",
-    "blend": "Raspberry-Pi-5.blend",
+    "glb": "树莓派 5.glb",
+    "blend": "树莓派 5.blend",
     "previews": {
       "poster": "poster.png"
     }
@@ -89,7 +89,7 @@
     "source_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
     "source_id": "RP-010082-CA-1",
     "license": "MIT",
-    "source_glb": "model.glb",
+    "source_glb": "树莓派 5 - 原始预览.glb",
     "source_glb_sha256": "24f30a2b82d76745cc9834eb34accd07c1084b4b0fc3178b4378519b8cf71b0a",
     "exterior": "个人装配工程中的 Raspberry Pi 官方 With Graphics STEP。网页 GLB 复用相同零件的网格并量化法线，Blender 保留分件。",
     "note": "8 GB 为本人确认配置。官方模型为通用板型，实机批次与背面标识未核实。",

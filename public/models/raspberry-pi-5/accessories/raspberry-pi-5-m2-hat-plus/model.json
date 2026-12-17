@@ -7,17 +7,17 @@
   "category": "M.2 扩展板",
   "order": 2,
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "M.2 HAT+.glb",
   "poster": "poster.png",
   "cameraOrbit": "24deg 31deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "M.2 HAT+.glb"
     },
     {
       "label": "Blender",
-      "file": "M2-HAT-Plus.blend"
+      "file": "M.2 HAT+.blend"
     }
   ],
   "specGroups": [

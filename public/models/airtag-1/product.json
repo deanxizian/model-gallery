@@ -56,8 +56,8 @@
     "glb_sha256": "ec5afe0e67dae336cb87b7330eac16e6d34700a766332a530cf1acd51b9e3922",
     "materials": "Official imported PBR; original textures retained, standard glTF metallic/roughness channel packing verified pixel-exact.",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "AirTag_1st_Generation.blend",
+    "glb": "AirTag 第一代.glb",
+    "blend": "AirTag 第一代.blend",
     "previews": {
       "poster": "poster.png"
     }

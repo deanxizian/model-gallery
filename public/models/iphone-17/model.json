@@ -12,17 +12,17 @@
     "acquired": "2025年10月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "iPhone 17.glb",
   "poster": "poster.png",
   "cameraOrbit": "150deg 78deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "iPhone 17.glb"
     },
     {
       "label": "Blender",
-      "file": "iPhone_17_Black.blend"
+      "file": "iPhone 17.blend"
     }
   ],
   "specGroups": [

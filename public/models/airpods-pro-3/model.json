@@ -12,17 +12,17 @@
     "specification": "第三代"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "AirPods Pro 3.glb",
   "poster": "poster.png",
   "cameraOrbit": "0deg 65deg 109%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "AirPods Pro 3.glb"
     },
     {
       "label": "Blender",
-      "file": "AirPods_Pro_3.blend"
+      "file": "AirPods Pro 3.blend"
     }
   ],
   "specGroups": [

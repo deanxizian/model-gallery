@@ -12,17 +12,17 @@
     "acquired": "2024年8月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "iPad Pro 12.9 英寸 · M2.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 100%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "iPad Pro 12.9 英寸 · M2.glb"
     },
     {
       "label": "Blender",
-      "file": "iPad_Pro_M2_12_9_Cellular_Space_Gray.blend"
+      "file": "iPad Pro 12.9 英寸 · M2.blend"
     }
   ],
   "specGroups": [

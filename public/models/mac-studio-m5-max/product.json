@@ -81,8 +81,8 @@
     "triangle_count": 69018,
     "embedded_texture_count": 7,
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "Mac_Studio_M5_Max.blend",
+    "glb": "Mac Studio · M5 Max.glb",
+    "blend": "Mac Studio · M5 Max.blend",
     "previews": {
       "poster": "poster.png"
     }

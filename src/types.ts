@@ -61,6 +61,6 @@ export const statusLabels: Record<OwnershipStatus, string> = {
 };
 export const repositoryUrl = 'https://github.com/deanxizian/model-gallery';
 export const assetUrl = (path: string) =>
-  path.startsWith('https://models.deanxi.xyz/sha256/')
+  path.startsWith('https://models.deanxi.xyz/')
     ? path
     : `${import.meta.env.BASE_URL}${path}`;

@@ -117,8 +117,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "MacBook_Air_15_M5_Silver.blend",
-    "glb": "model.glb",
+    "blend": "MacBook Air 15 英寸 · M5.blend",
+    "glb": "MacBook Air 15 英寸 · M5.glb",
     "previews": {
       "poster": "poster.png"
     },

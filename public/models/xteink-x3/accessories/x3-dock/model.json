@@ -6,21 +6,21 @@
   "dimensions": "68.30 × 39.37 × 13.75 mm",
   "order": 1,
   "modelOrigin": "unofficial",
-  "preview": "X3_One_Piece_Dock_P22.stl",
+  "preview": "X3 充电底座.stl",
   "poster": "poster-p22.png",
   "cameraOrbit": "32deg 56deg 109%",
   "downloads": [
     {
       "label": "STL",
-      "file": "X3_One_Piece_Dock_P22.stl"
+      "file": "X3 充电底座.stl"
     },
     {
       "label": "STEP",
-      "file": "X3_One_Piece_Dock_P22.step"
+      "file": "X3 充电底座.step"
     },
     {
       "label": "Blender",
-      "file": "X3_One_Piece_Dock_P22.blend"
+      "file": "X3 充电底座.blend"
     }
   ],
   "units": "mm",

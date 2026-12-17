@@ -12,17 +12,17 @@
     "acquired": "2022年11月"
   },
   "modelOrigin": "official",
-  "preview": "model.glb",
+  "preview": "iPhone 13 Pro.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 72deg 108%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "iPhone 13 Pro.glb"
     },
     {
       "label": "Blender",
-      "file": "iPhone_13_Pro_Sierra_Blue.blend"
+      "file": "iPhone 13 Pro.blend"
     }
   ],
   "specGroups": [

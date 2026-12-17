@@ -84,12 +84,12 @@ git commit -m "Add my-model"
 
 ## 发布模型文件
 
-两个网站共用 Cloudflare R2 的 `model-gallery` 存储桶和公开域名 `https://models.deanxi.xyz`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。只更新文字或图片时无需上传模型。
+两个网站共用 Cloudflare R2 的 `model` 存储桶和公开域名 `https://models.deanxi.xyz`。模型直接放在桶的根目录，例如 `AirPods Pro 3.glb` 和 `AirPods Pro 3.blend`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。
 
-1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 由 `sha256/`、完整内容摘要和扩展名组成。同一份数据只上传一次。
-2. 用有权限的 R2 客户端把缺少的文件按 `key` 上传，保留原始字节。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`，设置 `Cache-Control` 为 `public, max-age=31536000, immutable`。文件变更时生成新地址，保留旧对象供缓存页面和历史版本使用。下载名称由对象响应头提供。
-3. 如果替换了迁移前的同路径文件，同步更新 `vercel.json` 里该路径的 `destination`。新文件由生产目录直接引用，无需增加历史跳转。旧地址对应的本地文件和 `scripts/legacy-assets.mjs` 中的别名继续保留。
-4. 运行 `pnpm r2:check` 确认每个对象的可用性、长度、类型、跨域响应和文件名。首次上传还要从公开 `url` 回读并核对 SHA-256。再运行 `pnpm test`、`pnpm build` 和 `pnpm preview` 验证网页。
+1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 为展厅名称加小写扩展名。GitHub 中的模型和 R2 使用相同文件名。历史版本按需在名称后加版本说明。原始导入记录的 `source_file` 保留当时的来源文件名。
+2. 用有权限的 R2 客户端按 `key` 单次上传原始文件。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`。网址用 SHA-256 的前 12 位作为 `?v=` 缓存版本。查询参数不属于文件名，也不能恢复被覆盖的旧数据。替换前先把需要保留的版本另存为带版本说明的文件，避免在审查期间覆盖正式站文件。
+3. 对于迁移前已发布的地址，保留 `vercel.json` 中的 `source` 和原始目录。更新文件后同步修改对应的 `destination`。`scripts/legacy-assets.mjs` 从目标网址提取新文件名，在开发服务器和 GitHub Pages 上保留原有链接。新增模型直接引用 R2 地址。
+4. 运行 `pnpm r2:check` 确认每个对象的可用性、ETag、长度、类型、跨域响应和下载文件名。检查按单次上传的 ETag 比对文件，分片上传的 ETag 计算方式不同。首次上传还要从公开 `url` 回读并核对 SHA-256。再运行 `pnpm test`、`pnpm build` 和 `pnpm preview` 验证网页。
 
 存储桶的[跨域规则](https://developers.cloudflare.com/r2/buckets/cors/)允许匿名跨域 GET 和 HEAD，支持 Range，并公开 Content-Disposition、Content-Length、Content-Range、Accept-Ranges 和 ETag。写入凭据只在上传端使用。
 
@@ -98,9 +98,9 @@ git commit -m "Add my-model"
 ```text
 public/models/my-model/
 ├── model.json
-├── model.glb       # 或 model.stl，用于预览
+├── 新模型.glb       # 或 新模型.stl，用于预览
 ├── poster.png      # 可选封面
-└── model.step      # 可选附加下载
+└── 新模型.step      # 可选附加下载
 ```
 
 产品档案示例（示例日期与配置仅作格式演示）：
@@ -124,8 +124,8 @@ public/models/my-model/
     { "label": "官方规格（替换为产品官方链接）", "url": "https://example.com/specs", "checkedAt": "2026-09-07" }
   ],
   "modelOrigin": "official",
-  "preview": "model.glb",
-  "downloads": [{ "label": "GLB", "file": "model.glb" }]
+  "preview": "新模型.glb",
+  "downloads": [{ "label": "GLB", "file": "新模型.glb" }]
 }
 ```
 

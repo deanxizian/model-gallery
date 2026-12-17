@@ -120,8 +120,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "iPhone_17_Black.blend",
-    "glb": "model.glb",
+    "blend": "iPhone 17.blend",
+    "glb": "iPhone 17.glb",
     "previews": {
       "poster": "poster.png"
     },

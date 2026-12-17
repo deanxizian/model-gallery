@@ -5,13 +5,13 @@
   "files": [
     {
       "source_file": "AirTag_1st_Generation.glb",
-      "file": "model.glb",
+      "file": "AirTag 第一代.glb",
       "bytes": 1512612,
       "sha256": "ec5afe0e67dae336cb87b7330eac16e6d34700a766332a530cf1acd51b9e3922"
     },
     {
       "source_file": "AirTag_1st_Generation.blend",
-      "file": "AirTag_1st_Generation.blend",
+      "file": "AirTag 第一代.blend",
       "bytes": 1254291,
       "sha256": "38c97603777a239c690e5145d371b06b327506e4a387879df899f8a3b176c7d8"
     },

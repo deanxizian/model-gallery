@@ -82,8 +82,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "Siri_Remote_3.blend",
-    "glb": "model.glb",
+    "blend": "Siri Remote 第三代.blend",
+    "glb": "Siri Remote 第三代.glb",
     "previews": {
       "poster": "poster.png"
     },

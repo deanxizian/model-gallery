@@ -12,17 +12,17 @@
   },
   "order": 37,
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "树莓派 4B.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 33deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "树莓派 4B.glb"
     },
     {
       "label": "Blender",
-      "file": "Raspberry-Pi-4B-8GB.blend"
+      "file": "树莓派 4B.blend"
     }
   ],
   "specGroups": [

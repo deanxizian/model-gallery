@@ -51,8 +51,8 @@
     "verification_status": "user_confirmed"
   },
   "asset": {
-    "glb": "model.glb",
-    "blend": "Kindle_Paperwhite_12_Signature.blend",
+    "glb": "Kindle Paperwhite 第 12 代签名版.glb",
+    "blend": "Kindle Paperwhite 第 12 代签名版.blend",
     "previews": {
       "poster": "poster.png"
     },

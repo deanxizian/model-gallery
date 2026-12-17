@@ -126,8 +126,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "iPhone_13_Pro_Sierra_Blue.blend",
-    "glb": "model.glb",
+    "blend": "iPhone 13 Pro.blend",
+    "glb": "iPhone 13 Pro.glb",
     "previews": {
       "poster": "poster.png"
     },

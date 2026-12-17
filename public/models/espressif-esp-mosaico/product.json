@@ -75,8 +75,8 @@
     "triangle_count": 456752,
     "glb_sha256": "38fe6fad2b9e25510e3418332b9bc5f89cea5b96edda919399c49839716daa73",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "ESP_Mosaico.blend",
+    "glb": "乐鑫 ESP-Mosaico.glb",
+    "blend": "乐鑫 ESP-Mosaico.blend",
     "previews": {
       "poster": "poster.png"
     }

@@ -12,17 +12,17 @@
     "specification": "发射器 · DMT03"
   },
   "order": 41,
-  "preview": "model.glb",
+  "preview": "DJI Mic 3 发射器.glb",
   "poster": "poster.png",
   "cameraOrbit": "17deg 28deg 102%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "DJI Mic 3 发射器.glb"
     },
     {
       "label": "Blender",
-      "file": "DJI_Mic_3_TX.blend"
+      "file": "DJI Mic 3 发射器.blend"
     }
   ],
   "specGroups": [

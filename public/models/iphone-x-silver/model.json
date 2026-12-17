@@ -12,16 +12,16 @@
     "specification": "银色 · 256 GB · 国行"
   },
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "iPhone X.glb",
   "poster": "poster.png",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "iPhone X.glb"
     },
     {
       "label": "Blender",
-      "file": "iPhone_X_Silver.blend"
+      "file": "iPhone X.blend"
     }
   ],
   "source": {

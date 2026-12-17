@@ -26,17 +26,21 @@ export default defineConfig({
           const [path, query] = (req.url ?? '').split('?');
           const destination = legacyAssets[path.replace(/^\//, '')]?.source;
           if (destination)
-            req.url = `/${destination}${query ? `?${query}` : ''}`;
+            req.url = `/${encodeURI(destination)}${query ? `?${query}` : ''}`;
           next();
         });
       },
       configurePreviewServer(server) {
         const routes = new Map(redirects.map((r) => [r.source, r.destination]));
         server.middlewares.use((req, res, next) => {
-          const [path, query] = (req.url ?? '').split('?');
-          const target = routes.get(path);
+          const request = new URL(req.url ?? '/', 'http://localhost');
+          const target = routes.get(request.pathname);
           if (!target) return next();
-          res.writeHead(307, { Location: target + (query ? '?' + query : '') });
+          const destination = new URL(target);
+          for (const [key, value] of request.searchParams)
+            if (!destination.searchParams.has(key))
+              destination.searchParams.append(key, value);
+          res.writeHead(307, { Location: destination.href });
           res.end();
         });
       },

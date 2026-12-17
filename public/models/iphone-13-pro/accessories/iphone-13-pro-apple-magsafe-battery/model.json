@@ -7,17 +7,17 @@
   "modelOrigin": "unofficial",
   "parentId": "iphone-13-pro",
   "order": 2,
-  "preview": "model.glb",
+  "preview": "MagSafe 外接电池.glb",
   "poster": "poster.png",
   "cameraOrbit": "-15deg 24deg 99%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "MagSafe 外接电池.glb"
     },
     {
       "label": "Blender",
-      "file": "MagSafe_Battery_Pack.blend"
+      "file": "MagSafe 外接电池.blend"
     }
   ],
   "specGroups": [

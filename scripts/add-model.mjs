@@ -35,15 +35,19 @@ if (values.parent && values.brand !== undefined)
   throw new Error('配件使用所属产品的品牌，请省略 --brand');
 const source = resolve(values.file);
 const format = extname(source).toLowerCase();
+const title = values.name.trim().normalize('NFC');
+if (!title || /[\/\\\p{Cc}]/u.test(title))
+  throw new Error('模型名称不能为空或包含路径分隔符');
+const filename = title + format;
 const metadata = {
   id: values.id,
-  name: values.name,
+  name: title,
   subtitle: values.subtitle,
   description: values.description,
   modelOrigin: values.origin,
-  preview: `model${format}`,
+  preview: filename,
   order: 100,
-  downloads: [{ label: format.slice(1).toUpperCase(), file: `model${format}` }],
+  downloads: [{ label: format.slice(1).toUpperCase(), file: filename }],
   ...(values.parent
     ? { parentId: values.parent }
     : { ownership: { status: values.status ?? 'unknown' } }),

@@ -52,8 +52,8 @@
     "triangle_count": 238886,
     "glb_sha256": "c66d55b6d18fa28c82cf3009d00c4c936aafcda349ac8f0ec742460a4a9c7344",
     "path_base": "relative_to_product_json",
-    "glb": "model.glb",
-    "blend": "M2-HAT-Plus.blend",
+    "glb": "M.2 HAT+.glb",
+    "blend": "M.2 HAT+.blend",
     "previews": {
       "poster": "poster.png"
     }

@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { cp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { basename, extname, join, relative, sep } from 'node:path';
 import { supportedDownloads } from './catalog-lib.mjs';
-import { legacyAssets } from './legacy-assets.mjs';
+import { originalPaths, legacyAssets } from './legacy-assets.mjs';
 
 const origin = 'https://models.deanxi.xyz';
 const types = {
@@ -17,15 +17,27 @@ const types = {
 };
 const isModel = (path) => supportedDownloads.has(extname(path).toLowerCase());
 
-async function describe(root, source, filename) {
+async function describe(root, source, download) {
   const hash = createHash('sha256');
+  const md5 = createHash('md5');
   let bytes = 0;
   for await (const chunk of createReadStream(join(root, source))) {
     hash.update(chunk);
+    md5.update(chunk);
     bytes += chunk.length;
   }
   const ext = extname(source).toLowerCase();
-  const key = 'sha256/' + hash.digest('hex') + ext;
+  const filename =
+    download?.filename ?? basename(originalPaths.get(source) ?? source);
+  const title =
+    download?.name ??
+    (source === 'generated/x3-dock-b2af89e6c5ad.glb'
+      ? 'X3 充电底座 - P22 原始预览'
+      : basename(source, extname(source)));
+  const key = title.trim().normalize('NFC') + ext;
+  if (!title.trim() || /[\/\\\p{Cc}]/u.test(key))
+    throw new Error('R2 文件名需要是单层名称 ' + source);
+  const sha256 = hash.digest('hex');
   const disposition = /^[\w.-]+$/.test(filename)
     ? 'attachment; filename="' + filename + '"'
     : "attachment; filename*=UTF-8''" +
@@ -34,7 +46,10 @@ async function describe(root, source, filename) {
     source,
     bytes,
     key,
-    url: origin + '/' + key,
+    sha256,
+    // Single-part R2 uploads return the object MD5 as a quoted ETag.
+    etag: '"' + md5.digest('hex') + '"',
+    url: origin + '/' + encodeURIComponent(key) + '?v=' + sha256.slice(0, 12),
     disposition,
     type: types[ext] ?? 'application/octet-stream',
   };
@@ -48,13 +63,16 @@ export async function collectAssets(root, aliases = legacyAssets) {
   );
   const filenames = new Map();
   for (const model of catalog.models) {
-    for (const file of model.downloads)
-      filenames.set(
-        decodeURIComponent(file.url),
-        model.id + '-' + file.filename,
-      );
+    for (const file of model.downloads) {
+      const path = decodeURIComponent(file.url);
+      filenames.set(aliases[path]?.source ?? path, {
+        name: model.name,
+        filename: model.id + '-' + file.filename,
+      });
+    }
   }
   const files = new Map();
+  const names = new Map();
   for (const entry of await readdir(root, {
     recursive: true,
     withFileTypes: true,
@@ -64,10 +82,14 @@ export async function collectAssets(root, aliases = legacyAssets) {
       .split(sep)
       .join('/');
     if (!entry.isFile()) throw new Error('模型必须是普通文件 ' + name);
-    files.set(
-      name,
-      await describe(root, name, filenames.get(name) ?? basename(name)),
-    );
+    const file = await describe(root, name, filenames.get(name));
+    const normalized = file.key.toLowerCase();
+    if (names.has(normalized))
+      throw new Error(
+        'R2 文件重名 ' + file.key + ' ' + names.get(normalized) + ' / ' + name,
+      );
+    names.set(normalized, name);
+    files.set(name, file);
   }
   for (const [name, { source }] of Object.entries(aliases)) {
     if (!isModel(name)) continue;

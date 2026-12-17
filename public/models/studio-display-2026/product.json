@@ -98,8 +98,8 @@
   "updated_at": "2026-09-09",
   "asset": {
     "status": "ready",
-    "blend": "Studio_Display_2026_Standard.blend",
-    "glb": "model.glb",
+    "blend": "Studio Display 2026.blend",
+    "glb": "Studio Display 2026.glb",
     "previews": {
       "poster": "poster.png"
     },

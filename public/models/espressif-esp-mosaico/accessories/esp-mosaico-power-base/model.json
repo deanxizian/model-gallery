@@ -7,17 +7,17 @@
   "category": "背挂充电模块",
   "order": 1,
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "磁吸电池底座.glb",
   "poster": "poster.png",
   "cameraOrbit": "28deg 52deg 112%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "磁吸电池底座.glb"
     },
     {
       "label": "Blender",
-      "file": "ESP_Mosaico_Power_Base.blend"
+      "file": "磁吸电池底座.blend"
     }
   ],
   "specGroups": [

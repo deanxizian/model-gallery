@@ -28,6 +28,7 @@ async function check(asset) {
         'content-length': String(asset.bytes),
         'content-type': asset.type,
         'content-disposition': asset.disposition,
+        etag: asset.etag,
         'access-control-allow-origin': '*',
       })) {
         if (response.headers.get(name) !== value)

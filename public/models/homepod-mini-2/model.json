@@ -12,18 +12,18 @@
     "specification": "绿色 · 国行"
   },
   "order": 40,
-  "preview": "model.glb",
+  "preview": "HomePod mini 2.glb",
   "poster": "poster.png",
   "cameraOrbit": "-18deg 60deg 18%",
   "cameraTarget": "0m 0.042m 0m",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "HomePod mini 2.glb"
     },
     {
       "label": "Blender",
-      "file": "HomePod_mini_2.blend"
+      "file": "HomePod mini 2.blend"
     }
   ],
   "specGroups": [

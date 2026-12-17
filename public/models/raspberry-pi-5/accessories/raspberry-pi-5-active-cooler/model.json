@@ -7,17 +7,17 @@
   "category": "主动散热器",
   "order": 1,
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "Active Cooler 主动散热器.glb",
   "poster": "poster.png",
   "cameraOrbit": "25deg 37deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "Active Cooler 主动散热器.glb"
     },
     {
       "label": "Blender",
-      "file": "Active-Cooler.blend"
+      "file": "Active Cooler 主动散热器.blend"
     }
   ],
   "specGroups": [

@@ -12,17 +12,17 @@
   },
   "order": 36,
   "modelOrigin": "unofficial",
-  "preview": "model.glb",
+  "preview": "乐鑫 ESP-Mosaico.glb",
   "poster": "poster.png",
   "cameraOrbit": "28deg 52deg 110%",
   "downloads": [
     {
       "label": "GLB",
-      "file": "model.glb"
+      "file": "乐鑫 ESP-Mosaico.glb"
     },
     {
       "label": "Blender",
-      "file": "ESP_Mosaico.blend"
+      "file": "乐鑫 ESP-Mosaico.blend"
     }
   ],
   "specGroups": [

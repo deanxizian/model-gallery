@@ -21,8 +21,15 @@ import { supportedDownloads } from './catalog-lib.mjs';
 import { previewSource, markPreviewFailed } from '../src/modelLoading.ts';
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
-const domain = 'https://models.deanxi.xyz/sha256/';
-const glb = domain + hash('preview') + '.glb';
+const domain = 'https://models.deanxi.xyz/';
+const objectName = 'M.2 扩展板+';
+const url = (ext, content) =>
+  domain +
+  encodeURIComponent(objectName) +
+  ext +
+  '?v=' +
+  hash(content).slice(0, 12);
+const glb = url('.glb', 'preview');
 
 test('production catalog uses immutable URLs, while local and old clients retain their original paths', async (t) => {
   const temp = await mkdtemp(join(tmpdir(), 'gallery-r2-'));
@@ -36,6 +43,7 @@ test('production catalog uses immutable URLs, while local and old clients retain
     models: [
       {
         id: 'dock',
+        name: objectName,
         preview,
         poster: 'models/p.png',
         downloads: [
@@ -71,7 +79,7 @@ test('production catalog uses immutable URLs, while local and old clients retain
   assert.equal(model.poster, 'models/p.png');
   assert.deepEqual(
     model.downloads.map((file) => file.url),
-    [glb, domain + hash('source') + '.blend'],
+    [glb, url('.blend', 'source')],
   );
   assert.equal(await readFile(join(out, 'old.png'), 'utf8'), 'photo');
   assert.deepEqual(await readdir(join(out, 'models')), ['p.png']);
@@ -79,6 +87,13 @@ test('production catalog uses immutable URLs, while local and old clients retain
   await assert.rejects(readFile(join(out, 'old.glb')), { code: 'ENOENT' });
   const { files } = await collectAssets(root, aliases);
   assert.equal(files.get('old.glb'), files.get(preview));
+  assert.equal(files.get(preview).key, objectName + '.glb');
+  assert.equal(files.get(preview).sha256, hash('preview'));
+  assert.equal(
+    files.get(preview).etag,
+    '"' + createHash('md5').update('preview').digest('hex') + '"',
+  );
+  assert.ok([...files.values()].every((file) => !file.key.includes('/')));
   assert.equal(
     files.get(preview).disposition,
     'attachment; filename="dock-model.glb"',
@@ -104,6 +119,17 @@ test('production catalog uses immutable URLs, while local and old clients retain
   assert.deepEqual(await readdir(join(out, 'models')), ['p.png']);
   await writeFile(join(root, preview), 'modified');
   await assert.rejects(collectAssets(root, aliases), /目录不符/);
+  await writeFile(join(root, preview), 'updated');
+  const next = (await collectAssets(root, aliases)).files.get(preview);
+  assert.equal(next.key, files.get(preview).key);
+  assert.equal(next.url, url('.glb', 'updated'));
+  assert.notEqual(next.url, glb);
+  catalog.models[0].name = '子目录/设备';
+  await writeFile(join(root, 'catalog.json'), JSON.stringify(catalog));
+  await assert.rejects(collectAssets(root, aliases), /单层名称/);
+  catalog.models[0].name = 'Archive';
+  await writeFile(join(root, 'catalog.json'), JSON.stringify(catalog));
+  await assert.rejects(collectAssets(root, aliases), /文件重名/);
 });
 
 test('the historical redirect set retains the paths published on both sites', async () => {
@@ -121,6 +147,6 @@ test('a failed R2 preview retries against R2, including on a nested site', () =>
   markPreviewFailed(glb);
   assert.equal(
     previewSource(glb, 'https://example.com/model-gallery/'),
-    glb + '?_retry=1',
+    glb + '&_retry=1',
   );
 });
