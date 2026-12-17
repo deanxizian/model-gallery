@@ -5,7 +5,7 @@ import { basename, extname, join, relative, sep } from 'node:path';
 import { supportedDownloads } from './catalog-lib.mjs';
 import { originalPaths, legacyAssets } from './legacy-assets.mjs';
 
-const origin = 'https://models.deanxi.xyz';
+const origin = 'https://model.deanxi.xyz';
 const types = {
   '.glb': 'model/gltf-binary',
   '.stl': 'model/stl',

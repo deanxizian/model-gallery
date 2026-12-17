@@ -84,7 +84,7 @@ git commit -m "Add my-model"
 
 ## 发布模型文件
 
-两个网站共用 Cloudflare R2 的 `model` 存储桶和公开域名 `https://models.deanxi.xyz`。模型直接放在桶的根目录，例如 `AirPods Pro 3.glb` 和 `AirPods Pro 3.blend`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。
+两个网站共用 Cloudflare R2 的 `model` 存储桶和公开域名 `https://model.deanxi.xyz`。旧域名 `models.deanxi.xyz` 保留，用于兼容已分享的链接。模型直接放在桶的根目录，例如 `AirPods Pro 3.glb` 和 `AirPods Pro 3.blend`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。
 
 1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 为展厅名称加小写扩展名。GitHub 中的模型和 R2 使用相同文件名。历史版本按需在名称后加版本说明。原始导入记录的 `source_file` 保留当时的来源文件名。
 2. 用有权限的 R2 客户端按 `key` 单次上传原始文件。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`。网址用 SHA-256 的前 12 位作为 `?v=` 缓存版本。查询参数不属于文件名，也不能恢复被覆盖的旧数据。替换前先把需要保留的版本另存为带版本说明的文件，避免在审查期间覆盖正式站文件。

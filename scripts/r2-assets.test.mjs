@@ -21,7 +21,7 @@ import { supportedDownloads } from './catalog-lib.mjs';
 import { previewSource, markPreviewFailed } from '../src/modelLoading.ts';
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
-const domain = 'https://models.deanxi.xyz/';
+const domain = 'https://model.deanxi.xyz/';
 const objectName = 'M.2 扩展板+';
 const url = (ext, content) =>
   domain +
@@ -137,6 +137,8 @@ test('the historical redirect set retains the paths published on both sites', as
     await readFile(new URL('../vercel.json', import.meta.url), 'utf8'),
   );
   const names = redirects.map((r) => r.source).sort();
+  for (const { destination } of redirects)
+    assert.equal(new URL(destination).origin, new URL(domain).origin);
   assert.equal(
     hash(names.join('\n')),
     '0aa78ab7d8b655f13b9f68777c0e83520764c9b38b104088efaa24697124443a',
