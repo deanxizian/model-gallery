@@ -128,12 +128,6 @@ for (const { directory, relativePath, meta } of await readModelEntries(
   let thumbnail;
   if (meta.poster) {
     const posterFile = await localAsset(directory, meta.poster);
-    if (
-      !['.png', '.jpg', '.jpeg', '.webp', '.avif'].includes(
-        extname(meta.poster),
-      )
-    )
-      throw new Error(`${meta.id}: 缩略图需要 PNG、JPG、WebP 或 AVIF`);
     poster = url(relativePath, meta.poster);
     thumbnail = await buildThumbnail(posterFile.path, generatedDir);
   }

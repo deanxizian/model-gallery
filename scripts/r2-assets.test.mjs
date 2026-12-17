@@ -14,9 +14,11 @@ import test from 'node:test';
 import {
   buildSite,
   collectAssets,
-  copyPagesLinks,
-  legacyModels,
+  copyAliases,
+  verifyLinks,
+  verifyResponse,
 } from './r2-assets.mjs';
+import { config } from '../vercel.mjs';
 import { supportedDownloads } from './catalog-lib.mjs';
 import { previewSource, markPreviewFailed } from '../src/modelLoading.ts';
 
@@ -44,10 +46,10 @@ test('production catalog uses immutable URLs, while local and old clients retain
       {
         id: 'dock',
         name: objectName,
-        preview,
+        preview: 'old.glb',
         poster: 'models/p.png',
         downloads: [
-          { url: preview, filename: 'model.glb', bytes: 7 },
+          { url: 'old.glb', filename: 'model.glb', bytes: 7 },
           { url: 'models/part%20a.blend', filename: 'part a.blend', bytes: 6 },
         ],
       },
@@ -64,13 +66,14 @@ test('production catalog uses immutable URLs, while local and old clients retain
   for (const [name, bytes] of Object.entries(data))
     await writeFile(join(root, name), bytes);
   const aliases = {
-    'old.glb': { source: preview },
+    'old.glb': {
+      source: preview,
+      key: objectName + '.glb',
+      sha256: hash('preview'),
+    },
     'old.png': { source: 'models/p.png' },
   };
-  const redirects = [
-    { source: '/old.glb', destination: glb, permanent: false },
-  ];
-  await buildSite(root, out, redirects, aliases);
+  const files = await buildSite(root, out, aliases);
   const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
   assert.deepEqual(await json(join(root, 'catalog.json')), catalog);
   assert.deepEqual(await json(join(out, 'catalog.json')), catalog);
@@ -85,8 +88,7 @@ test('production catalog uses immutable URLs, while local and old clients retain
   assert.deepEqual(await readdir(join(out, 'models')), ['p.png']);
   assert.deepEqual(await readdir(join(out, 'generated')), []);
   await assert.rejects(readFile(join(out, 'old.glb')), { code: 'ENOENT' });
-  const { files } = await collectAssets(root, aliases);
-  assert.equal(files.get('old.glb'), files.get(preview));
+  assert.ok(!files.has('old.glb'));
   assert.equal(files.get(preview).key, objectName + '.glb');
   assert.equal(files.get(preview).sha256, hash('preview'));
   assert.equal(
@@ -104,17 +106,14 @@ test('production catalog uses immutable URLs, while local and old clients retain
     "attachment; filename*=UTF-8''dock-part%20a.blend",
   );
   assert.throws(
-    () => legacyModels(files, [...redirects, ...redirects]),
-    /旧模型链接/,
-  );
-  assert.throws(
     () =>
-      legacyModels(files, [
-        { ...redirects[0], destination: 'https://example.com/' },
-      ]),
+      verifyLinks(files, {
+        ...aliases,
+        'models/part a.blend': aliases['old.glb'],
+      }),
     /旧模型链接/,
   );
-  await copyPagesLinks(root, out, legacyModels(files, redirects));
+  await copyAliases(root, out, true, aliases);
   assert.equal(await readFile(join(out, 'old.glb'), 'utf8'), 'preview');
   assert.deepEqual(await readdir(join(out, 'models')), ['p.png']);
   await writeFile(join(root, preview), 'modified');
@@ -124,6 +123,7 @@ test('production catalog uses immutable URLs, while local and old clients retain
   assert.equal(next.key, files.get(preview).key);
   assert.equal(next.url, url('.glb', 'updated'));
   assert.notEqual(next.url, glb);
+  await assert.rejects(buildSite(root, out, aliases), /旧模型链接/);
   catalog.models[0].name = '子目录/设备';
   await writeFile(join(root, 'catalog.json'), JSON.stringify(catalog));
   await assert.rejects(collectAssets(root, aliases), /单层名称/);
@@ -132,10 +132,41 @@ test('production catalog uses immutable URLs, while local and old clients retain
   await assert.rejects(collectAssets(root, aliases), /文件重名/);
 });
 
-test('the historical redirect set retains the paths published on both sites', async () => {
-  const { redirects } = JSON.parse(
-    await readFile(new URL('../vercel.json', import.meta.url), 'utf8'),
+test('R2 responses must provide the original bytes, download name and cross-origin access', () => {
+  const asset = {
+    bytes: 7,
+    etag: '"md5"',
+    type: 'model/gltf-binary',
+    disposition: 'attachment; filename="dock-model.glb"',
+  };
+  const headers = {
+    'content-length': '7',
+    'content-type': asset.type,
+    'content-disposition': asset.disposition,
+    etag: asset.etag,
+    'access-control-allow-origin': '*',
+  };
+  assert.doesNotThrow(() =>
+    verifyResponse(asset, new Response(null, { headers })),
   );
+  assert.throws(
+    () => verifyResponse(asset, new Response(null, { status: 404 })),
+    /HTTP 404/,
+  );
+  for (const name of Object.keys(headers)) {
+    const changed = new Headers(headers);
+    changed.set(name, 'unexpected');
+    assert.throws(
+      () => verifyResponse(asset, new Response(null, { headers: changed })),
+      new RegExp(name),
+    );
+  }
+});
+
+test('the historical redirect set retains the paths published on both sites', () => {
+  const { redirects } = config;
+  assert.equal(new Set(redirects.map((r) => r.destination)).size, 92);
+  for (const { permanent } of redirects) assert.equal(permanent, false);
   const names = redirects.map((r) => r.source).sort();
   for (const { destination } of redirects)
     assert.equal(new URL(destination).origin, new URL(domain).origin);

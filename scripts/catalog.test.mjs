@@ -199,7 +199,7 @@ test('accessories must belong to an existing device, never themselves or another
   assert.throws(() => validateRelationships([device, device]), /不能重复/);
 });
 
-test('model:add rejects global ID collisions and invalid parents before writing files', async () => {
+test('model:add rejects ID and filename collisions, bad posters and invalid parents before writing files', async () => {
   const root = await mkdtemp(resolve(tmpdir(), 'gallery-cli-collision-'));
   try {
     const scripts = resolve(root, 'scripts');
@@ -223,7 +223,10 @@ test('model:add rejects global ID collisions and invalid parents before writing 
     const source = resolve(root, 'source.stl');
     await writeFile(source, 'solid sample\nendsolid sample\n');
     const before = (await readdir(models, { recursive: true })).sort();
-    for (const [id, parent, error] of [
+    for (const [id, parent, error, name = 'New model', ...extra] of [
+      ['different-id', 'phone', /R2 文件重名/, ' 测试零件 '],
+      ['invalid-name', undefined, /单层名称/, '../device'],
+      ['bad-poster', undefined, /缩略图需要/, 'poster', '--poster', source],
       ['dock', 'phone', /ID 不能重复/],
       ['reader', 'phone', /ID 不能重复/],
       ['dock', undefined, /ID 不能重复/],
@@ -240,7 +243,8 @@ test('model:add rejects global ID collisions and invalid parents before writing 
           '--id',
           id,
           '--name',
-          'New model',
+          name,
+          ...extra,
           ...(parent ? ['--parent', parent] : []),
         ],
         { encoding: 'utf8' },

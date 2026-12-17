@@ -3,24 +3,15 @@ import react from '@vitejs/plugin-react';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legacyAssets } from './scripts/legacy-assets.mjs';
-import { buildSite } from './scripts/r2-assets.mjs';
-import vercel from './vercel.json' with { type: 'json' };
+import { buildSite, checkObjects } from './scripts/r2-assets.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const { redirects } = vercel;
-let outputDirectory: string | undefined;
 
 export default defineConfig({
   plugins: [
     react(),
     {
       name: 'gallery-assets',
-      configResolved(config) {
-        outputDirectory =
-          config.command === 'build'
-            ? resolve(config.root, config.build.outDir)
-            : undefined;
-      },
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           const [path, query] = (req.url ?? '').split('?');
@@ -31,10 +22,9 @@ export default defineConfig({
         });
       },
       configurePreviewServer(server) {
-        const routes = new Map(redirects.map((r) => [r.source, r.destination]));
         server.middlewares.use((req, res, next) => {
           const request = new URL(req.url ?? '/', 'http://localhost');
-          const target = routes.get(request.pathname);
+          const target = legacyAssets[request.pathname.slice(1)]?.url;
           if (!target) return next();
           const destination = new URL(target);
           for (const [key, value] of request.searchParams)
@@ -44,9 +34,9 @@ export default defineConfig({
           res.end();
         });
       },
-      async writeBundle() {
-        if (outputDirectory)
-          await buildSite(resolve(root, 'public'), outputDirectory, redirects);
+      async writeBundle({ dir }) {
+        const files = await buildSite(resolve(root, 'public'), dir);
+        if (process.env.CHECK_R2 === '1') await checkObjects(files);
       },
     },
   ],

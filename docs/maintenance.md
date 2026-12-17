@@ -80,7 +80,7 @@ git commit -m "Add my-model"
 
 平时先在分支上完成修改和验证；只有明确要求「提 PR」时才提交 Pull Request。PR 需要经过 GitHub Codex Code Review，处理审查意见并通过构建检查后，再合并到 `main`，最后删除已合并的分支。完整规则见 [AGENTS.md](../AGENTS.md)。
 
-合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。构建和 PR 检查无需 R2 密钥。网站构建失败时，上一份已发布网站继续可用。
+合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。GitHub Actions 通过 `CHECK_R2=1` 在构建时复用文件校验结果，逐个核对 R2 响应头。普通本地构建不访问 R2。构建和 PR 检查无需 R2 密钥。网站构建失败时，上一份已发布网站继续可用。
 
 ## 发布模型文件
 
@@ -88,7 +88,7 @@ git commit -m "Add my-model"
 
 1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 为展厅名称加小写扩展名。GitHub 中的模型和 R2 使用相同文件名。历史版本按需在名称后加版本说明。原始导入记录的 `source_file` 保留当时的来源文件名。
 2. 用有权限的 R2 客户端按 `key` 单次上传原始文件。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`。网址用 SHA-256 的前 12 位作为 `?v=` 缓存版本。查询参数不属于文件名，也不能恢复被覆盖的旧数据。替换前先把需要保留的版本另存为带版本说明的文件，避免在审查期间覆盖正式站文件。
-3. 对于迁移前已发布的地址，保留 `vercel.json` 中的 `source` 和原始目录。更新文件后同步修改对应的 `destination`。`scripts/legacy-assets.mjs` 从目标网址提取新文件名，在开发服务器和 GitHub Pages 上保留原有链接。新增模型直接引用 R2 地址。
+3. 迁移前已发布的模型在 `scripts/legacy-assets.mjs` 中各占一行，依次记录旧路径、对象文件名、完整 SHA-256 和可选的更早路径。替换模型时保留旧路径，按清单更新文件名和摘要。开发服务器、Vercel 和 GitHub Pages 共用这份映射。新增模型直接引用 R2 地址，无需在表中添加跳转。
 4. 运行 `pnpm r2:check` 确认每个对象的可用性、ETag、长度、类型、跨域响应和下载文件名。检查按单次上传的 ETag 比对文件，分片上传的 ETag 计算方式不同。首次上传还要从公开 `url` 回读并核对 SHA-256。再运行 `pnpm test`、`pnpm build` 和 `pnpm preview` 验证网页。
 
 存储桶的[跨域规则](https://developers.cloudflare.com/r2/buckets/cors/)允许匿名跨域 GET 和 HEAD，支持 Range，并公开 Content-Disposition、Content-Length、Content-Range、Accept-Ranges 和 ETag。写入凭据只在上传端使用。
@@ -183,6 +183,6 @@ pnpm preview   # 检查 dist 中的生产构建
 
 GitHub Pages 的发布源为 **GitHub Actions**。主分支推送执行完整构建和部署，Pull Request 仅构建校验。工作流位于 `.github/workflows/deploy.yml`，使用 GitHub 内置令牌，不包含个人访问令牌。
 
-Vercel 项目 `model-gallery` 已连接同一 GitHub 仓库，以 `main` 为生产分支，功能分支仅用于预览。`vercel.json` 提供 Vite 构建配置，使用 Node.js 24、`pnpm install --frozen-lockfile` 和 `pnpm test && pnpm build`。项目已设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，按 `packageManager` 固定 pnpm 版本；参见 [Vercel Corepack 配置](https://vercel.com/docs/builds/configure-a-build#corepack)。
+Vercel 项目 `model-gallery` 已连接同一 GitHub 仓库，以 `main` 为生产分支，功能分支仅用于预览。`vercel.mjs` 根据历史路径生成跳转并提供 Vite 构建配置，使用 Node.js 24、`pnpm install --frozen-lockfile` 和 `pnpm test && pnpm build`。项目已设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，按 `packageManager` 固定 pnpm 版本，参见 [Vercel Corepack 配置](https://vercel.com/docs/builds/configure-a-build#corepack)。
 
 官方参考：[GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)、[model-viewer 控制示例](https://modelviewer.dev/examples/staging-and-camera-control.html)。

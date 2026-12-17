@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { cp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { basename, extname, join, relative, sep } from 'node:path';
-import { supportedDownloads } from './catalog-lib.mjs';
-import { originalPaths, legacyAssets } from './legacy-assets.mjs';
+import { setTimeout as wait } from 'node:timers/promises';
+import { modelFileStem, supportedDownloads } from './catalog-lib.mjs';
+import { originalPaths, legacyAssets, modelUrl } from './legacy-assets.mjs';
 
-const origin = 'https://model.deanxi.xyz';
 const types = {
   '.glb': 'model/gltf-binary',
   '.stl': 'model/stl',
@@ -17,7 +17,7 @@ const types = {
 };
 const isModel = (path) => supportedDownloads.has(extname(path).toLowerCase());
 
-async function describe(root, source, download) {
+async function describe(root, source, download, legacy) {
   const hash = createHash('sha256');
   const md5 = createHash('md5');
   let bytes = 0;
@@ -30,18 +30,16 @@ async function describe(root, source, download) {
   const filename =
     download?.filename ?? basename(originalPaths.get(source) ?? source);
   const title =
-    download?.name ??
-    (source === 'generated/x3-dock-b2af89e6c5ad.glb'
-      ? 'X3 充电底座 - P22 原始预览'
-      : basename(source, extname(source)));
-  const key = title.trim().normalize('NFC') + ext;
-  if (!title.trim() || /[\/\\\p{Cc}]/u.test(key))
-    throw new Error('R2 文件名需要是单层名称 ' + source);
+    download?.name ?? basename(legacy?.key ?? source, extname(source));
+  const key = modelFileStem(title) + ext;
   const sha256 = hash.digest('hex');
   const disposition = /^[\w.-]+$/.test(filename)
     ? 'attachment; filename="' + filename + '"'
     : "attachment; filename*=UTF-8''" +
-      encodeURIComponent(filename).replaceAll("'", '%27');
+      encodeURIComponent(filename).replace(
+        /['()*]/g,
+        (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase(),
+      );
   return {
     source,
     bytes,
@@ -49,7 +47,7 @@ async function describe(root, source, download) {
     sha256,
     // Single-part R2 uploads return the object MD5 as a quoted ETag.
     etag: '"' + md5.digest('hex') + '"',
-    url: origin + '/' + encodeURIComponent(key) + '?v=' + sha256.slice(0, 12),
+    url: modelUrl(key, sha256),
     disposition,
     type: types[ext] ?? 'application/octet-stream',
   };
@@ -61,11 +59,14 @@ export async function collectAssets(root, aliases = legacyAssets) {
   const catalog = JSON.parse(
     await readFile(join(root, 'catalog.json'), 'utf8'),
   );
+  const local = (url) => {
+    const path = decodeURIComponent(url);
+    return aliases[path]?.source ?? path;
+  };
   const filenames = new Map();
   for (const model of catalog.models) {
     for (const file of model.downloads) {
-      const path = decodeURIComponent(file.url);
-      filenames.set(aliases[path]?.source ?? path, {
+      filenames.set(local(file.url), {
         name: model.name,
         filename: model.id + '-' + file.filename,
       });
@@ -82,7 +83,7 @@ export async function collectAssets(root, aliases = legacyAssets) {
       .split(sep)
       .join('/');
     if (!entry.isFile()) throw new Error('模型必须是普通文件 ' + name);
-    const file = await describe(root, name, filenames.get(name));
+    const file = await describe(root, name, filenames.get(name), aliases[name]);
     const normalized = file.key.toLowerCase();
     if (names.has(normalized))
       throw new Error(
@@ -91,14 +92,8 @@ export async function collectAssets(root, aliases = legacyAssets) {
     names.set(normalized, name);
     files.set(name, file);
   }
-  for (const [name, { source }] of Object.entries(aliases)) {
-    if (!isModel(name)) continue;
-    if (files.has(name) || !files.has(source))
-      throw new Error('旧模型路径冲突或缺失 ' + name);
-    files.set(name, files.get(source));
-  }
   const remote = (path, bytes) => {
-    const file = files.get(decodeURIComponent(path));
+    const file = files.get(local(path));
     if (!file || (bytes !== undefined && bytes !== file.bytes))
       throw new Error('模型路径或大小与目录不符 ' + path);
     return file.url;
@@ -110,40 +105,83 @@ export async function collectAssets(root, aliases = legacyAssets) {
   return { files, catalog };
 }
 
-// Only pre-migration links need local copies on Pages. Vercel redirects them.
-// New objects are referenced directly by the catalog on both hosts.
-export function legacyModels(files, redirects) {
-  const paths = new Map();
-  for (const { source, destination, permanent } of redirects) {
-    const name = source.slice(1);
-    const asset = files.get(name);
+export function verifyLinks(files, aliases = legacyAssets) {
+  for (const [path, { source, key, sha256 }] of Object.entries(aliases)) {
+    if (!isModel(path)) continue;
+    const file = files.get(source);
     if (
-      !source.startsWith('/') ||
-      !asset ||
-      paths.has(name) ||
-      destination !== asset.url ||
-      permanent !== false
+      !file ||
+      (path !== source && files.has(path)) ||
+      key !== file.key ||
+      sha256 !== file.sha256
     )
       throw new Error(
-        '旧模型链接与文件不符，请核对 vercel.json 和 R2 对象 ' + source,
+        '旧模型链接与文件不符，请核对 scripts/legacy-assets.mjs 和 R2 对象 ' +
+          path,
       );
-    paths.set(name, asset);
   }
-  return paths;
 }
 
-export async function buildSite(root, out, redirects, aliases = legacyAssets) {
+// Vercel redirects binaries. Only Pages needs local copies of historical models.
+export async function copyAliases(root, out, models, aliases = legacyAssets) {
+  for (const [path, { source }] of Object.entries(aliases))
+    if (isModel(path) === models) await cp(join(root, source), join(out, path));
+}
+
+export async function buildSite(root, out, aliases = legacyAssets) {
   const { files, catalog } = await collectAssets(root, aliases);
-  legacyModels(files, redirects);
+  verifyLinks(files, aliases);
   await cp(root, out, { recursive: true, filter: (path) => !isModel(path) });
-  for (const [name, { source }] of Object.entries(aliases)) {
-    if (!isModel(name)) await cp(join(root, source), join(out, name));
-  }
+  await copyAliases(root, out, false, aliases);
   // Keep catalog.json relative for clients with a cached pre-migration bundle.
   await writeFile(join(out, 'catalog.r2.json'), JSON.stringify(catalog) + '\n');
+  return files;
 }
 
-export async function copyPagesLinks(root, out, paths) {
-  for (const [name, { source }] of paths)
-    await cp(join(root, source), join(out, name));
+export function verifyResponse(asset, response) {
+  if (response.status !== 200) throw new Error('HTTP ' + response.status);
+  for (const [name, value] of Object.entries({
+    'content-length': String(asset.bytes),
+    'content-type': asset.type,
+    'content-disposition': asset.disposition,
+    etag: asset.etag,
+    'access-control-allow-origin': '*',
+  })) {
+    if (response.headers.get(name) !== value)
+      throw new Error(
+        name + ' 预期 ' + value + '，实际 ' + response.headers.get(name),
+      );
+  }
+}
+
+async function check(asset) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(asset.url, {
+        method: 'HEAD',
+        redirect: 'error',
+        headers: {
+          Origin: 'https://model-gallery-dean.vercel.app',
+          'Accept-Encoding': 'identity',
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+      verifyResponse(asset, response);
+      return;
+    } catch (error) {
+      if (attempt === 2)
+        throw new Error(asset.source + ' ' + asset.url, { cause: error });
+      await wait(1000 * (attempt + 1));
+    }
+  }
+}
+
+export async function checkObjects(files) {
+  const queue = files.values();
+  await Promise.all(
+    Array.from({ length: 5 }, async () => {
+      for (const asset of queue) await check(asset);
+    }),
+  );
+  console.log('已检查 R2 对象及跨域下载响应头', files.size);
 }

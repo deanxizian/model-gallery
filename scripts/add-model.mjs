@@ -3,6 +3,7 @@ import { mkdir, copyFile, writeFile, access } from 'node:fs/promises';
 import { resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  modelFileStem,
   validateMetadata,
   validateRelationships,
   readModelEntries,
@@ -35,9 +36,7 @@ if (values.parent && values.brand !== undefined)
   throw new Error('配件使用所属产品的品牌，请省略 --brand');
 const source = resolve(values.file);
 const format = extname(source).toLowerCase();
-const title = values.name.trim().normalize('NFC');
-if (!title || /[\/\\\p{Cc}]/u.test(title))
-  throw new Error('模型名称不能为空或包含路径分隔符');
+const title = modelFileStem(values.name);
 const filename = title + format;
 const metadata = {
   id: values.id,
@@ -71,6 +70,14 @@ const modelsDirectory = resolve(
 // Validate the entire proposed catalog before creating any directories or files.
 const existing = await readModelEntries(modelsDirectory);
 validateRelationships([...existing.map((entry) => entry.meta), metadata]);
+// Every product and accessory publishes a GLB in the same flat namespace.
+if (
+  existing.some(
+    ({ meta }) =>
+      modelFileStem(meta.name).toLowerCase() === title.toLowerCase(),
+  )
+)
+  throw new Error('R2 文件重名 ' + title + '.glb');
 await access(source);
 if (values.poster) await access(resolve(values.poster));
 const parentDirectory = values.parent
