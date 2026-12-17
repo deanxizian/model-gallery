@@ -1,18 +1,20 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { mkdir, copyFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legacyAssets } from './scripts/legacy-assets.mjs';
+import { buildSite } from './scripts/r2-assets.mjs';
+import vercel from './vercel.json' with { type: 'json' };
 
 const root = dirname(fileURLToPath(import.meta.url));
+const { redirects } = vercel;
 let outputDirectory: string | undefined;
 
 export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'legacy-model-downloads',
+      name: 'gallery-assets',
       configResolved(config) {
         outputDirectory =
           config.command === 'build'
@@ -28,16 +30,22 @@ export default defineConfig({
           next();
         });
       },
-      async closeBundle() {
-        if (!outputDirectory) return;
-        for (const [alias, { source }] of Object.entries(legacyAssets)) {
-          const destination = resolve(outputDirectory, alias);
-          await mkdir(dirname(destination), { recursive: true });
-          await copyFile(resolve(root, 'public', source), destination);
-        }
+      configurePreviewServer(server) {
+        const routes = new Map(redirects.map((r) => [r.source, r.destination]));
+        server.middlewares.use((req, res, next) => {
+          const [path, query] = (req.url ?? '').split('?');
+          const target = routes.get(path);
+          if (!target) return next();
+          res.writeHead(307, { Location: target + (query ? '?' + query : '') });
+          res.end();
+        });
+      },
+      async writeBundle() {
+        if (outputDirectory)
+          await buildSite(resolve(root, 'public'), outputDirectory, redirects);
       },
     },
   ],
   base: './',
-  build: { chunkSizeWarningLimit: 1500 },
+  build: { copyPublicDir: false, chunkSizeWarningLimit: 1500 },
 });

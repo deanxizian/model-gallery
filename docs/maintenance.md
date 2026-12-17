@@ -71,7 +71,7 @@ pnpm dev
 pnpm model:add --file /你的路径/dock.stl --id my-dock --origin unofficial --name "充电底座" --parent my-model
 ```
 
-在本地检查完成后保存修改：
+在本地检查并按下方流程发布模型文件后保存修改。
 
 ```sh
 git add public/models/my-model
@@ -80,9 +80,18 @@ git commit -m "Add my-model"
 
 平时先在分支上完成修改和验证；只有明确要求「提 PR」时才提交 Pull Request。PR 需要经过 GitHub Codex Code Review，处理审查意见并通过构建检查后，再合并到 `main`，最后删除已合并的分支。完整规则见 [AGENTS.md](../AGENTS.md)。
 
-合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。不需要手动构建 GLB、不需要改页面代码，也不需要部署密钥。构建失败时，上一份已发布网站继续可用；错误可在对应平台的部署记录中查看。
+合并到 `main` 后，GitHub Actions 和 Vercel 分别自动校验、构建并发布正式站。构建和 PR 检查无需 R2 密钥。网站构建失败时，上一份已发布网站继续可用。
 
-也可使用 GitHub 网页的 **Add file → Upload files** 上传完整模型文件夹，提交到新分支后走同样的 PR 审查流程。大文件更适合使用本地 Git 提交。
+## 发布模型文件
+
+两个网站共用 Cloudflare R2 的 `model-gallery` 存储桶和公开域名 `https://models.deanxi.xyz`。仅发布已确认可公开下载的文件。个人照片、工作底稿和凭据都留在网站目录之外。只更新文字或图片时无需上传模型。
+
+1. 运行 `pnpm catalog` 生成预览，再运行 `pnpm r2:plan` 列出文件。每个对象的 `source` 相对于 `public/`，`key` 由 `sha256/`、完整内容摘要和扩展名组成。同一份数据只上传一次。
+2. 用有权限的 R2 客户端把缺少的文件按 `key` 上传，保留原始字节。将清单的 `type` 和 `disposition` 分别写为 `Content-Type` 和 `Content-Disposition`，设置 `Cache-Control` 为 `public, max-age=31536000, immutable`。文件变更时生成新地址，保留旧对象供缓存页面和历史版本使用。下载名称由对象响应头提供。
+3. 如果替换了迁移前的同路径文件，同步更新 `vercel.json` 里该路径的 `destination`。新文件由生产目录直接引用，无需增加历史跳转。旧地址对应的本地文件和 `scripts/legacy-assets.mjs` 中的别名继续保留。
+4. 运行 `pnpm r2:check` 确认每个对象的可用性、长度、类型、跨域响应和文件名。首次上传还要从公开 `url` 回读并核对 SHA-256。再运行 `pnpm test`、`pnpm build` 和 `pnpm preview` 验证网页。
+
+存储桶的[跨域规则](https://developers.cloudflare.com/r2/buckets/cors/)允许匿名跨域 GET 和 HEAD，支持 Range，并公开 Content-Disposition、Content-Length、Content-Range、Accept-Ranges 和 ETag。写入凭据只在上传端使用。
 
 ## 文件夹与说明文件
 
@@ -168,7 +177,9 @@ pnpm build     # 校验资源、转换 STL 预览、TypeScript 检查、构建
 pnpm preview   # 检查 dist 中的生产构建
 ```
 
-使用 React、Vite 和 Google `<model-viewer>`。`scripts/build-catalog.mjs` 自动扫描模型目录，生成 `public/catalog.json`，并用 Three.js 与 glTF Transform 转换 STL 预览。原始下载文件逐字节复制到部署目录，预览材质及法线的处理不改变它们。
+使用 React、Vite 和 Google `<model-viewer>`。`scripts/build-catalog.mjs` 自动扫描模型目录，生成本地 `public/catalog.json`，并用 Three.js 与 glTF Transform 转换 STL 预览。生产构建在 `dist/catalog.r2.json` 中写入预览和下载的 R2 地址。封面、缩略图和资料随站点发布。`catalog.json` 继续供缓存的旧版页面使用。
+
+`pnpm build` 生成的 `dist/` 不包含模型文件。Vercel 和本地 `pnpm preview` 用 307 跳转兼容旧直链。GitHub Pages 发布前单独运行 `pnpm pages:legacy`，只为迁移前已公开的地址补回对应文件。两个站点的新页面均直连 R2。
 
 GitHub Pages 的发布源为 **GitHub Actions**。主分支推送执行完整构建和部署，Pull Request 仅构建校验。工作流位于 `.github/workflows/deploy.yml`，使用 GitHub 内置令牌，不包含个人访问令牌。
 

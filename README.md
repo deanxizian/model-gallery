@@ -35,6 +35,8 @@ pnpm dev
 
 设备的模型、封面和资料统一放在 `public/models/`，每件设备一个文件夹，配件放在所属设备下面。项目说明集中在 `docs/`，详细目录和添加步骤见 [模型添加与项目维护](docs/maintenance.md)。
 
+开发时直接读取本地模型。两个网站都从 Cloudflare R2 加载 3D 预览和下载文件。新增或更换模型时，先按[模型文件发布步骤](docs/maintenance.md#发布模型文件)上传并校验。
+
 修改先在分支中完成，检查后再提交 PR，经过 GitHub Codex Code Review 审核后合并。合并到主分支后，两个网站会自动更新。
 
 ## 模型来源
