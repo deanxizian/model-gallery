@@ -58,16 +58,11 @@ test('catalog checks the model origin and optional target in metres', () => {
     );
 });
 
-test('published model URLs retain their original files, including cached previews and metadata', async () => {
+test('retain X3 manufacturing files and retire archived GLBs, thumbnails and metadata', async () => {
   const paths = [
     'models/x3-dock/model.stl',
     'models/x3-dock/model.step',
     'models/x3-dock/poster.png',
-    'models/x3-dock/model.json',
-    'generated/x3-dock-245f031decb0.glb',
-    'generated/x3-dock-2602e09afb58.glb',
-    'generated/thumbnail-d639c20eb9f7f39a.webp',
-    'generated/thumbnail-a14d754df24b6383.webp',
   ];
   for (const path of paths) {
     const asset = legacyAssets[path];
@@ -80,13 +75,17 @@ test('published model URLs retain their original files, including cached preview
       asset.sha256,
       path,
     );
-    // Historical generated assets must survive the catalog builder's cleanup.
-    assert.ok(!asset.source.startsWith('generated/'));
   }
-  for (const path of paths.filter((path) => path.endsWith('.glb'))) {
-    const preview = legacyAssets[path];
-    await validateGlb(new URL('../public/' + preview.source, import.meta.url));
-  }
+  for (const path of [
+    'models/x3-dock/model.json',
+    'generated/x3-dock-245f031decb0.glb',
+    'generated/x3-dock-2602e09afb58.glb',
+    'generated/thumbnail-d639c20eb9f7f39a.webp',
+    'generated/thumbnail-a14d754df24b6383.webp',
+    'legacy/x3-dock/x3-dock-245f031decb0.glb',
+    'legacy/x3-dock/x3-dock-2602e09afb58.glb',
+  ])
+    assert.equal(legacyAssets[path], undefined, path);
 });
 test('download menus include the preview GLB once, normalize formats, and preserve original files', () => {
   const preview = {

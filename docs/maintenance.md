@@ -14,7 +14,6 @@ model-gallery/
 │   ├── models/              # 网站使用的模型、封面和设备资料
 │   │   └── xteink-x3/
 │   │       └── accessories/ # X3 底座、充电转接头
-│   ├── legacy/              # 保留旧下载链接所需的文件
 │   ├── generated/           # 自动生成的预览和缩略图
 │   └── catalog.json         # 自动生成的设备目录
 ├── src/                     # 网页代码与样式
@@ -28,7 +27,7 @@ model-gallery/
 
 每件设备的预览、下载文件、封面和说明放在同一个目录；有对应 Blender 工程时也放在这里。配件使用设备目录下的 `accessories/`，不在根目录另存一套源工程。
 
-`public/generated/`、`public/catalog.json` 和 `dist/` 都会自动生成，不需要手动编辑或提交。`public/legacy/` 及设备目录中用于旧链接的文件需要保留，避免以前分享的下载地址失效。
+`public/generated/`、`public/catalog.json` 和 `dist/` 都会自动生成，不需要手动编辑或提交。旧版模型可从 Git 历史中取回。
 
 `docs/design/` 是早期页面的历史参考，不代表当前界面；现行约定见 [AGENTS.md](../AGENTS.md)。完整的原始建模项目另存于网站仓库外的本地工作区。
 
@@ -164,7 +163,7 @@ public/models/my-model/
 
 网页提供的工程统一放在各产品或配件目录，并在 `model.json` 的 `downloads` 中登记。Blender 工程不强制要求；有对应源工程且方便提供时再加入下载，同时核对工程与预览版本。
 
-X3 本体使用白色 Owned 工程，屏幕贴图保留用户提供的天气资讯界面，背标和触点材质按实物背面照片更新，GLB、封面与 P22 装配中的设备外观同步。参考照片留在本地，未作为贴图上传；机身与触点尺寸、位置保留。原阅读页模型和旧缩略图链接继续可用。转接头工程从生成当前 GLB 的 P21 装配场景提取，保留原有几何与材质。底座当前提供完整 P22 装配工程，充电头安装位置和触针动画同步下移 0.70 mm；网页预览由同版送印 STL 生成。背面外观更新不修改底座 STL 和 STEP。所有下载均直接复制对应源文件，旧版资源保留。
+X3 本体使用白色 Owned 工程，屏幕贴图保留用户提供的天气资讯界面，背标和触点材质按实物背面照片更新，GLB、封面与 P22 装配中的设备外观同步。参考照片留在本地，未作为贴图上传；机身与触点尺寸、位置保留。转接头工程从生成当前 GLB 的 P21 装配场景提取，保留原有几何与材质。底座下载使用独立的 P22 底座工程，网页预览由同版送印 STL 生成。背面外观更新不修改底座 STL 和 STEP。
 
 原 `sources/` 中的 iPhone 17 和白色 X3 工程与对应设备目录中的文件逐字节一致，已移除重复副本。P19 底座工程与本机原始建模项目中的 `models/xteink_x3_dock/p19_thinner_base/X3_One_Piece_P19.blend` 一致，原件继续保留；也可从 [整理前的仓库版本](https://github.com/deanxizian/model-gallery/blob/93d3f8a1c78651eff096ad4bb9e363e33e9551b8/sources/X3_One_Piece_P19.blend) 取回。网站当前下载仍使用设备目录中登记的版本。
 

@@ -163,16 +163,16 @@ test('R2 responses must provide the original bytes, download name and cross-orig
   }
 });
 
-test('the historical redirect set retains the paths published on both sites', () => {
+test('redirects retain published paths without the archived X3 previews', () => {
   const { redirects } = config;
-  assert.equal(new Set(redirects.map((r) => r.destination)).size, 92);
+  assert.equal(new Set(redirects.map((r) => r.destination)).size, 90);
   for (const { permanent } of redirects) assert.equal(permanent, false);
   const names = redirects.map((r) => r.source).sort();
   for (const { destination } of redirects)
     assert.equal(new URL(destination).origin, new URL(domain).origin);
   assert.equal(
     hash(names.join('\n')),
-    '0aa78ab7d8b655f13b9f68777c0e83520764c9b38b104088efaa24697124443a',
+    'b102814ef6234e4c9e58bfc2fac213642e037dd95fb8e5f2dd562dc2d41b0027',
   );
 });
 
