@@ -4,18 +4,6 @@ export const legacyAssets = {
     source: 'models/xteink-x3/accessories/x3-dock/poster.png',
     sha256: '78a1455ba2a0245ec7cf7f3271b18568e94f7ef915ad7157885ef736555af0d3',
   },
-  'models/x3-dock/model.json': {
-    source: 'legacy/x3-dock/model.json',
-    sha256: 'd460d935c5854647473956cd53d2f44d69f59b5ef24510ba8ef970dd95314ecf',
-  },
-  'generated/thumbnail-d639c20eb9f7f39a.webp': {
-    source: 'legacy/x3-dock/thumbnail-d639c20eb9f7f39a.webp',
-    sha256: 'd639c20eb9f7f39aea18c8cb5903df24e4dd3efe1c7d8eaf91f6c13e10cb60ec',
-  },
-  'generated/thumbnail-a14d754df24b6383.webp': {
-    source: 'legacy/xteink-x3/thumbnail-a14d754df24b6383.webp',
-    sha256: 'a14d754df24b6383907604ee773b33ab568fec7ca25c9f97cc635f37d22694ad',
-  },
 };
 
 // Published path, flat object name, SHA-256, optional earlier URL for the same bytes.
@@ -24,8 +12,6 @@ export const legacyAssets = {
 const models = [
   ['generated/x3-dock-b2af89e6c5ad.glb', 'X3 充电底座 - P22 原始预览.glb', '6a7ecd56b528a21acc7b006a91e56c046bd38f708fb7a06a0309812fd479ada5'],
   ['generated/x3-dock-d8dbbf44a9a1.glb', 'X3 充电底座.glb', 'd8dbbf44a9a1c8885a34ea03ad3c7bb8f2c0843b63a63cf6eec2f4182d5d5035'],
-  ['legacy/x3-dock/x3-dock-245f031decb0.glb', 'X3 充电底座 - 旧版 1.glb', 'cf6a08535c42efae694652f80f766215f8ee196758352e8a5da4e4edc3f06426', 'generated/x3-dock-245f031decb0.glb'],
-  ['legacy/x3-dock/x3-dock-2602e09afb58.glb', 'X3 充电底座 - 旧版 2.glb', 'a2c03eca0c0470c51116944107edd6e994b93f9d1eae35515a6132931e743ef3', 'generated/x3-dock-2602e09afb58.glb'],
   ['models/airpods-pro-1/AirPods_Pro_1.blend', 'AirPods Pro 初代.blend', '0eca9f8f433ee25c3f581dad2bcacda3e591306ffec6bac05c8b5c3a0dc53ed6'],
   ['models/airpods-pro-1/model.glb', 'AirPods Pro 初代.glb', 'bfb372e233a9001ed89f5c3aa18cf4827b0e6e3fab20a596a3b69ad546626460'],
   ['models/airpods-pro-2-lightning/AirPods_Pro_2_Lightning_2022.blend', 'AirPods Pro 2 · Lightning.blend', '650a27523a0ce48841e5a6a6f268cc0813b4a8feed36b82ad84d08ded57e1751'],
@@ -139,7 +125,7 @@ for (const [path, key, sha256, earlier] of models) {
   for (const name of earlier ? [path, earlier] : [path]) {
     if (
       legacyAssets[name] ||
-      !/^(models|generated|legacy)\/[\w./-]+$/.test(name) ||
+      !/^(models|generated)\/[\w./-]+$/.test(name) ||
       name.split('/').includes('..')
     )
       throw new Error('旧模型路径重复或无效 ' + name);

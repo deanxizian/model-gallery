@@ -41,4 +41,4 @@ pnpm dev
 
 ## 模型来源
 
-展厅收录厂商公开的模型和创作者自建的模型，后者在下载菜单和清单中标为「非官方自建模型」。各模型的来源、署名和许可见[对应档案](public/models/)，其中 [Osmo Nano 改作](public/models/dji-osmo-nano/product.json)沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+展厅收录厂商公开的模型和创作者自建的模型，后者在下载菜单和清单中标为「非官方自建模型」。各模型的来源、署名和许可见[对应档案](public/models/)。
